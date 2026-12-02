@@ -339,16 +339,18 @@
     if (lr.height) s.style.setProperty('--cy', ((lr.top + lr.height / 2) / window.innerHeight * 100).toFixed(1) + '%'); } catch (e) {}
   // 별 : 오로라 띠 둘레에 작은 별이 반짝임 (별 = 미래). 방패 · 글자 자리는 비움. 가벼운 모드 · 빛 물결 모두
   (function(){ try {
-    var W = innerWidth, H = innerHeight, cyp = parseFloat(s.style.getPropertyValue('--cy')) || 44, N = W < 600 ? 28 : 48, h = '', B = null;
+    var W = innerWidth, H = innerHeight, cyp = parseFloat(s.style.getPropertyValue('--cy')) || 44, N = W < 600 ? 8 : 14, h = '', B = null, P = [];
     ['.lw', '.logo', '.seal', '.ost', '.t', '.adm', '.s'].forEach(function(q){ var e = s.querySelector(q); if (!e) return; var r = e.getBoundingClientRect(); if (!r.width) return;
       B = B ? {l: Math.min(B.l, r.left), t: Math.min(B.t, r.top), r: Math.max(B.r, r.right), b: Math.max(B.b, r.bottom)} : {l: r.left, t: r.top, r: r.right, b: r.bottom}; });
     var G = function(){ return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; };
     for (var i = 0, k = 0; i < N && k < 600; k++) {
-      var x = 3 + Math.random() * 94, y = Math.random() < .7 ? cyp + G() * 26 : 3 + Math.random() * Math.max(8, cyp - 12), px = x * W / 100, py = y * H / 100;
+      var x = 4 + Math.random() * 92, y = Math.random() < .75 ? cyp + G() * 24 : 3 + Math.random() * Math.max(8, cyp - 12), px = x * W / 100, py = y * H / 100;
       if (y < 2 || y > 86) continue;
       if (B && px > B.l - 36 && px < B.r + 36 && py > B.t - 30 && py < B.b + 24) continue;
-      var z = Math.random() < .15 ? 2.3 + Math.random() * .8 : .9 + Math.random() * 1.3;
-      h += '<i' + (z > 2.2 ? ' class="bg"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--z:' + z.toFixed(1) + 'px;animation-duration:' + (2.4 + Math.random() * 3.4).toFixed(2) + 's;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's"></i>'; i++;
+      if (P.some(function(q){ return Math.hypot(q[0] - px, q[1] - py) < Math.max(W, H) * .12; })) continue;   // 별끼리 너무 붙지 않게 고루
+      P.push([px, py]);
+      var z = i < 2 ? 2.4 + Math.random() * .5 : 1 + Math.random() * 1.1;   // 큰 별 (십자 빛)은 2개만
+      h += '<i' + (z > 2.2 ? ' class="bg"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--z:' + z.toFixed(1) + 'px;animation-duration:' + (4 + Math.random() * 4).toFixed(2) + 's;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's"></i>'; i++;
     }
     var d = document.createElement('div'); d.className = 'sky'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
     var au = s.querySelector('.aur'); au.parentNode.insertBefore(d, au.nextSibling);
