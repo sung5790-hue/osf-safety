@@ -213,8 +213,8 @@
      아래 차오르는 줄 : 파랑 → 보라 → 청록 그라데이션, 끝에 빛나는 점 */
   #splash .aur{position:absolute;inset:0;pointer-events:none;opacity:0;animation:aur 1.6s ease-out .9s forwards}
   #splash .aur i{position:absolute;border-radius:50%;filter:blur(48px)}
-  #splash .aur i:nth-child(1){width:62vw;height:62vw;max-width:300px;max-height:300px;right:-14vw;top:calc(var(--cy,44%) - 34vw);background:rgba(124,58,237,.55);animation:ad1 7s ease-in-out .9s infinite alternate}
-  #splash .aur i:nth-child(2){width:58vw;height:58vw;max-width:280px;max-height:280px;left:-16vw;top:calc(var(--cy,44%) + 2vw);background:rgba(6,182,212,.42);animation:ad2 8s ease-in-out .9s infinite alternate}
+  #splash .aur i:nth-child(1){width:min(62vmin,520px);height:min(62vmin,520px);left:calc(50% + 2vmin);top:calc(var(--cy,44%) - 34vmin);background:rgba(124,58,237,.55);animation:ad1 7s ease-in-out .9s infinite alternate}
+  #splash .aur i:nth-child(2){width:min(58vmin,480px);height:min(58vmin,480px);left:calc(50% - 66vmin);top:calc(var(--cy,44%) + 2vmin);background:rgba(6,182,212,.42);animation:ad2 8s ease-in-out .9s infinite alternate}
   @keyframes aur{to{opacity:.62}}@keyframes ad1{to{transform:translate(-26px,22px) scale(1.08)}}@keyframes ad2{to{transform:translate(24px,-18px) scale(1.06)}}
   #splash .halo{position:absolute;left:50%;top:var(--cy,44%);width:min(58vw,240px);aspect-ratio:600/356;border-radius:42%;pointer-events:none;transform:translate(-50%,-50%) scale(.9);opacity:0;
     border:1.5px solid rgba(165,220,255,.75);box-shadow:0 0 18px rgba(127,179,255,.45),inset 0 0 18px rgba(127,179,255,.25);animation:hl 1.4s cubic-bezier(.2,.7,.3,1) 1.5s forwards}
@@ -289,7 +289,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v24</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v25</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -383,7 +383,7 @@
   (function(){ try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var QK = typeof QUICK !== 'undefined' && QUICK, T0 = performance.now(), sec = function(){ return (performance.now() - T0) / 1000; };
-    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite') === '1'; } catch (e) {}
+    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite2') === '1'; } catch (e) {}
     var ref = s.querySelector('.logo'), DPR = LITE ? 1 : Math.min(2, window.devicePixelRatio || 1);
     var FM = {l: 0, n: 0, s: 0, h: 0, lv: LITE ? 1 : 0}; window.__spl = FM; if (LITE) s.setAttribute('data-lite', '1');
     // ① 셰이더 오로라
@@ -409,7 +409,7 @@
         var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
         var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), uc = gl.getUniformLocation(pr, 'cy');
         var cyv = parseFloat(getComputedStyle(s).getPropertyValue('--cy')) / 100 || .44;
-        var size = function(){ var k = .5; cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
+        var size = function(){ var k = Math.min(.5, 520 / Math.max(innerWidth, innerHeight, 1)); cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
         s.classList.add('gl');
         var gt = function(){ if (!document.body.contains(cv)) return; gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, sec() + 4.0); gl.uniform1f(uc, cyv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(gt); };
         requestAnimationFrame(gt);
@@ -434,10 +434,10 @@
       var fr = function(){
         var nw = performance.now(); if (FM.l) { FM.n++; if (FM.n > 2 && nw - FM.l > 34) FM.s++; if (FM.n === 3) FM.w = nw;
           if (FM.n % 10 === 0 && FM.n > 3) { var av = (nw - FM.w) / (FM.n === 10 ? 7 : 10); FM.w = nw;
-            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite', '1'); } catch (e) {}
+            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {}
               cv.remove(); s.classList.remove('gl'); if (FM.lv === 1) P = P.filter(function(p, i){ return i % 2 === 0; }); }
             FM.s = 0; } }
-        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite', '1'); } catch (e) {} cv.remove(); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
+        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
         FM.l = nw; if (FM.lv >= 2) { pc.remove(); return; }
         var t = sec(); c.clearRect(0, 0, innerWidth, innerHeight);
         // 다 모이는 순간 짧은 빛 터짐 (로고 가운데에서 퍼졌다가 0.45초 안에 사라짐)

@@ -217,7 +217,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v21</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v22</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -294,7 +294,7 @@
   (function(){ try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var QK = typeof QUICK !== 'undefined' && QUICK, T0 = performance.now(), sec = function(){ return (performance.now() - T0) / 1000; };
-    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite') === '1'; } catch (e) {}
+    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite2') === '1'; } catch (e) {}
     var ref = s.querySelector('.lw'), DPR = LITE ? 1 : Math.min(2, window.devicePixelRatio || 1);
     var FM = {l: 0, n: 0, s: 0, h: 0, lv: LITE ? 1 : 0}; window.__spl = FM; if (LITE) s.setAttribute('data-lite', '1');
     // ① 셰이더 오로라
@@ -320,7 +320,7 @@
         var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
         var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), uc = gl.getUniformLocation(pr, 'cy');
         var cyv = (function(){ var q = ref.getBoundingClientRect(); return q.height ? (q.top + q.height / 2) / innerHeight : .44; })();
-        var size = function(){ var k = .5; cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
+        var size = function(){ var k = Math.min(.5, 520 / Math.max(innerWidth, innerHeight, 1)); cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
         s.classList.add('gl');
         var gt = function(){ if (!document.body.contains(cv)) return; gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, sec() + 4.0); gl.uniform1f(uc, cyv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(gt); };
         requestAnimationFrame(gt);
@@ -345,10 +345,10 @@
       var fr = function(){
         var nw = performance.now(); if (FM.l) { FM.n++; if (FM.n > 2 && nw - FM.l > 34) FM.s++; if (FM.n === 3) FM.w = nw;
           if (FM.n % 10 === 0 && FM.n > 3) { var av = (nw - FM.w) / (FM.n === 10 ? 7 : 10); FM.w = nw;
-            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite', '1'); } catch (e) {}
+            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {}
               cv.remove(); s.classList.remove('gl'); if (FM.lv === 1) P = P.filter(function(p, i){ return i % 2 === 0; }); }
             FM.s = 0; } }
-        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite', '1'); } catch (e) {} cv.remove(); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
+        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
         FM.l = nw; if (FM.lv >= 2) { pc.remove(); return; }
         var t = sec(); c.clearRect(0, 0, innerWidth, innerHeight);
         // 다 모이는 순간 짧은 빛 터짐 (로고 가운데에서 퍼졌다가 0.45초 안에 사라짐)
