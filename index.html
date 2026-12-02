@@ -212,9 +212,11 @@
      2.5초  SAFETY FIRST : 초록 점이 든 유리 알약으로 톡 튀어나옴
      아래 차오르는 줄 : 파랑 → 보라 → 청록 그라데이션, 끝에 빛나는 점 */
   #splash .aur{position:absolute;inset:0;pointer-events:none;opacity:0;animation:aur 1.6s ease-out .9s forwards}
-  #splash .aur i{position:absolute;border-radius:50%;filter:blur(48px)}
-  #splash .aur i:nth-child(1){width:min(62vmin,520px);height:min(62vmin,520px);left:calc(50% + 2vmin);top:calc(var(--cy,44%) - 34vmin);background:rgba(124,58,237,.55);animation:ad1 7s ease-in-out .9s infinite alternate}
-  #splash .aur i:nth-child(2){width:min(58vmin,480px);height:min(58vmin,480px);left:calc(50% - 66vmin);top:calc(var(--cy,44%) + 2vmin);background:rgba(6,182,212,.42);animation:ad2 8s ease-in-out .9s infinite alternate}
+  /* 가벼운 모드 오로라 (그래픽 가속이 없는 PC · 느린 폰) : 빛 물결 (셰이더) 과 같은 모양으로, 로고 위아래로 가로로 길게 흐르는 빛 띠 두 줄. 둥근 덩어리처럼 안 보이게 가장자리를 위아래 · 좌우 모두 흐리게 */
+  #splash .aur i{position:absolute;left:-6%;right:-6%;border-radius:0;filter:blur(18px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 42%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 42%,#000 58%,transparent 100%)}
+  #splash .aur i:nth-child(1){height:max(110px,17vh);top:calc(var(--cy,44%) - 7% - max(55px,8.5vh));background:linear-gradient(90deg,transparent 0%,rgba(51,115,255,.55) 24%,rgba(120,82,255,.62) 55%,rgba(140,82,255,.5) 76%,transparent 100%);animation:ad3 9s ease-in-out .9s infinite alternate}
+  #splash .aur i:nth-child(2){height:max(90px,14vh);top:calc(var(--cy,44%) + 5% - max(45px,7vh));opacity:.78;background:linear-gradient(90deg,transparent 0%,rgba(38,217,242,.5) 24%,rgba(60,170,255,.45) 60%,rgba(77,128,255,.36) 78%,transparent 100%);animation:ad4 11s ease-in-out .9s infinite alternate}
+  @keyframes ad3{0%{transform:translateX(-2.5%) skewY(-1.6deg) scaleY(.92)}100%{transform:translateX(2.5%) skewY(1.6deg) scaleY(1.08)}}@keyframes ad4{0%{transform:translateX(2%) skewY(1.4deg) scaleY(1.06)}100%{transform:translateX(-2%) skewY(-1.4deg) scaleY(.94)}}
   @keyframes aur{to{opacity:.62}}@keyframes ad1{to{transform:translate(-26px,22px) scale(1.08)}}@keyframes ad2{to{transform:translate(24px,-18px) scale(1.06)}}
   #splash .halo{position:absolute;left:50%;top:var(--cy,44%);width:min(58vw,240px);aspect-ratio:600/356;border-radius:42%;pointer-events:none;transform:translate(-50%,-50%) scale(.9);opacity:0;
     border:1.5px solid rgba(165,220,255,.75);box-shadow:0 0 18px rgba(127,179,255,.45),inset 0 0 18px rgba(127,179,255,.25);animation:hl 1.4s cubic-bezier(.2,.7,.3,1) 1.5s forwards}
@@ -289,7 +291,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v25</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v26</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
