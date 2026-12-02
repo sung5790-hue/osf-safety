@@ -291,7 +291,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v26</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v27</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -439,7 +439,7 @@
             if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {}
               cv.remove(); s.classList.remove('gl'); if (FM.lv === 1) P = P.filter(function(p, i){ return i % 2 === 0; }); }
             FM.s = 0; } }
-        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
+        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); s.classList.remove('gl'); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
         FM.l = nw; if (FM.lv >= 2) { pc.remove(); return; }
         var t = sec(); c.clearRect(0, 0, innerWidth, innerHeight);
         // 다 모이는 순간 짧은 빛 터짐 (로고 가운데에서 퍼졌다가 0.45초 안에 사라짐)
