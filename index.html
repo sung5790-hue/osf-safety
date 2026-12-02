@@ -244,6 +244,13 @@
   #splash .aurgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:screen;animation:aur2 1.8s ease-out .9s forwards}
   @keyframes aur2{to{opacity:1}}
   #splash.gl .aur{display:none}
+  /* 별 : 오로라 둘레에서 반짝 (큰 별은 십자 빛) */
+  #splash .sky{position:absolute;inset:0;pointer-events:none;opacity:0;animation:skyf 1.6s ease-out 1.1s forwards}
+  #splash .sky i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--z) * 3) calc(var(--z) * .5) rgba(160,200,255,.9);opacity:.2;animation:stw 4s ease-in-out infinite}
+  #splash .sky i.bg::before,#splash .sky i.bg::after{content:'';position:absolute;left:50%;top:50%;width:calc(var(--z) * 8);height:1px;margin:-.5px 0 0 calc(var(--z) * -4);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+  #splash .sky i.bg::after{transform:rotate(90deg)}
+  @keyframes skyf{to{opacity:1}}@keyframes stw{0%,100%{opacity:.12;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){ #splash .sky i{animation:none!important;opacity:.7} }
   #splash .ptc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
   /* ── v20 ──
@@ -292,7 +299,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v28</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v29</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -330,6 +337,22 @@
   // 빛줄기와 가로 빛줄이 모이는 자리를 로고 한가운데에 맞춥니다 (폰 화면 높이마다 로고 자리가 조금씩 다름)
   try { var lr = s.querySelector('.logo').getBoundingClientRect();
     if (lr.height) s.style.setProperty('--cy', ((lr.top + lr.height / 2) / window.innerHeight * 100).toFixed(1) + '%'); } catch (e) {}
+  // 별 : 오로라 띠 둘레에 작은 별이 반짝임 (별 = 미래). 방패 · 글자 자리는 비움. 가벼운 모드 · 빛 물결 모두
+  (function(){ try {
+    var W = innerWidth, H = innerHeight, cyp = parseFloat(s.style.getPropertyValue('--cy')) || 44, N = W < 600 ? 28 : 48, h = '', B = null;
+    ['.lw', '.logo', '.seal', '.ost', '.t', '.adm', '.s'].forEach(function(q){ var e = s.querySelector(q); if (!e) return; var r = e.getBoundingClientRect(); if (!r.width) return;
+      B = B ? {l: Math.min(B.l, r.left), t: Math.min(B.t, r.top), r: Math.max(B.r, r.right), b: Math.max(B.b, r.bottom)} : {l: r.left, t: r.top, r: r.right, b: r.bottom}; });
+    var G = function(){ return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; };
+    for (var i = 0, k = 0; i < N && k < 600; k++) {
+      var x = 3 + Math.random() * 94, y = Math.random() < .7 ? cyp + G() * 26 : 3 + Math.random() * Math.max(8, cyp - 12), px = x * W / 100, py = y * H / 100;
+      if (y < 2 || y > 86) continue;
+      if (B && px > B.l - 36 && px < B.r + 36 && py > B.t - 30 && py < B.b + 24) continue;
+      var z = Math.random() < .15 ? 2.3 + Math.random() * .8 : .9 + Math.random() * 1.3;
+      h += '<i' + (z > 2.2 ? ' class="bg"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--z:' + z.toFixed(1) + 'px;animation-duration:' + (2.4 + Math.random() * 3.4).toFixed(2) + 's;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's"></i>'; i++;
+    }
+    var d = document.createElement('div'); d.className = 'sky'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
+    var au = s.querySelector('.aur'); au.parentNode.insertBefore(d, au.nextSibling);
+  } catch (e) {} })();
   // (흐림은 안전확인 화면 안쪽에서 처리합니다. Index.html 의 아이폰 남색 띠)
   var t0 = Date.now(), done = false, slow;
   // 다른 사이트가 이 페이지를 몰래 감싸 띄우지 못하게 합니다
@@ -466,7 +489,7 @@
   (function(){ try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var tx = 0, ty = 0, cx = 0, cy = 0, run = false, b0 = null;
-    var L = [['.amb', 26], ['.aurgl', 18], ['.aur', 18], ['.grid', 8], ['.ptc', 11], ['.bkl', 7], ['.halo', 5], ['.spk', 9]];
+    var L = [['.amb', 26], ['.aurgl', 18], ['.aur', 18], ['.sky', 30], ['.grid', 8], ['.ptc', 11], ['.bkl', 7], ['.halo', 5], ['.spk', 9]];
     var lg = s.querySelector('.logo');
     function on(e){ if (e.gamma == null || e.beta == null) return; if (b0 == null) b0 = e.beta;   // 처음 잡은 각도를 기준으로 (들고 있는 자세 그대로)
       tx = Math.max(-1, Math.min(1, e.gamma / 22)); ty = Math.max(-1, Math.min(1, (e.beta - b0) / 22)); if (!run) { run = true; requestAnimationFrame(step); } }
@@ -489,11 +512,11 @@
   // 끝 : 로고는 제자리에서 아주 천천히 옅어지고, 그 뒤를 따라 바탕이 걷히며 안전확인 화면이 나옵니다
   function land(){
     var L = s.querySelector('.logo'), T = QUICK ? 1000 : 1600;
-    [].forEach.call(s.querySelectorAll('.glow,.grid,.ost,.line,.t,.s,.b,.bar,.logo,.logo img,.amb,.bkl,.aur,.halo,.spk,.aurgl'), function(e){
+    [].forEach.call(s.querySelectorAll('.glow,.grid,.ost,.line,.t,.s,.b,.bar,.logo,.logo img,.amb,.bkl,.aur,.sky,.halo,.spk,.aurgl'), function(e){
       var c = getComputedStyle(e), o = c.opacity, tf = c.transform; e.style.animation = 'none'; e.style.opacity = o; if (tf && tf !== 'none') e.style.transform = tf; });
     void s.offsetWidth;                      // 지금 모습에서 이어서 움직이도록
     // 글자와 줄은 먼저 조용히 빠지고, 뒤의 푸른 빛은 로고와 함께 천천히 꺼집니다
-    [].forEach.call(s.querySelectorAll('.grid,.ost,.line,.t,.s,.b,.bar,.amb,.bkl,.aur,.halo,.spk,.aurgl'), function(e){
+    [].forEach.call(s.querySelectorAll('.grid,.ost,.line,.t,.s,.b,.bar,.amb,.bkl,.aur,.sky,.halo,.spk,.aurgl'), function(e){
       e.style.transition = 'opacity .55s ease'; e.style.opacity = 0; });
     var G = s.querySelector('.glow'); G.style.transition = 'opacity ' + Math.round(T * .35) + 'ms ease-out'; G.style.opacity = 0;   // 로고 모양 뒤 빛도 로고와 함께 빠르게 (잔상 없음)
     L.style.transform = 'scale(1.18)'; L.style.opacity = 0;

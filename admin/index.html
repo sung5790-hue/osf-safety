@@ -186,6 +186,13 @@
   @keyframes aurf{to{opacity:.55}}@keyframes adx{to{opacity:1}}
   @keyframes ad3{0%{transform:translateX(-2%) scaleY(.94)}100%{transform:translateX(2%) scaleY(1.06)}}@keyframes ad4{0%{transform:translateX(2%) scaleY(1.05)}100%{transform:translateX(-2%) scaleY(.95)}}
   #splash.gl .aur{display:none}
+  /* 별 : 오로라 둘레에서 반짝 (큰 별은 십자 빛) */
+  #splash .sky{position:absolute;inset:0;pointer-events:none;opacity:0;animation:skyf 1.6s ease-out 1.1s forwards}
+  #splash .sky i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--z) * 3) calc(var(--z) * .5) rgba(255,214,140,.9);opacity:.2;animation:stw 4s ease-in-out infinite}
+  #splash .sky i.bg::before,#splash .sky i.bg::after{content:'';position:absolute;left:50%;top:50%;width:calc(var(--z) * 8);height:1px;margin:-.5px 0 0 calc(var(--z) * -4);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+  #splash .sky i.bg::after{transform:rotate(90deg)}
+  @keyframes skyf{to{opacity:1}}@keyframes stw{0%,100%{opacity:.12;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){ #splash .sky i{animation:none!important;opacity:.7} }
   @media(prefers-reduced-motion:reduce){ #splash .aur i{animation:none!important} }
   #splash .aurgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:screen;animation:aur2 1.8s ease-out .9s forwards}
   @keyframes aur2{to{opacity:1}}
@@ -226,7 +233,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v24</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v25</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -302,6 +309,22 @@
   // v20 (작업자 v23 과 같은 연출, 금빛) : 셰이더 오로라 + 입자 조립 (못 쓰는 폰, 움직임 줄이기 설정이면 건너뜀)
   (function(){ try {
     try { var q0 = s.querySelector('.lw').getBoundingClientRect(); if (q0.height) s.style.setProperty('--cy', ((q0.top + q0.height / 2) / innerHeight * 100).toFixed(1) + '%'); } catch (e) {}   // 가벼운 모드 빛 띠 높이 = 방패 가운데
+    // 별 : 오로라 띠 둘레에 작은 별이 반짝임 (별 = 미래). 방패 · 글자 자리는 비움. 가벼운 모드 · 빛 물결 모두
+    (function(){ try {
+      var W = innerWidth, H = innerHeight, cyp = parseFloat(s.style.getPropertyValue('--cy')) || 44, N = W < 600 ? 28 : 48, h = '', B = null;
+      ['.lw', '.logo', '.seal', '.ost', '.t', '.adm', '.s'].forEach(function(q){ var e = s.querySelector(q); if (!e) return; var r = e.getBoundingClientRect(); if (!r.width) return;
+        B = B ? {l: Math.min(B.l, r.left), t: Math.min(B.t, r.top), r: Math.max(B.r, r.right), b: Math.max(B.b, r.bottom)} : {l: r.left, t: r.top, r: r.right, b: r.bottom}; });
+      var G = function(){ return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; };
+      for (var i = 0, k = 0; i < N && k < 600; k++) {
+        var x = 3 + Math.random() * 94, y = Math.random() < .7 ? cyp + G() * 26 : 3 + Math.random() * Math.max(8, cyp - 12), px = x * W / 100, py = y * H / 100;
+        if (y < 2 || y > 86) continue;
+        if (B && px > B.l - 36 && px < B.r + 36 && py > B.t - 30 && py < B.b + 24) continue;
+        var z = Math.random() < .15 ? 2.3 + Math.random() * .8 : .9 + Math.random() * 1.3;
+        h += '<i' + (z > 2.2 ? ' class="bg"' : '') + ' style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--z:' + z.toFixed(1) + 'px;animation-duration:' + (2.4 + Math.random() * 3.4).toFixed(2) + 's;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's"></i>'; i++;
+      }
+      var d = document.createElement('div'); d.className = 'sky'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
+      var au = s.querySelector('.aur'); au.parentNode.insertBefore(d, au.nextSibling);
+    } catch (e) {} })();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var QK = typeof QUICK !== 'undefined' && QUICK, T0 = performance.now(), sec = function(){ return (performance.now() - T0) / 1000; };
     var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite2') === '1'; } catch (e) {}
@@ -384,7 +407,7 @@
   (function(){ try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var tx = 0, ty = 0, cx = 0, cy = 0, run = false, b0 = null;
-    var L = [['.amb', 26], ['.aurgl', 18], ['.aur', 18], ['.grid', 8], ['.ptc', 11], ['.glow', 6]];
+    var L = [['.amb', 26], ['.aurgl', 18], ['.aur', 18], ['.sky', 30], ['.grid', 8], ['.ptc', 11], ['.glow', 6]];
     var lg = s.querySelector('.lw');
     function on(e){ if (e.gamma == null || e.beta == null) return; if (b0 == null) b0 = e.beta;   // 처음 잡은 각도를 기준으로 (들고 있는 자세 그대로)
       tx = Math.max(-1, Math.min(1, e.gamma / 22)); ty = Math.max(-1, Math.min(1, (e.beta - b0) / 22)); if (!run) { run = true; requestAnimationFrame(step); } }
@@ -412,16 +435,16 @@
   function land(){
     var T = 1600, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (RM) T = 600;
-    var all = s.querySelectorAll('.glow,.grid,.flash,.logo,.logo img,.ost,.line,.t,.adm,.s,.b,.bar,.amb,.aur,.aurgl');
+    var all = s.querySelectorAll('.glow,.grid,.flash,.logo,.logo img,.ost,.line,.t,.adm,.s,.b,.bar,.amb,.aur,.sky,.aurgl');
     [].forEach.call(all, function(e){ var c = getComputedStyle(e), o = c.opacity, tf = c.transform; e.style.animation = 'none'; e.style.opacity = o; if (tf && tf !== 'none') e.style.transform = tf; });
     // 방패 테두리 선은 손대지 않습니다 (멈추면 선이 다시 지워져 보임). 감싼 .lw 와 함께 사라집니다
     void s.offsetWidth;                      // 지금 모습에서 이어서 움직이도록
     var ease = 'cubic-bezier(.4,0,.2,1)';
     // 글자 줄은 위에서부터 차례로 살짝 뜨며 먼저 빠짐
-    [].forEach.call(s.querySelectorAll('.ost,.line,.t,.adm,.s,.b,.bar,.amb,.aur,.aurgl,.grid'), function(e, i){
+    [].forEach.call(s.querySelectorAll('.ost,.line,.t,.adm,.s,.b,.bar,.amb,.aur,.sky,.aurgl,.grid'), function(e, i){
       var d = Math.round(i * 30);
       e.style.transition = 'opacity 550ms ' + ease + ' ' + d + 'ms,transform 550ms ' + ease + ' ' + d + 'ms';
-      e.style.opacity = 0; if (!/aur|grid|amb/.test(e.className)) e.style.transform = 'translateY(-6px)'; });
+      e.style.opacity = 0; if (!/aur|sky|grid|amb/.test(e.className)) e.style.transform = 'translateY(-6px)'; });
     var LW = s.querySelector('.lw');
     LW.style.opacity = 0; LW.style.transform = 'scale(1.18)';
     // 방패 가운데에서 금빛이 화면 가득 번졌다가 걷힘
