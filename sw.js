@@ -1,6 +1,6 @@
 // 입구 페이지만 저장해 두는 작은 서비스 워커입니다.
 // 안전확인 화면(구글)은 저장하지 않고 늘 새로 받습니다.
-const CACHE = 'osf-safety-v25';
+const CACHE = 'osf-safety-v26';
 const PUSH_C = 'osf-push';   // 출문 알림 토큰 (지우지 않음)
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'admin/', 'admin/admin.webmanifest', 'logo-white.png', 'splash-ko.woff2', 'splash-en.woff2', 'splash-ost.woff2', 'splash-tl.woff2', 'icon-192.png', 'icon-512.png', 'icon-admin-192.png', 'icon-admin-512.png'];
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ const EXIT_Q = ['소지품에 반출 금지 물품 없는가?', '문서 감응�
 function exitBody() {
   const k = new Date(Date.now() + 9 * 3600000), day = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
   const i = ((Math.round((day - Date.UTC(2026, 11, 21)) / 864e5) % 8) + 8) % 8;   // 매일 한 칸씩
-  return EXIT_Q[i] + '\n이상 시 즉시 PJT 리더 보고\n리더 부재 시 팀장 보고';
+  return EXIT_Q[i] + '\n이상 시 PJT 리더, 부재 시 팀장 보고';   // 2줄 : 갤럭시가 접어도 다 보이게
 }
 function pushId() {
   return caches.open(PUSH_C).then(c => c.match('push-id')).then(r => r ? r.json() : null).catch(() => null);
