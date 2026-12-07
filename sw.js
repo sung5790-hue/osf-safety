@@ -1,12 +1,13 @@
 // 입구 페이지만 저장해 두는 작은 서비스 워커입니다.
 // 안전확인 화면(구글)은 저장하지 않고 늘 새로 받습니다.
-const CACHE = 'osf-safety-v23';
+const CACHE = 'osf-safety-v24';
+const PUSH_C = 'osf-push';   // 출문 알림 토큰 (지우지 않음)
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'admin/', 'admin/admin.webmanifest', 'logo-white.png', 'splash-ko.woff2', 'splash-en.woff2', 'splash-ost.woff2', 'splash-tl.woff2', 'icon-192.png', 'icon-512.png', 'icon-admin-192.png', 'icon-admin-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PUSH_C).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
@@ -16,4 +17,42 @@ self.addEventListener('fetch', e => {
   e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => {
     const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r;
   }).catch(() => caches.match(e.request)));
+});
+
+// ── 출문 알림 ──
+// 서버는 「알림 보내라」 신호만 보냅니다. 글은 여기서 날짜(한국 시간)에 맞춰 정합니다.
+const EXIT_TITLE = '[보안] 멈춰! MDM 확인했는가?';
+const EXIT_Q = ['소지품에 반출 금지 물품 없는가?', '문서 감응기 앞, 그냥 지나쳤는가?', '가방, 주머니까지 확인했는가?', '감응기 앞에서 폰 화면 확인했는가?',
+  '반출 금지 물품, 정말 없는가?', '보는 사람 없어도 확인했는가?', '급하다고 건너뛰지 않았는가?', '퇴근 서두르다 놓친 것 없는가?'];
+function exitBody() {
+  const k = new Date(Date.now() + 9 * 3600000), day = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  const i = ((Math.round((day - Date.UTC(2026, 11, 21)) / 864e5) % 8) + 8) % 8;   // 매일 한 칸씩
+  return EXIT_Q[i] + '\n이상 시 즉시 PJT 리더 보고\n리더 부재 시 팀장 보고';
+}
+function pushId() {
+  return caches.open(PUSH_C).then(c => c.match('push-id')).then(r => r ? r.json() : null).catch(() => null);
+}
+function pushHit(kind) {
+  return pushId().then(id => {
+    if (!id || !id.app || !id.t) return;
+    return fetch(id.app + '?pa=' + kind + '&t=' + id.t, {mode: 'no-cors', cache: 'no-store'}).catch(() => {});
+  });
+}
+self.addEventListener('push', e => {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const opt = {body: exitBody(), tag: 'osf-exit', renotify: true, requireInteraction: true, icon: 'icon-192.png', badge: 'icon-192.png',
+    timestamp: Date.now(), data: {at: Date.now()}};
+  if (!ios) opt.actions = [{action: 'ok', title: '확인'}, {action: 'close', title: '닫기'}];
+  e.waitUntil(Promise.all([self.registration.showNotification(EXIT_TITLE, opt), pushHit('ack')]));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  if (e.action === 'ok' || e.action === 'close') { e.waitUntil(pushHit(e.action)); return; }
+  // 알림 본문을 누름 (아이폰은 늘 이쪽) : 기록하고 앱을 「출문 확인 기록」 화면으로 엶
+  const url = new URL('./?exit=1', self.registration.scope).href;
+  e.waitUntil(Promise.all([pushHit('open'), self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(ws => {
+    const w = ws.find(c => c.url.indexOf(self.registration.scope) === 0 && c.url.indexOf('admin') < 0);
+    if (w) return w.navigate(url).then(x => (x || w).focus()).catch(() => self.clients.openWindow(url));
+    return self.clients.openWindow(url);
+  })]));
 });
