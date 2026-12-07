@@ -300,7 +300,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v33</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v34</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -569,19 +569,16 @@
     <h2 id="pk-h">퇴근 10분 전, 출문 알림 받기</h2>
     <p id="pk-p">아래 버튼 누르고<br>폰 창에서 「허용」 누르기</p>
     <button type="button" id="pk-go">알림 켜기</button>
-    <button type="button" id="pk-no">나중에</button>
   </div>
 </div>
 <style>
   #pk{position:fixed;inset:0;z-index:50;background:rgba(3,8,20,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
   #pk[hidden]{display:none}
-  #pk.dn #pk-no{display:none}
   .pk-c{width:100%;max-width:420px;background:#1c1400;border:1px solid rgba(250,204,21,.45);border-radius:22px;padding:24px 20px 16px;text-align:center;color:#fef9c3;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}
   .pk-i{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:#facc15;display:flex;align-items:center;justify-content:center}
   .pk-c h2{margin:0 0 8px;font-size:19px;font-weight:900;color:#facc15;word-break:keep-all}
   .pk-c p{margin:0 0 18px;font-size:15px;line-height:1.55;color:#fde68a;word-break:keep-all}
   #pk-go{display:block;width:100%;border:0;border-radius:14px;background:#facc15;color:#1c1400;font-size:17px;font-weight:900;padding:15px;cursor:pointer}
-  #pk-no{display:block;width:100%;border:0;background:none;color:#a39264;font-size:14px;font-weight:700;padding:12px 0 2px;cursor:pointer}
 </style>
 <script>
 // ── 출문 알림 : 안쪽 앱(구글 화면)은 알림 권한을 직접 못 받아서, 이 바깥 화면이 대신 받습니다 ──
@@ -625,7 +622,6 @@
     var b = this; b.disabled = true; b.textContent = '켜는 중';
     subscribe(K).then(function(r){ pk.hidden = true; b.disabled = false; b.textContent = '알림 켜기'; r.osf = 'push'; r.op = 'sub'; r.os = os; reply(r); });
   };
-  document.getElementById('pk-no').onclick = function(){ pk.hidden = true; reply({osf: 'push', op: 'sub', perm: 'default', why: '나중에', os: os}); };
   window.addEventListener('message', function(e){
     var d = e.data; if (!d || d.osf !== 'push' || !okFrom(e.origin)) return;
     src = e.source; org = e.origin;
