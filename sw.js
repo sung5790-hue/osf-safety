@@ -1,6 +1,6 @@
 // 입구 페이지만 저장해 두는 작은 서비스 워커입니다.
 // 안전확인 화면(구글)은 저장하지 않고 늘 새로 받습니다.
-const CACHE = 'osf-safety-v24';
+const CACHE = 'osf-safety-v25';
 const PUSH_C = 'osf-push';   // 출문 알림 토큰 (지우지 않음)
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'admin/', 'admin/admin.webmanifest', 'logo-white.png', 'splash-ko.woff2', 'splash-en.woff2', 'splash-ost.woff2', 'splash-tl.woff2', 'icon-192.png', 'icon-512.png', 'icon-admin-192.png', 'icon-admin-512.png'];
 self.addEventListener('install', e => {
@@ -40,8 +40,8 @@ function pushHit(kind) {
 }
 self.addEventListener('push', e => {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  const opt = {body: exitBody(), tag: 'osf-exit', renotify: true, requireInteraction: true, icon: 'icon-192.png', badge: 'icon-192.png',
-    timestamp: Date.now(), data: {at: Date.now()}};
+  // 큰 그림(icon)은 넣지 않음 : 갤럭시에서 오른쪽에 그림이 붙어 제목이 잘림
+  const opt = {body: exitBody(), tag: 'osf-exit', renotify: true, requireInteraction: true, timestamp: Date.now(), data: {at: Date.now()}};
   if (!ios) opt.actions = [{action: 'ok', title: '확인'}, {action: 'close', title: '닫기'}];
   e.waitUntil(Promise.all([self.registration.showNotification(EXIT_TITLE, opt), pushHit('ack')]));
 });
