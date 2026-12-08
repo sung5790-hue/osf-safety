@@ -300,7 +300,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v36</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v37</small></div>
 </div>
 <div id="topbar"></div>
 <iframe id="app" title="일일 안전확인" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
@@ -692,7 +692,7 @@
       document.getElementById('pk-p').textContent = dn ? '켜야 퇴근 10분 전 MDM 확인 알림 도착' : '근무표대로 퇴근 10분 전 자동 도착';
       document.getElementById('pk-ft').textContent = dn ? '켠 뒤 앱을 다시 열면 자동 확인' : '처음 한 번만 설정';
       var HOW = ios ? [['폰 <b>「설정」</b> 앱', '열기'], ['<b>「알림」</b>', '누르기'], ['<b>「안전확인」</b>', '누르기'], ['<b>「알림 허용」</b>', '켜기']]
-        : [['홈 화면 <b>「안전확인」</b> 아이콘', '길게 누르기'], ['<b>「앱 정보」</b>', '누르기'], ['<b>「알림」</b>', '누르기'], ['<b>「알림 허용」</b>', '켜기']];
+        : [['바탕화면 <b>「안전확인」</b> 아이콘', '길게 누르기'], ['<b>「앱 정보」</b>', '누르기'], ['<b>「알림」</b>', '누르기'], ['<b>「알림 허용」</b>', '켜기']];
       document.getElementById('pk-how').innerHTML = HOW.map(function(x, i){ return '<div><em>' + (i + 1) + '</em><span>' + x[0] + ' ' + x[1] + '</span></div>'; }).join('');
       document.getElementById('pk-go').textContent = dn ? '확인' : '알림 켜기';
       pk.hidden = false; document.getElementById('pk-go').focus();
