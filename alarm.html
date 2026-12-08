@@ -6,70 +6,91 @@
 <!-- 보안 : 이 페이지는 우리 파일만 씁니다 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!-- 출문 알림 사용 방법 v2 (2026-12-08, 맨 위에서 삼성폰, 아이폰 고르기) : 처음 켜기, 차단 풀기 (갤럭시, 아이폰), 켜졌는지 확인, 근무 등록과 바꾸기, 알림이 안 올 때 -->
+<!-- 출문 알림 사용 방법 v3 (2026-12-08) : 작업자 순서대로. 지금 내 상태 → 처음 켜기 → 실수로 차단했을 때 (1 상황 알기, 2 폰에서 풀기, 3 앱에서 확인, 4 완료 화면 확인, 5 첫 알림) → 근무 → 안 올 때 → 궁금한 것 -->
 <title>출문 알림 사용 방법</title>
 <meta name="theme-color" content="#0c1a3d">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-  :root{--navy:#0c1a3d;--blue:#1a73e8;--red:#e5262b;--bg:#f4f6fa;--text:#111;--sub:#4b5568;--line:#dde3ee;--yel:#facc15}
+  :root{--navy:#0c1a3d;--blue:#1a73e8;--red:#e5262b;--grn:#16a34a;--bg:#f4f6fa;--text:#111;--sub:#4b5568;--line:#dde3ee;--yel:#facc15}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);word-break:keep-all;overflow-wrap:anywhere;
     font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+  body.os-and .only-ios,body.os-ios .only-and{display:none!important}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
   header{background:linear-gradient(135deg,#0c1a3d,#1b3470);color:#fff;padding:22px 16px 20px;text-align:center}
   header img{width:56px;height:56px;border-radius:14px;display:block;margin:0 auto 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
   header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.5px}
   header p{margin:6px 0 0;font-size:15px;font-weight:600;opacity:.92}
 
-  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 4px}
-  nav a{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:#fff;border:2px solid var(--line);
-    color:var(--text);text-decoration:none;font-size:15px;font-weight:800}
-  nav a em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:13px;font-weight:900}
-  nav a.hot{border-color:var(--red);background:#fff7f7}nav a.hot em{background:var(--red)}
+  .pick{margin:16px 2px 6px;font-size:14px;font-weight:900;color:var(--sub)}
+  .tabs{display:flex;margin:0 0 4px;background:#e3e8f0;border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5;box-shadow:0 4px 14px rgba(20,30,60,.12)}
+  .tabs button{flex:1;border:0;background:none;padding:12px 6px;border-radius:11px;font:inherit;font-size:17px;font-weight:800;color:#4b5568;cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(20,30,60,.12)}
 
-  section{margin-top:26px;scroll-margin-top:12px}
-  h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;font-weight:900;letter-spacing:-.4px}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+  nav a{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:#fff;border:2px solid var(--line);
+    color:var(--text);text-decoration:none;font-size:15px;font-weight:800;line-height:1.3}
+  nav a em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:13px;font-weight:900}
+  nav a.hot{grid-column:1/-1;border-color:var(--red);background:#fff7f7;font-size:16.5px;padding:14px}nav a.hot em{background:var(--red)}
+
+  section{margin-top:28px;scroll-margin-top:70px}
+  h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;font-weight:900;letter-spacing:-.4px;line-height:1.3}
   h2 em{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:16px}
-  section.hot h2 em{background:var(--red)}
+  section.hot>h2 em{background:var(--red)}
   h3{margin:18px 0 8px;font-size:17px;font-weight:900}
   .box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:600;line-height:1.65;color:#222}
   .box b{font-weight:900}
-  .box+.box{margin-top:10px}
+  .box+.box,.box+.ck,.ck+.box{margin-top:10px}
   .red{border-color:var(--red);background:#fff7f7}
-  .grn{border-color:#16a34a;background:#f0fdf4}
   .mut{color:var(--sub);font-size:14px}
+  .big{font-size:17px}
 
   ol.st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
   ol.st li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:2px solid var(--line);
     border-radius:14px;padding:12px 14px;font-size:16px;font-weight:700;line-height:1.5}
   ol.st li>i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#1c1400;font-weight:900;font-size:15px}
   ol.st li small{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--sub)}
-  q{quotes:none;font-weight:900;color:var(--blue);white-space:nowrap}.nw{white-space:nowrap}
+  q{quotes:none;font-weight:900;color:var(--blue);white-space:nowrap}
+  .nw{white-space:nowrap}
   .k{display:inline-block;padding:0 6px;border-radius:6px;background:#eef2f8;border:1px solid #cfd8e6;font-weight:900;white-space:nowrap}
 
-  .tabs{display:flex;margin:0 0 12px;background:#e3e8f0;border-radius:14px;padding:4px}
-  .tabs button{flex:1;border:0;background:none;padding:12px 6px;border-radius:11px;font:inherit;font-size:17px;font-weight:800;color:#4b5568;cursor:pointer}
-  .tabs button.on{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(20,30,60,.12)}
-  .pg[hidden]{display:none}
-  .pick{margin:16px 2px 6px;font-size:14px;font-weight:900;color:var(--sub)}
-  .tabs.top{margin:0 0 4px;position:sticky;top:6px;z-index:5;box-shadow:0 4px 14px rgba(20,30,60,.12)}
-  body.os-and .only-ios,body.os-ios .only-and{display:none!important}
-  .lv{margin:16px 0 8px;padding:8px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:900}
-  .lv span{font-weight:700;opacity:.8;font-size:13px;margin-left:4px}
-  .br{margin:12px 0 6px;font-size:16px;font-weight:900;color:var(--navy)}
+  .stp{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+  .stp>.h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--navy);color:#fff}
+  .stp>.h em{flex:none;font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:900}
+  .stp>.h b{font-size:17px;font-weight:900;line-height:1.35}
+  .stp>.b{padding:14px}
+  .stp>.b>p{margin:0 0 10px;font-size:15.5px;font-weight:700;line-height:1.6}
+  .way{margin:12px 0 8px;padding:8px 12px;border-radius:10px;background:#eef2f8;font-size:15px;font-weight:900;color:var(--navy)}
+  .way span{font-weight:700;color:var(--sub);font-size:13px;margin-left:4px}
+  .br{margin:12px 0 6px;font-size:15.5px;font-weight:900;color:var(--navy)}
+  .stp ol.st li{border-width:1.5px}
 
-  /* 화면 모양 그림 */
+  .ck{margin-top:10px;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.55;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+  .ck>i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:900;font-size:15px}
+  .ck b{font-weight:900}
+  .ck.ok{background:#f0fdf4;border:2px solid #86efac}.ck.ok>i{background:var(--grn)}
+  .ck.ng{background:#fff7f7;border:2px solid #fca5a5}.ck.ng>i{background:var(--red)}
+  .ck.inf{background:#eff6ff;border:2px solid #93c5fd}.ck.inf>i{background:var(--blue)}
+  .ck a,.box a,ol.st a{color:var(--blue);font-weight:900}
+
   .mk{margin:10px 0 4px;padding:14px;border-radius:18px;background:#0b1530;color:#e2e8f0}
   .mk .cap{font-size:12.5px;font-weight:800;color:#94a3b8;margin-bottom:8px}
+  .mk2{display:grid;grid-template-columns:1fr;gap:10px}
   .pr{background:#fff;color:#111;border-radius:14px;padding:14px;font-size:14.5px;font-weight:700}
   .pr p{margin:0 0 12px;line-height:1.45}
   .pr .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .pr .bt span{position:relative;display:block;text-align:center;padding:11px 0;border-radius:10px;font-weight:900;font-size:15.5px}
+  .pr .bt>span{display:block;text-align:center;padding:11px 0;border-radius:10px;font-weight:900;font-size:15.5px}
   .pr .no{background:#f1f5f9;color:#64748b;text-decoration:line-through}
   .pr .ok{background:var(--blue);color:#fff;outline:3px solid var(--yel);outline-offset:2px}
   .pr .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:13px;font-weight:900;text-align:center}
   .pr .tg span:first-child{color:var(--red)}.pr .tg span:last-child{color:#15803d}
+  .sh{background:#13224a;border:1px solid #2b3f72;border-radius:14px;padding:12px}
+  .sh .tg{display:inline-block;background:var(--yel);color:#1c1400;border-radius:5px;padding:1px 6px;font-size:11.5px;font-weight:900;margin-right:6px}
+  .sh .tt{font-size:16px;font-weight:900;color:#fff}
+  .sh .tt.r{color:#fca5a5}
+  .sh .ln{margin-top:8px;font-size:13px;color:#cbd5e1;font-weight:700;line-height:1.6}
+  .sh .bn{margin-top:10px;text-align:center;background:var(--yel);color:#1c1400;border-radius:10px;padding:9px 0;font-size:14px;font-weight:900}
   .toast{margin:0 auto;max-width:280px;text-align:center;background:#16a34a;color:#fff;border-radius:99px;padding:10px 14px;font-size:15px;font-weight:900}
   .offl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#7f1d1d;border:1px solid #f87171;color:#fecaca;border-radius:12px;padding:11px 12px;font-size:14.5px;font-weight:900}
   .offl span{white-space:nowrap;font-size:13px;color:#fff}
@@ -82,12 +103,14 @@
   .cd .wk div{background:rgba(255,255,255,.05);border-radius:7px;padding:5px 0}
   .cd .wk b{display:block;color:#e2e8f0;font-size:11.5px;margin-top:1px}
   .cd .wk .t{background:rgba(250,204,21,.18);outline:1px solid var(--yel)}.cd .wk .t b{color:var(--yel)}
-  .cd .nw{margin-top:10px;background:rgba(34,197,94,.12);border:1px solid #166534;border-radius:10px;padding:9px 10px}
-  .cd .nw b{display:block;color:#86efac;font-size:15px;font-weight:900}.cd .nw u{text-decoration:none;font-size:12.5px;color:#cbd5e1;font-weight:700}
+  .cd .nw2{margin-top:10px;background:rgba(34,197,94,.12);border:1px solid #166534;border-radius:10px;padding:9px 10px}
+  .cd .nw2 b{display:block;color:#86efac;font-size:15px;font-weight:900}.cd .nw2 u{text-decoration:none;font-size:12.5px;color:#cbd5e1;font-weight:700}
   .cd .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
   .cd .r2 span{text-align:center;padding:9px 0;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid #2b3f72;font-size:13.5px;font-weight:900;color:#fff}
-  .ar{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:800;color:#fde68a}
-  .ar div::before{content:'→ ';color:var(--yel)}
+  .nt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.95);color:#111;border-radius:14px;padding:10px 12px}
+  .nt img{width:34px;height:34px;border-radius:8px}
+  .nt small{display:block;font-size:11.5px;color:#64748b;font-weight:700}
+  .nt b{display:block;font-size:14px;font-weight:900}
   .wq{background:#13224a;border:1px solid #2b3f72;border-radius:14px;padding:12px}
   .wq .t1{font-size:13px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
   .wq .t1 em{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--yel);color:#1c1400;font-style:normal;font-size:11px}
@@ -100,6 +123,16 @@
   .wq .sg span{text-align:center;padding:6px 0;font-size:12px;color:#cbd5e1}
   .wq .sg .on{background:var(--yel);color:#1c1400}
   .wq .we{color:#fca5a5}
+
+  details{background:#fff;border:2px solid var(--line);border-radius:14px;margin-top:8px}
+  details>summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;font-size:15.5px;font-weight:900;line-height:1.45;position:relative}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:'Q';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px;margin-right:8px;vertical-align:1px}
+  details>summary::after{content:'+';position:absolute;right:14px;top:10px;font-size:22px;font-weight:700;color:var(--sub)}
+  details[open]>summary::after{content:'−'}
+  details>div{padding:0 14px 14px;font-size:15px;font-weight:600;line-height:1.65;color:#222}
+  details>div b{font-weight:900}
+  details a{color:var(--blue);font-weight:900}
 
   .go{display:block;margin:12px 0 0;padding:15px;border-radius:16px;background:var(--red);color:#fff;text-align:center;
     text-decoration:none;font-size:18px;font-weight:900;box-shadow:0 6px 18px rgba(229,38,43,.3)}
@@ -122,25 +155,50 @@
 <div class="wrap">
 
   <div class="pick">내 폰 고르기</div>
-  <div class="tabs top" role="tablist">
+  <div class="tabs" role="tablist">
     <button type="button" data-os="and" role="tab">삼성폰</button>
     <button type="button" data-os="ios" role="tab">아이폰</button>
   </div>
 
   <nav>
+    <a href="#s2" class="hot"><em>!</em><span>실수로 <span class="only-and">「차단」</span><span class="only-ios">「허용 안 함」</span> 눌렀을 때</span></a>
+    <a href="#s0"><em>0</em>지금 내 상태 보기</a>
     <a href="#s1"><em>1</em>처음 켜기</a>
-    <a href="#s2" class="hot"><em>2</em><span class="only-and">「차단」 눌렀을 때</span><span class="only-ios">「허용 안 함」 눌렀을 때</span></a>
-    <a href="#s3"><em>3</em>켜졌는지 확인</a>
-    <a href="#s4"><em>4</em>근무 등록, 바꾸기</a>
-    <a href="#s5"><em>5</em>알림이 안 올 때</a>
-    <a href="#s0"><em>i</em>알림 시각</a>
+    <a href="#s3"><em>3</em>근무 등록, 바꾸기</a>
+    <a href="#s4"><em>4</em>알림이 안 올 때</a>
+    <a href="#s5"><em>Q</em>궁금한 것</a>
+    <a href="#s6"><em>i</em>알림 시각</a>
   </nav>
+
+  <!-- 0. 지금 내 상태 -->
+  <section id="s0">
+    <h2><em>0</em>지금 내 알림 상태 보기</h2>
+    <div class="box">오늘 안전확인을 마치면 나오는 <b>「확인 완료」</b> 화면, 초록 체크 바로 아래 <b>「출문 알림 일정」</b> 칸 보기<br><span class="mut">오늘 이미 안전확인을 했으면 다시 로그인만 해도 이 화면</span></div>
+    <div class="mk mk2">
+      <div>
+        <div class="cap">켜진 상태</div>
+        <div class="cd">
+          <div class="hd"><i>보안</i>출문 알림 일정<s>자동</s></div>
+          <div class="td">오늘 OFF 근무</div>
+          <div class="wk"><div>월<b>OFF</b></div><div>화<b>OFF</b></div><div class="t">수<b>OFF</b></div><div>목<b>OFF</b></div><div>금<b>OFF</b></div><div>토<b>휴무</b></div><div>일<b>휴무</b></div></div>
+          <div class="nw2"><b>수 17:50 알림 예정</b><u>이번 주 근무표대로 자동</u></div>
+          <div class="r2"><span>오늘만 바꾸기</span><span>이번 주 근무 고치기</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap">꺼진 상태 (칸 맨 위에 빨간 줄)</div>
+        <div class="offl">출문 알림 꺼진 상태<span>켜는 법 보기 ›</span></div>
+      </div>
+    </div>
+    <div class="ck ok"><i>✓</i><div><b class="nw">「17:50 알림 예정」</b>처럼 시각이 보이면 켜진 상태<br><span class="mut">쉬는 날은 「오늘은 알림 없는 날」</span></div></div>
+    <div class="ck ng"><i>!</i><div><b>빨간 줄</b>이 보이면 꺼진 상태 → <a href="#s2">실수로 눌렀을 때</a> 순서대로 하기</div></div>
+  </section>
 
   <!-- 1. 처음 켜기 -->
   <section id="s1">
     <h2><em>1</em>처음 켜기 (한 번만)</h2>
     <ol class="st">
-      <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로 열기<small><span class="only-and">크롬, 인터넷 창에서 주소로 열지 않기</span><span class="only-ios">사파리 창에서 주소로 열지 않기</span></small></div></li>
+      <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로 열기<small><span class="only-and">카톡, 크롬, 인터넷 창에서 주소로 열지 않기</span><span class="only-ios">카톡, 사파리 창에서 주소로 열지 않기</span></small></div></li>
       <li><i>2</i><div>로그인</div></li>
       <li><i>3</i><div><q>「알림 켜기」</q> 누르기</div></li>
       <li><i>4</i><div>폰이 띄운 창에서 꼭 <q>「허용」</q> 누르기</div></li>
@@ -148,103 +206,132 @@
     <div class="mk">
       <div class="cap">폰이 띄우는 창 (폰마다 모양 조금씩 차이)</div>
       <div class="pr"><p>안전확인 알림 허용</p>
-        <div class="bt"><span class="no"><b class="only-and">차단</b><b class="only-ios">허용 안 함</b></span><span class="ok">허용</span></div>
+        <div class="bt"><span class="no"><span class="only-and">차단</span><span class="only-ios">허용 안 함</span></span><span class="ok">허용</span></div>
         <div class="tg"><span>누르지 않기</span><span>이것 누르기</span></div></div>
     </div>
-    <div class="box red"><b class="only-and">「차단」</b><b class="only-ios nw">「허용 안 함」</b>을 누르면 앱이 다시 물어볼 수 없는 상태<br>그때는 아래 <b>2번</b> 순서대로 폰에서 직접 풀기</div>
+    <div class="ck ok"><i>✓</i><div>화면 위에 <b>「출문 알림 켜기 완료」</b>가 뜨면 끝<br><span class="mut">이어서 나오는 「이번 주 근무 확인」 저장까지 하기</span></div></div>
+    <div class="ck ng"><i>!</i><div>바탕화면 아이콘이 아직 없으면 <a href="guide.html">앱 설치 방법</a>부터 하기</div></div>
   </section>
 
-  <!-- 2. 차단 풀기 -->
+  <!-- 2. 실수로 차단 -->
   <section id="s2" class="hot">
-    <h2><em>2</em><span><span class="only-and">「차단」</span><span class="only-ios">「허용 안 함」</span> 눌렀을 때 다시 켜기</span></h2>
-    <div class="pg only-and">
-      <div class="lv">1단계<span>가장 쉬운 방법</span></div>
-      <ol class="st">
-        <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘을 손가락으로 <b>길게 꾹</b> 누르기</div></li>
-        <li><i>2</i><div>작은 메뉴에서 <q>「앱 정보」</q> 또는 <span class="k">ⓘ</span> 누르기</div></li>
-        <li><i>3</i><div><q>「알림」</q> 누르기</div></li>
-        <li><i>4</i><div><q>「알림 허용」</q> 스위치 켜기<small>파란색으로 바뀌면 끝</small></div></li>
-      </ol>
+    <h2><em>!</em><span>실수로 <span class="only-and">「차단」</span><span class="only-ios nw">「허용 안 함」</span> 눌렀을 때</span></h2>
+    <div class="box red big">걱정하지 않아도 되는 상황<br><b>폰 설정에서 1분이면 다시 켜기 가능</b><br><span class="mut">아래 순서를 위에서부터 하나씩 따라 하기</span></div>
 
-      <div class="lv">2단계<span>1단계로 안 되면</span></div>
-      <div class="box mut">어느 인터넷으로 설치했는지 모르면 두 개 모두 확인</div>
-      <div class="br">삼성 인터넷</div>
-      <ol class="st">
-        <li><i>1</i><div><q>「삼성 인터넷」</q> 앱 열기<small>파란 행성 모양 아이콘</small></div></li>
-        <li><i>2</i><div>화면 아래 오른쪽 <span class="k">≡</span> 누르기</div></li>
-        <li><i>3</i><div><q>「설정」</q> 누르기</div></li>
-        <li><i>4</i><div><q>「사이트 및 다운로드」</q> 누르기</div></li>
-        <li><i>5</i><div><q>「알림」</q> 누르기<small>안 보이면 「사이트 권한」 안에 있는 「알림」</small></div></li>
-        <li><i>6</i><div>목록에서 <b>sung5790-hue</b> 로 시작하는 주소 누르기</div></li>
-        <li><i>7</i><div><q>「허용」</q>으로 바꾸기</div></li>
-      </ol>
-      <div class="br">크롬 (Chrome)</div>
-      <ol class="st">
-        <li><i>1</i><div><q>「Chrome」</q> 앱 열기<small>빨강, 노랑, 초록 동그라미 아이콘</small></div></li>
-        <li><i>2</i><div>화면 위 오른쪽 <span class="k">⋮</span> 누르기</div></li>
-        <li><i>3</i><div><q>「설정」</q> 누르기</div></li>
-        <li><i>4</i><div><q>「사이트 설정」</q> 누르기</div></li>
-        <li><i>5</i><div><q>「알림」</q> 누르기</div></li>
-        <li><i>6</i><div><q>「차단됨」</q> 아래 <b>sung5790-hue</b> 로 시작하는 주소 누르기</div></li>
-        <li><i>7</i><div><q>「허용」</q> 선택</div></li>
-      </ol>
-
-      <div class="lv">3단계<span>그래도 알림이 안 오면</span></div>
-      <ol class="st">
-        <li><i>1</i><div>폰 <q>「설정」</q> 열기</div></li>
-        <li><i>2</i><div><q>「알림」</q> → <q>「앱 알림」</q> 누르기</div></li>
-        <li><i>3</i><div><q>「안전확인」</q>, <q>「삼성 인터넷」</q>, <q>「Chrome」</q> 모두 켜기</div></li>
-      </ol>
-    </div>
-
-    <div class="pg only-ios">
-      <ol class="st">
-        <li><i>1</i><div>폰 <q>「설정」</q> 앱 열기</div></li>
-        <li><i>2</i><div><q>「알림」</q> 누르기</div></li>
-        <li><i>3</i><div>목록에서 <q>「안전확인」</q> 누르기</div></li>
-        <li><i>4</i><div><q>「알림 허용」</q> 스위치 켜기<small>초록색으로 바뀌면 끝</small></div></li>
-      </ol>
-      <div class="box red">목록에 <b>「안전확인」</b>이 없으면 바탕화면에 추가가 안 된 상태<br>아래 <b>설치 방법</b>대로 바탕화면에 추가부터 하기</div>
-    </div>
-
-    <div class="box grn" style="margin-top:12px">다 풀었으면 바로 아래 <b>3번</b>으로 제대로 켜졌는지 확인</div>
-  </section>
-
-  <!-- 3. 켜졌는지 확인 -->
-  <section id="s3">
-    <h2><em>3</em>제대로 켜졌는지 확인</h2>
-    <div class="box"><b>차단을 풀고 다시 들어가면 허용 창이 안 뜨는 게 정상</b><br>이미 「허용」으로 바꿔둬서 폰이 다시 묻지 않는 것<br><span class="mut">혹시 허용 창이 뜨면 「허용」 누르기</span></div>
-
-    <h3>확인 1. 로그인할 때</h3>
-    <div class="mk">
-      <div class="cap">화면 위에 잠깐 뜨는 글자</div>
-      <div class="toast">출문 알림 켜기 완료</div>
-      <div class="ar"><div>이 글자가 뜨고 「이번 주 근무 확인」 창이 나오면 성공</div></div>
-    </div>
-
-    <h3>확인 2. 「확인 완료」 화면</h3>
-    <div class="box mut">오늘 안전확인을 다 마치면 나오는 화면, 초록 체크 바로 아래<br>오늘 이미 안전확인을 했으면 다시 로그인만 해도 이 화면</div>
-    <div class="mk">
-      <div class="cap">켜진 상태 (성공)</div>
-      <div class="cd">
-        <div class="hd"><i>보안</i>출문 알림 일정<s>자동</s></div>
-        <div class="td">오늘 OFF 근무</div>
-        <div class="wk"><div>월<b>OFF</b></div><div>화<b>OFF</b></div><div class="t">수<b>OFF</b></div><div>목<b>OFF</b></div><div>금<b>OFF</b></div><div>토<b>휴무</b></div><div>일<b>휴무</b></div></div>
-        <div class="nw"><b>수 17:50 알림 예정</b><u>이번 주 근무표대로 자동</u></div>
-        <div class="r2"><span>오늘만 바꾸기</span><span>이번 주 근무 고치기</span></div>
+    <div class="stp">
+      <div class="h"><em>순서 1</em><b>지금 무슨 상황인지 알기</b></div>
+      <div class="b">
+        <p>누른 뒤 아래 화면 중 하나가 나오면 알림이 꺼진 상태</p>
+        <div class="mk mk2">
+          <div class="sh"><span class="tg">보안</span><span class="tt">출문 알림 켜는 법</span>
+            <div class="ln">켜는 순서 4줄</div><div class="bn">다 했으면 누르기</div></div>
+          <div class="sh"><span class="tt r">출문 알림 꺼진 상태</span><div class="ln">폰 설정에서 알림 켜기</div><div class="bn">확인</div></div>
+        </div>
+        <div class="ck inf"><i>i</i><div>앱에서 다시 <b>「알림 켜기」</b>를 눌러도, 앱을 껐다 켜도 <b>허용 창은 다시 안 뜨는 것</b>이 정상<br><span class="mut">폰이 「<span class="only-and">차단</span><span class="only-ios">허용 안 함</span>」을 기억해서 다시 묻지 않는 것, 그래서 폰 설정에서 직접 풀기</span></div></div>
+        <div class="ck inf"><i>i</i><div>오늘 안전확인은 그대로 하기<br><span class="mut">「다 했으면 누르기」는 순서 2를 끝낸 뒤 누르기</span></div></div>
       </div>
-      <div class="ar"><div>「17:50 알림 예정」처럼 시각이 보이면 성공</div><div>쉬는 날은 「오늘은 알림 없는 날」도 성공</div></div>
     </div>
-    <div class="mk">
-      <div class="cap">꺼진 상태 (아직 안 된 것)</div>
-      <div class="offl">출문 알림 꺼진 상태<span>켜는 법 보기 ›</span></div>
-      <div class="ar"><div>맨 위에 이 빨간 줄이 있으면 아직 꺼진 상태</div><div>빨간 줄 눌러서 나오는 순서대로 다시 하기</div></div>
+
+    <div class="stp only-and">
+      <div class="h"><em>순서 2</em><b>폰에서 풀기 (삼성폰)</b></div>
+      <div class="b">
+        <div class="way">방법 A<span>먼저 이것부터</span></div>
+        <ol class="st">
+          <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘을 손가락으로 <b>길게 꾹</b> 누르기</div></li>
+          <li><i>2</i><div>작은 메뉴에서 <q>「앱 정보」</q> 또는 <span class="k">ⓘ</span> 누르기</div></li>
+          <li><i>3</i><div>맨 위 이름이 <b>「안전확인」</b>인지 보기</div></li>
+          <li><i>4</i><div><q>「알림」</q> 누르기</div></li>
+          <li><i>5</i><div><q>「알림 허용」</q> 스위치 켜기</div></li>
+        </ol>
+        <div class="ck ok"><i>✓</i><div>스위치가 <b>파란색</b>이면 방법 A 끝 → <b>순서 3</b>으로</div></div>
+        <div class="ck ng"><i>!</i><div>아래 경우는 <b>방법 B</b>까지 하기<br>
+          <span class="mut">「앱 정보」 메뉴가 없는 경우<br>맨 위 이름이 「삼성 인터넷」 또는 「Chrome」인 경우<br>방법 A 하고 순서 3에서 아직 꺼진 상태로 나오는 경우</span></div></div>
+
+        <div class="way">방법 B<span>인터넷 앱 안에서 풀기</span></div>
+        <div class="box mut">안전확인을 설치한 인터넷 앱에서 풀기<br>어느 쪽으로 설치했는지 모르면 두 개 모두 하기</div>
+        <div class="br">삼성 인터넷</div>
+        <ol class="st">
+          <li><i>1</i><div><q>「삼성 인터넷」</q> 앱 열기<small>파란 행성 모양 아이콘</small></div></li>
+          <li><i>2</i><div>화면 아래 오른쪽 <span class="k">≡</span> 누르기</div></li>
+          <li><i>3</i><div><q>「설정」</q> 누르기</div></li>
+          <li><i>4</i><div><q>「사이트 및 다운로드」</q> 누르기</div></li>
+          <li><i>5</i><div><q>「알림」</q> 누르기<small>안 보이면 「사이트 권한」 안에 있는 「알림」 누르기</small></div></li>
+          <li><i>6</i><div><b>sung5790-hue</b> 로 시작하는 주소 찾기<small>목록 아래쪽 「차단」 쪽에 있는 경우가 많음, 끝까지 내려 보기</small></div></li>
+          <li><i>7</i><div>주소를 눌러 <q>「허용」</q>으로 바꾸기</div></li>
+        </ol>
+        <div class="br">크롬 (Chrome)</div>
+        <ol class="st">
+          <li><i>1</i><div><q>「Chrome」</q> 앱 열기<small>빨강, 노랑, 초록 동그라미 아이콘</small></div></li>
+          <li><i>2</i><div>화면 위 오른쪽 <span class="k">⋮</span> 누르기</div></li>
+          <li><i>3</i><div><q>「설정」</q> 누르기</div></li>
+          <li><i>4</i><div><q>「사이트 설정」</q> 누르기</div></li>
+          <li><i>5</i><div><q>「알림」</q> 누르기</div></li>
+          <li><i>6</i><div><q>「차단됨」</q> 아래 <b>sung5790-hue</b> 로 시작하는 주소 찾기</div></li>
+          <li><i>7</i><div>주소를 눌러 <q>「허용」</q> 선택</div></li>
+        </ol>
+        <div class="ck ok"><i>✓</i><div>주소 옆이 <b>「허용」</b>으로 바뀌면 방법 B 끝 → <b>순서 3</b>으로</div></div>
+        <div class="ck ng"><i>!</i><div>목록에 주소가 없으면 그 인터넷 앱으로 설치한 게 아닌 것 → 다른 인터넷 앱 확인</div></div>
+      </div>
+    </div>
+
+    <div class="stp only-ios">
+      <div class="h"><em>순서 2</em><b>폰에서 풀기 (아이폰)</b></div>
+      <div class="b">
+        <ol class="st">
+          <li><i>1</i><div>폰 <q>「설정」</q> 앱 열기<small>회색 톱니바퀴 아이콘</small></div></li>
+          <li><i>2</i><div><q>「알림」</q> 누르기</div></li>
+          <li><i>3</i><div>목록에서 <q>「안전확인」</q> 누르기</div></li>
+          <li><i>4</i><div><q>「알림 허용」</q> 스위치 켜기</div></li>
+        </ol>
+        <div class="ck ok"><i>✓</i><div>스위치가 <b>초록색</b>이면 끝 → <b>순서 3</b>으로</div></div>
+        <div class="ck ng"><i>!</i><div>목록에 「안전확인」이 없으면 바탕화면에 추가가 안 된 상태<br><a href="guide.html">앱 설치 방법</a>대로 바탕화면에 추가부터 하기</div></div>
+      </div>
+    </div>
+
+    <div class="stp">
+      <div class="h"><em>순서 3</em><b>앱으로 돌아와서 켜졌는지 보기</b></div>
+      <div class="b">
+        <ol class="st">
+          <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘 누르기<small>앱이 열려 있던 상태면 그 화면으로 돌아오기만 해도 확인</small></div></li>
+          <li><i>2</i><div>로그인 화면이 나오면 로그인</div></li>
+        </ol>
+        <div class="ck inf"><i>i</i><div><b>허용 창이 안 뜨는 게 정상</b><br><span class="mut">폰 설정에서 이미 허용으로 바꿔서 다시 묻지 않는 것<br>혹시 허용 창이 뜨면 「허용」 누르기</span></div></div>
+        <div class="mk">
+          <div class="cap">성공하면 화면 위에 잠깐 뜨는 글자</div>
+          <div class="toast">출문 알림 켜기 완료</div>
+        </div>
+        <div class="ck ok"><i>✓</i><div><b>「출문 알림 켜기 완료」</b>가 뜨면 성공<br><b>「이번 주 근무 확인」</b> 창이 나와도 성공<br><span class="mut">근무 7칸 채우고 「이 근무로 저장」</span></div></div>
+        <div class="ck ng"><i>!</i><div><b>「출문 알림 켜는 법」</b>이 또 나오면 아직 꺼진 상태<br><span class="mut only-and">순서 2 방법 B를 삼성 인터넷, 크롬 두 곳 모두 하기</span><span class="mut only-ios">순서 2를 다시 보고 스위치가 초록색인지 확인</span></div></div>
+      </div>
+    </div>
+
+    <div class="stp">
+      <div class="h"><em>순서 4</em><b>「확인 완료」 화면에서 마지막 확인</b></div>
+      <div class="b">
+        <p>오늘 안전확인을 마치고 나오는 「확인 완료」 화면, 「출문 알림 일정」 칸 보기</p>
+        <div class="ck ok"><i>✓</i><div><b>빨간 줄이 없고</b> <span class="nw">「17:50 알림 예정」</span>처럼 시각이 보이면 완전히 끝</div></div>
+        <div class="ck ng"><i>!</i><div>맨 위에 <b>「출문 알림 꺼진 상태」</b> 빨간 줄이 있으면 빨간 줄 눌러서 다시 하기</div></div>
+      </div>
+    </div>
+
+    <div class="stp">
+      <div class="h"><em>순서 5</em><b>첫 알림 받아 보기</b></div>
+      <div class="b">
+        <p>근무 날 퇴근 10분 전, 이렇게 도착</p>
+        <div class="mk"><div class="nt"><img src="icon-192.png" alt=""><div><small>안전확인</small><b>[보안] 멈춰! MDM 확인했는가?</b></div></div></div>
+        <ol class="st">
+          <li><i>1</i><div>알림 누르기</div></li>
+          <li><i>2</i><div>MDM, 소지품 확인</div></li>
+          <li><i>3</i><div><q>「확인」</q> 누르고 출문</div></li>
+        </ol>
+        <div class="ck ng"><i>!</i><div>시각이 지나도 안 오면 아래 <a href="#s4">알림이 안 올 때</a> 보기</div></div>
+      </div>
     </div>
   </section>
 
-  <!-- 4. 근무 등록, 바꾸기 -->
-  <section id="s4">
-    <h2><em>4</em>근무 등록, 바꾸기</h2>
+  <!-- 3. 근무 -->
+  <section id="s3">
+    <h2><em>3</em>근무 등록, 바꾸기</h2>
     <h3>매주 첫 로그인 : 이번 주 근무 확인</h3>
     <div class="mk">
       <div class="cap">이번 주 근무 확인 창</div>
@@ -261,32 +348,49 @@
       <li><i>2</i><div>다른 날만 한 칸씩 눌러서 바꾸기<small>토, 일 특근 날은 OFF, 쉬는 날은 휴무</small></div></li>
       <li><i>3</i><div><q>「이 근무로 저장」</q> 누르기<small>7칸 모두 채워야 저장</small></div></li>
     </ol>
-    <div class="box mut">알림을 켜기 전에는 근무 등록이 안 되는 상태<br>알림 켜는 법이 먼저 나오면 1번, 2번부터 하기</div>
-
-    <h3>근무가 바뀐 날 : 「확인 완료」 화면 아래 버튼 2개</h3>
+    <h3>근무가 바뀐 날 : 「확인 완료」 화면 아래 버튼</h3>
     <ol class="st">
       <li><i>A</i><div><q>「오늘만 바꾸기」</q><small>오늘 하루만 근무가 다를 때 (오늘만 SW, 오늘 쉬는 날 등)</small></div></li>
       <li><i>B</i><div><q>「이번 주 근무 고치기」</q><small>이번 주 여러 날이 바뀌었을 때</small></div></li>
     </ol>
   </section>
 
-  <!-- 5. 안 올 때 -->
-  <section id="s5">
-    <h2><em>5</em>알림이 안 올 때</h2>
+  <!-- 4. 안 올 때 -->
+  <section id="s4">
+    <h2><em>4</em>알림이 안 올 때</h2>
     <ol class="st">
-      <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로만 열기<small><span class="only-and">크롬, 인터넷 창으로 쓰면 알림 등록이 안 되는 상태</span><span class="only-ios">사파리 창으로 쓰면 알림 등록이 안 되는 상태</span></small></div></li>
-      <li><i>2</i><div>「확인 완료」 화면에 빨간 줄이 있는지 보기<small>있으면 빨간 줄 눌러서 다시 켜기</small></div></li>
+      <li><i>1</i><div>「확인 완료」 화면에 빨간 줄이 있는지 보기<small>있으면 <a href="#s2">실수로 눌렀을 때</a> 순서대로 하기</small></div></li>
+      <li><i>2</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로만 열기<small><span class="only-and">카톡, 크롬, 인터넷 창에서는 알림 등록이 안 되는 상태</span><span class="only-ios">카톡, 사파리 창에서는 알림 등록이 안 되는 상태</span></small></div></li>
       <li class="only-and"><i>3</i><div>방해 금지 끄기<small>화면 위에서 아래로 내려서 「방해 금지」 꺼진 것 확인</small></div></li>
       <li class="only-and"><i>4</i><div>절전 예외 넣기<small>설정 → 배터리 → 백그라운드 사용 제한 → 「절전 예외 앱」에 안전확인, 삼성 인터넷, Chrome 추가</small></div></li>
       <li class="only-ios"><i>3</i><div>집중 모드 끄기<small>화면 오른쪽 위에서 아래로 내려서 「집중 모드」 꺼진 것 확인</small></div></li>
       <li class="only-ios"><i>4</i><div>설정 → 알림 → 「안전확인」 에서 「잠금 화면」, 「배너」 켜기</div></li>
       <li><i>5</i><div>이번 주 근무가 맞는지 보기<small>휴무로 된 날은 알림 없는 날</small></div></li>
     </ol>
-    <div class="box">그래도 모르겠으면 <b>「확인 완료」 화면을 캡처</b>해서 관리자에게 보내기</div>
+    <div class="box" style="margin-top:10px">그래도 모르겠으면 <b>「확인 완료」 화면을 캡처</b>해서 관리자에게 보내기</div>
+  </section>
+
+  <!-- 5. 궁금한 것 -->
+  <section id="s5">
+    <h2><em>Q</em>궁금한 것</h2>
+    <details><summary>앱을 다시 켜면 허용 창이 다시 뜨는지</summary>
+      <div><b>안 뜨는 게 정상</b><br>한 번 막으면 폰이 기억해서 앱이 다시 물어볼 수 없는 상태<br>그래서 <a href="#s2">순서 2</a>대로 폰 설정에서 직접 풀기</div></details>
+    <details><summary>설정에서 풀고 들어갔는데 허용 창이 안 뜨는 경우</summary>
+      <div><b>정상, 이미 허용으로 바꿔둔 것</b><br>화면 위에 「출문 알림 켜기 완료」가 뜨면 성공<br>「이번 주 근무 확인」 창이 나와도 성공<br>확실히 보려면 「확인 완료」 화면에 빨간 줄이 없는지 보기</div></details>
+    <details><summary>「다 했으면 누르기」를 눌렀는데 「아직 꺼진 상태」로 나오는 경우</summary>
+      <div>폰 설정에서 아직 안 풀린 것<br><span class="only-and">방법 A만 했으면 방법 B까지, 삼성 인터넷과 크롬 두 곳 모두 하기</span><span class="only-ios">설정 → 알림 → 「안전확인」 스위치가 초록색인지 다시 보기</span></div></details>
+    <details><summary>제대로 켜졌는지 한 번에 아는 방법</summary>
+      <div>「확인 완료」 화면 「출문 알림 일정」 칸<br><b>빨간 줄이 없고 <span class="nw">「17:50 알림 예정」</span>처럼 시각이 보이면 켜진 상태</b><br>쉬는 날은 「오늘은 알림 없는 날」</div></details>
+    <details class="only-and"><summary>삼성 인터넷인지 크롬인지 모르는 경우</summary>
+      <div>두 곳 모두 순서 2 방법 B대로 확인<br>주소가 목록에 있는 쪽이 설치한 인터넷 앱</div></details>
+    <details><summary>「이번 주 근무 확인」 창이 안 나오는 경우</summary>
+      <div>알림을 켜야 근무 등록이 열리는 순서<br>알림을 켜면 바로 이어서 나오는 창<br>켠 뒤에는 「확인 완료」 화면 「이번 주 근무 고치기」로도 열기 가능</div></details>
+    <details><summary>알림이 꺼져 있으면 오늘 안전확인을 못 하는지</summary>
+      <div><b>알림이 꺼져 있어도 오늘 안전확인은 그대로 가능</b><br>켜는 법 창을 닫으면 원래 순서대로 진행</div></details>
   </section>
 
   <!-- 알림 시각 -->
-  <section id="s0">
+  <section id="s6">
     <h2><em>i</em>알림 시각 (근무표대로 자동)</h2>
     <table class="tbl">
       <tr><th>근무</th><th>1번째</th><th>안 누르면</th></tr>
@@ -294,7 +398,7 @@
       <tr><td><b>SW</b></td><td><b>21:50</b></td><td>21:55</td></tr>
       <tr><td><b>GY</b><small>다음 날 새벽</small></td><td><b>05:50</b></td><td>05:55</td></tr>
     </table>
-    <div class="box mut" style="margin-top:10px">HPA 평일 OFF 16:50, JDP 평일 SW 20:50<br>주말 특근은 모든 PJT 17:50<br>알림 문구 「[보안] 멈춰! MDM 확인했는가?」</div>
+    <div class="box mut" style="margin-top:10px">HPA 평일 OFF 16:50, JDP 평일 SW 20:50<br>주말 특근은 모든 PJT 17:50</div>
   </section>
 
   <a class="go" href="./">안전확인 열기</a>
@@ -306,13 +410,13 @@
   function show(os){
     [].forEach.call(tabs, function(b){ var on = b.getAttribute('data-os') === os; b.className = on ? 'on' : ''; b.setAttribute('aria-selected', on); });
     document.body.className = 'os-' + os;
-    try { localStorage.setItem('osf_alarm_os', os); } catch (e) {}
+    try { localStorage.setItem('osf_os', os); } catch (e) {}
   }
   [].forEach.call(tabs, function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-os')); }); });
-  // 폰 종류를 보고 처음 화면을 고릅니다
+  // 폰 종류를 보고 처음 화면을 고릅니다 (한 번 고르면 그대로, 설치 방법 페이지와 같이 씀)
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var keep = ''; try { keep = localStorage.getItem('osf_alarm_os') || ''; } catch (e) {}
+  var keep = ''; try { keep = localStorage.getItem('osf_os') || ''; } catch (e) {}
   show(keep === 'and' || keep === 'ios' ? keep : (ios ? 'ios' : 'and'));
 })();
 </script>
