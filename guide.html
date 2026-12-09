@@ -171,7 +171,7 @@
     <div class="ent-ch" role="tablist">
       <button type="button" data-e="kk" role="tab"><i style="background:#fee500;box-shadow:0 0 0 1px #d4bf00"></i>카톡</button>
       <button type="button" data-e="gg" role="tab"><i style="background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)"></i>구글</button>
-      <button type="button" data-e="cr" role="tab"><i style="background:conic-gradient(#db4437 0 33%,#f4b400 0 66%,#0f9d58 0)"></i>크롬</button>
+      <button type="button" data-e="cr" role="tab"><i style="background:conic-gradient(#db4437 0 33%,#f4b400 0 66%,#0f9d58 0)"></i>크롬 앱</button>
       <button type="button" data-e="sf" role="tab"><i style="background:#1a73e8"></i>사파리</button>
       <button type="button" data-e="sb" role="tab"><i style="background:#6b4ce6"></i>삼성<br>인터넷</button>
     </div>
@@ -408,7 +408,7 @@
     [].forEach.call(epn, function(p){ p.classList.toggle('on', p.getAttribute('data-e') === k); }); }
   [].forEach.call(ech, function(b){ b.addEventListener('click', function(){ ent(b.getAttribute('data-e')); }); });
   var now = /KAKAOTALK/i.test(ua) ? 'kk' : /GSA\//.test(ua) ? 'gg' : /SamsungBrowser/i.test(ua) ? 'sb' : /CriOS|Chrome\//.test(ua) && !/; wv\)/.test(ua) ? 'cr' : ios && /Safari/.test(ua) ? 'sf' : '';
-  if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>지금</u>'); }
+  if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>현재</u>'); }
   ent(now || (ios ? 'sf' : 'sb'));
   // 카톡 안 → 인터넷 앱으로 여는 버튼 (설치할 화면 = 안전확인 첫 화면)
   var app = new URL('./', location.href).href, host = app.replace(/^https?:\/\//, '');

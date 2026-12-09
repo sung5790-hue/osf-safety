@@ -1,6 +1,6 @@
 // 입구 페이지만 저장해 두는 작은 서비스 워커입니다.
 // 안전확인 화면(구글)은 저장하지 않고 늘 새로 받습니다.
-const CACHE = 'osf-safety-v45';
+const CACHE = 'osf-safety-v46';
 const PUSH_C = 'osf-push';   // 출문 알림 토큰 (지우지 않음)
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'admin/', 'admin/admin.webmanifest', 'logo-white.png', 'splash-ko.woff2', 'splash-en.woff2', 'splash-ost.woff2', 'splash-tl.woff2', 'splash-cgi.woff2', 'splash-pfi.woff2', 'splash-s500.woff2', 'icon-192.png', 'icon-512.png', 'icon-admin-192.png', 'icon-admin-512.png'];
 self.addEventListener('install', e => {
