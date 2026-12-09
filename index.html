@@ -158,6 +158,9 @@
   #splash{background-color:transparent}
   #splash .bgc{position:absolute;inset:0;background:#040915;transition:opacity var(--bt,1s) ease-in-out var(--bd,0s)}
   #splash.out .bgc{opacity:0}
+  /* 아랫단 이음 : 아이폰 일부(홈 화면 앱)에서 로고 화면이 바닥까지 안 내려와 아래 바탕색과 줄이 생기던 것. 로고 화면 맨 아래 64px 을 바탕색(#0a1326)으로 부드럽게 이어 줄을 없앰 (2026-12-09) */
+  #splash .sfoot{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(180deg,rgba(10,19,38,0),#0a1326);transition:opacity var(--bt,1s) ease-in-out var(--bd,0s)}
+  #splash.out .sfoot{opacity:0}
   #splash .scan{width:100vw;transform:translateX(-50%) scaleX(0)}
   @keyframes scan{0%{transform:translateX(-50%) scaleX(0);opacity:1}70%{transform:translateX(-50%) scaleX(.92);opacity:1}100%{transform:translateX(-50%) scaleX(1);opacity:0}}
   #splash .line{width:170px;transform:scaleX(0)}
@@ -300,7 +303,8 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v44</small></div>
+  <i class="sfoot" aria-hidden="true"></i>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v45</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -335,13 +339,14 @@
   /* 크리스마스 : 천천히 내리는 눈 + 아래쪽 옅은 눈 안개 + 오로라를 겨울 밤 청록으로 살짝 */
   #splash[data-ssn=xm] .sky,#splash[data-ssn=xm] .amb,#splash[data-ssn=xm] .ptc{display:none!important}   /* 크리스마스는 눈만 : 반짝이는 별, 작은 빛 점 빼기 (2026-12-09) */
   #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}
-  /* 크리스마스 따뜻함 : 「Merry Christmas」 둘레 연한 붉은 금빛 빛무리 (숨 쉬듯) + 눈송이 5개 중 1개꼴 살구빛. 오로라는 청록 그대로 (2026-12-09) */
+  /* 크리스마스 따뜻함 : 「Merry Christmas」 둘레 연한 붉은 금빛 빛무리 (숨 쉬듯) + 아래쪽 금빛 한 색. 오로라는 청록 그대로 (2026-12-09) */
   #splash[data-ssf][data-ssn=xm] .ssc>span{position:relative}
   #splash[data-ssf][data-ssn=xm] .ssc::before{content:'';position:absolute;left:50%;top:50%;width:min(118vw,470px);height:210px;margin:-105px 0 0 calc(min(118vw,470px) / -2);border-radius:50%;pointer-events:none;
   background:radial-gradient(ellipse 50% 50% at 50% 52%,rgba(255,178,140,.17) 0%,rgba(236,112,104,.09) 42%,rgba(160,70,90,.03) 66%,transparent 78%);opacity:0;animation:xgl 2.4s ease-out 1.3s forwards,xgb 5s ease-in-out 3.7s infinite alternate}
   @keyframes xgl{to{opacity:1}}@keyframes xgb{from{opacity:1}to{opacity:.72}}
-  #splash[data-ssn=xm] .ssn i:nth-child(5n+2) b{background:#ffe6cf;box-shadow:0 0 calc(var(--z) * 1.8) rgba(255,176,128,.8)}
-  #splash[data-ssn=xm] .ssn i:nth-child(11n+4) b{background:#ffd7c4;box-shadow:0 0 calc(var(--z) * 1.8) rgba(255,140,120,.7)}
+  #splash[data-ssf][data-ssn=xm] .b .pg i{background:linear-gradient(90deg,#c9954f,#ffe2a8);box-shadow:0 0 8px rgba(255,200,130,.8)}   /* 아래쪽 색 하나로 : 로딩 줄 금빛 (Merry Christmas 와 같은 색) */
+  #splash[data-ssf][data-ssn=xm] .b .pg i::after{background:#fff3dc;box-shadow:0 0 10px 2px rgba(255,200,130,.9)}
+  #splash[data-ssf][data-ssn=xm] .t .a{background-image:linear-gradient(90deg,#7dd3fc,#bfe3ff 45%,#7dd3fc 90%)}   /* 「our future」 끝 보라 빼기 */
   #splash[data-ssf][data-ssn=xm] .ssn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(205,225,255,.07),rgba(205,225,255,.02) 55%,transparent)}
   /* 눈 : 바깥 i = 떨어짐(살짝 바람 방향), 안쪽 b = 좌우로 살랑임. 먼 눈 작고 느리게, 가까운 눈 크고 흐리게. 오로라 아래를 지나며 빛을 받음 (2026-12-09) */
   #splash[data-ssn=xm] .ssn i{width:0;height:0;animation:snf var(--d) linear var(--dl) infinite}

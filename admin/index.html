@@ -149,6 +149,9 @@
   #splash{background-color:transparent}
   #splash .bgc{position:absolute;inset:0;background:#0a0805;transition:opacity var(--bt,1s) ease-in-out var(--bd,0s)}
   #splash.out .bgc{opacity:0}
+  /* 아랫단 이음 : 아이폰 일부(홈 화면 앱)에서 로고 화면이 바닥까지 안 내려와 아래 바탕색과 줄이 생기던 것. 로고 화면 맨 아래 64px 을 바탕색(#0a1326)으로 부드럽게 이어 줄을 없앰 (2026-12-09) */
+  #splash .sfoot{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(180deg,rgba(10,19,38,0),#0a1326);transition:opacity var(--bt,1s) ease-in-out var(--bd,0s)}
+  #splash.out .sfoot{opacity:0}
   #splash .scan{width:100vw;transform:translateX(-50%) scaleX(0)}
   @keyframes scan{0%{transform:translateX(-50%) scaleX(0);opacity:1}70%{transform:translateX(-50%) scaleX(.92);opacity:1}100%{transform:translateX(-50%) scaleX(1);opacity:0}}
   #splash .line{width:170px;transform:scaleX(0)}
@@ -234,7 +237,8 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v30</small></div>
+  <i class="sfoot" aria-hidden="true"></i>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v31</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
