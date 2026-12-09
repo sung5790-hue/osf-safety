@@ -234,7 +234,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v28</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v29</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -270,8 +270,12 @@
   #splash[data-ssn=xm] .sky,#splash[data-ssn=xm] .amb,#splash[data-ssn=xm] .ptc{display:none!important}   /* 크리스마스는 눈만 : 반짝이는 별, 작은 빛 점 빼기 (2026-12-09) */
   #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}
   #splash[data-ssf][data-ssn=xm] .ssn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(205,225,255,.07),rgba(205,225,255,.02) 55%,transparent)}
-  #splash[data-ssn=xm] .ssn i{background:#fff;box-shadow:0 0 5px rgba(255,255,255,.55);animation:snw var(--d) linear var(--dl) infinite}
-  @keyframes snw{0%{transform:translate3d(0,-4vh,0)}50%{transform:translate3d(calc(var(--x) * .5 + var(--w)),52vh,0)}100%{transform:translate3d(var(--x),106vh,0)}}
+  /* 눈 : 바깥 i = 떨어짐(살짝 바람 방향), 안쪽 b = 좌우로 살랑임. 먼 눈 작고 느리게, 가까운 눈 크고 흐리게. 오로라 아래를 지나며 빛을 받음 (2026-12-09) */
+  #splash[data-ssn=xm] .ssn i{width:0;height:0;animation:snf var(--d) linear var(--dl) infinite}
+  #splash[data-ssn=xm] .ssn i b{position:absolute;left:0;top:0;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);border-radius:50%;background:#fff;opacity:var(--o);
+    filter:blur(var(--bl));box-shadow:0 0 calc(var(--z) * 1.3) rgba(255,255,255,.5);animation:sws var(--sp) ease-in-out var(--sd) infinite alternate}
+  @keyframes snf{0%{transform:translate3d(0,-6vh,0)}100%{transform:translate3d(var(--x),106vh,0)}}
+  @keyframes sws{0%{transform:translate3d(calc(var(--a) * -1),0,0)}100%{transform:translate3d(var(--a),0,0)}}
   /* 새해 : 아래에서 떠오르는 새벽빛 + 위로 오르는 금빛 + 오로라를 새벽 금빛으로 */
   #splash[data-ssf][data-ssn=ny] .aur,#splash[data-ssf][data-ssn=ny] .aurgl{filter:hue-rotate(150deg) saturate(.8) brightness(1.04)}
   #splash[data-ssn=ny] .ssn::before{content:'';position:absolute;left:-20%;right:-20%;bottom:-38%;height:70%;border-radius:50%;
@@ -297,10 +301,12 @@
   var d = document.createElement('div'); d.className = 'ssn'; d.setAttribute('aria-hidden', 'true');
   var W = innerWidth, h = '', n, i, r = Math.random;
   if (ss === 'xm') {
-    n = W < 600 ? 48 : 76;
-    for (i = 0; i < n; i++) { var z = r(), bk = i % 8 === 0, sz = bk ? 6 + z * 3 : 1.8 + z * 2.8, du = bk ? 11 : 17 - z * 8;   // 가까운 눈일수록 크고 빠름, 8개 중 1개는 흐린 큰 눈
-      h += '<i style="left:' + (r() * 100).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;opacity:' + (bk ? .2 : .4 + z * .5).toFixed(2) +
-        ';filter:blur(' + (bk ? 2.2 : z > .8 ? .6 : 0) + 'px);--d:' + du.toFixed(1) + 's;--dl:' + (-r() * du).toFixed(1) + 's;--x:' + ((r() - .5) * 60).toFixed(0) + 'px;--w:' + ((r() - .5) * 24).toFixed(0) + 'px"></i>'; }
+    n = W < 600 ? 80 : 120;   // 폰 80개 (2026-12-09)
+    for (i = 0; i < n; i++) { var ly = i % 8 === 0 ? 2 : r() < .5 ? 0 : 1;   // 0 먼 눈, 1 가운데, 2 가까운 큰 눈 (8개 중 1개)
+      var Q = [[1.1, .9, .3, .2, 20, 6, 5, 5, 3, 2, 0], [2, 1.6, .6, .3, 12, 4, 10, 10, 2.4, 1.8, 0], [6, 4, .16, .12, 7.5, 2, 18, 16, 2, 1.5, 2.4]][ly];
+      var sz = Q[0] + r() * Q[1], op = Q[2] + r() * Q[3], du = Q[4] + r() * Q[5], am = Q[6] + r() * Q[7], sp = Q[8] + r() * Q[9];
+      h += '<i style="left:' + (r() * 106).toFixed(1) + '%;--d:' + du.toFixed(1) + 's;--dl:' + (-r() * du).toFixed(1) + 's;--x:' + (-(12 + ly * 22 + r() * 10)).toFixed(0) + 'px">' +
+        '<b style="--z:' + sz.toFixed(1) + 'px;--o:' + op.toFixed(2) + ';--bl:' + Q[10] + 'px;--a:' + am.toFixed(0) + 'px;--sp:' + sp.toFixed(1) + 's;--sd:' + (-r() * sp).toFixed(1) + 's"></b></i>'; }
   } else {
     n = W < 600 ? 18 : 28;
     for (i = 0; i < n; i++) { var zz = r(), s2 = 1.4 + zz * 1.8, d2 = 5 + r() * 5;
@@ -312,7 +318,7 @@
   c.innerHTML = ss === 'xm'
     ? '<span class="e">SEASON’S GREETINGS</span><span class="h"><span class="g">Merry Christmas</span></span><span class="r"></span><span class="u">SAFE HOLIDAYS</span>'
     : '<span class="y"><span class="g">' + Y + '</span></span><span class="h"><span class="g">Happy New Year</span></span><span class="r"></span><span class="u">A SAFE NEW START</span>';
-  var au = s.querySelector('.aur'); s.insertBefore(d, au ? au.nextSibling : s.firstChild);   // 오로라 바로 위, 로고 뒤
+  var au = s.querySelector('.aur'); s.insertBefore(d, au && ss === 'xm' ? au : au ? au.nextSibling : s.firstChild);   // 눈은 오로라 아래 (빛을 받게), 새해 금빛은 오로라 위. 모두 로고 뒤
   s.appendChild(c);
   // 자리 : SAFETY FIRST(로딩 줄) 아래와 OSF SOLUTION 위 사이 빈 곳 한가운데. 좁으면 작게, 더 좁으면 위아래 작은 글 빼기
   var fit = function(){ try {
