@@ -234,7 +234,7 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v27</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v28</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -267,6 +267,7 @@
   @keyframes ssnf{to{opacity:1}}
   #splash .ssn i{position:absolute;top:0;border-radius:50%;will-change:transform}
   /* 크리스마스 : 천천히 내리는 눈 + 아래쪽 옅은 눈 안개 + 오로라를 겨울 밤 청록으로 살짝 */
+  #splash[data-ssn=xm] .sky,#splash[data-ssn=xm] .amb,#splash[data-ssn=xm] .ptc{display:none!important}   /* 크리스마스는 눈만 : 반짝이는 별, 작은 빛 점 빼기 (2026-12-09) */
   #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}
   #splash[data-ssf][data-ssn=xm] .ssn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(205,225,255,.07),rgba(205,225,255,.02) 55%,transparent)}
   #splash[data-ssn=xm] .ssn i{background:#fff;box-shadow:0 0 5px rgba(255,255,255,.55);animation:snw var(--d) linear var(--dl) infinite}
