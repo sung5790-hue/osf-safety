@@ -309,7 +309,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v48</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v49</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -412,7 +412,9 @@
     if (H > av) { c.classList.add('cp'); H = c.offsetHeight; }
     if (H * .8 > av) { c.classList.add('cp2'); H = c.offsetHeight; }
     var k = Math.min(1, av / H); if (k < .55) { c.style.display = 'none'; return; }
-    c.style.top = (top + (av - H * k) / 2) + 'px'; c.style.bottom = 'auto';
+    // 자리는 아래쪽(OSF SOLUTION 과 같은 기준, 맨 아래 여백 포함)에 묶음 : 아이폰이 여백을 늦게 알려 줘도 둘이 같이 움직여 안 겹침
+    var y = top + (av - H * k) / 2, sh = s.clientHeight, sb = Math.max(0, sh - (b.offsetTop + b.offsetHeight) - 30);
+    c.style.top = 'auto'; c.style.bottom = 'calc(' + Math.round(sh - y - H - sb) + 'px + env(safe-area-inset-bottom,0px))';
     if (k < 1) c.style.transform = 'scale(' + k.toFixed(3) + ')';
   } catch (e) {} };
   fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
