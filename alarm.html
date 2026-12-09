@@ -144,6 +144,24 @@
   .tbl th{background:#f1f4f9;font-size:13.5px;color:var(--sub);font-weight:800}
   .tbl td b{font-size:18px;font-weight:900;color:var(--navy)}
   .tbl td small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+  /* 들어온 곳 5가지 (2026-12-09) */
+  .ent{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+  .ent>.h{padding:12px 14px 4px;font-size:16px;font-weight:900}
+  .ent>.h span{margin-left:6px;font-size:13px;font-weight:800;color:var(--sub)}
+  .ent-ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 10px 10px}
+  .ent-ch button{position:relative;border:1.5px solid var(--line);background:#f8fafc;border-radius:12px;padding:9px 2px 8px;font:inherit;font-size:13.5px;font-weight:800;color:#334155;line-height:1.25;cursor:pointer;min-height:58px}
+  .ent-ch button i{display:block;width:10px;height:10px;margin:0 auto 5px;border-radius:50%}
+  .ent-ch button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(12,26,61,.25)}
+  .ent-ch button u{position:absolute;left:50%;top:-8px;transform:translateX(-50%);text-decoration:none;white-space:nowrap;font-size:10.5px;font-weight:900;background:var(--yel);color:#1c1400;border-radius:99px;padding:1px 6px}
+  .ent-pn{display:none;padding:2px 14px 14px}.ent-pn.on{display:block}
+  .ent-pn .t{font-size:17px;font-weight:900;line-height:1.4}
+  .ent-pn .pl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+  .ent-pn .pl span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:13.5px;font-weight:900}
+  .ent-pn .pl .y{background:#dcfce7;color:#166534}.ent-pn .pl .n{background:#fee2e2;color:#991b1b}.ent-pn .pl .m{background:#fef9c3;color:#854d0e}
+  .ent-pn .ds{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--sub);line-height:1.55}
+  .ent-pn ol.st li{padding:10px 12px;font-size:15.5px}
+  .ent a.in{color:var(--blue);font-weight:900}
+  .ent .go3{display:block;margin-top:0;text-align:center;font-size:14.5px;font-weight:900;color:var(--blue);text-decoration:none}
 </style>
 </head>
 <body>
@@ -153,6 +171,76 @@
   <p>퇴근 10분 전, 폰으로 MDM 확인 알림 도착</p>
 </header>
 <div class="wrap">
+  <!-- 들어온 곳 5가지 : 카톡, 구글, 크롬, 사파리, 삼성 인터넷 (2026-12-09) -->
+  <div class="ent" id="ent">
+    <div class="h">들어온 곳 고르기<span>지금 이 화면 자동 선택</span></div>
+    <div class="ent-ch" role="tablist">
+      <button type="button" data-e="kk" role="tab"><i style="background:#fee500;box-shadow:0 0 0 1px #d4bf00"></i>카톡</button>
+      <button type="button" data-e="gg" role="tab"><i style="background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)"></i>구글</button>
+      <button type="button" data-e="cr" role="tab"><i style="background:conic-gradient(#db4437 0 33%,#f4b400 0 66%,#0f9d58 0)"></i>크롬</button>
+      <button type="button" data-e="sf" role="tab"><i style="background:#1a73e8"></i>사파리</button>
+      <button type="button" data-e="sb" role="tab"><i style="background:#6b4ce6"></i>삼성<br>인터넷</button>
+    </div>
+
+    <div class="ent-pn" data-e="kk">
+      <div class="t">카톡에서 링크를 누른 경우</div>
+      <div class="pl"><span class="n">설치 불가</span><span class="n">알림 불가</span></div>
+      <p class="ds">카톡 안 화면은 오늘 안전확인만 가능<br>인터넷 앱으로 옮겨서 설치</p>
+      <ol class="st">
+        <li><i>1</i><div>화면 오른쪽 아래 <span class="k">⋮</span> 누르기<small>아이폰은 오른쪽 아래 공유 모양</small></div></li>
+        <li><i>2</i><div><q>「다른 브라우저로 열기」</q> 누르기<small>아이폰은 「Safari로 열기」</small></div></li>
+        <li><i>3</i><div>삼성폰 <q>「삼성 인터넷」</q>, 아이폰 <q>「사파리」</q> 고르기</div></li>
+        <li><i>4</i><div>열린 화면에서 바탕화면에 추가<small><a class="in" href="guide.html#st2">설치 방법 순서 2</a> 그림 보기</small></div></li>
+      </ol>
+    </div>
+
+    <div class="ent-pn" data-e="gg">
+      <div class="t">구글에서 검색하거나 구글 주소로 연 경우</div>
+      <div class="pl"><span class="n">설치 불가</span><span class="n">알림 불가</span></div>
+      <p class="ds">구글 앱 안 화면, <b>「Google Apps Script」</b> 글자가 보이는 화면은 알림 불가<br>구글 주소로 만든 아이콘도 알림 불가</p>
+      <ol class="st">
+        <li><i>1</i><div>카톡 공지의 <q>「안전확인 설치 링크」</q> 누르기<small>또는 이 페이지 맨 아래 「안전확인 열기」</small></div></li>
+        <li><i>2</i><div>구글 앱 안이면 오른쪽 위 <span class="k">⋮</span> → <q>「Chrome에서 열기」</q><small>아이폰은 공유 모양 → 「Safari에서 열기」</small></div></li>
+        <li><i>3</i><div>열린 화면에서 바탕화면에 추가<small><a class="in" href="guide.html#st2">설치 방법 순서 2</a> 그림 보기</small></div></li>
+        <li><i>4</i><div>예전 구글 주소 아이콘은 길게 꾹 눌러 「삭제」</div></li>
+      </ol>
+    </div>
+
+    <div class="ent-pn" data-e="cr">
+      <div class="t">크롬으로 연 경우</div>
+      <div class="pl"><span class="y">설치 가능</span><span class="m">알림은 아이콘으로 연 뒤</span></div>
+      <ol class="st">
+        <li><i>1</i><div>화면 위 오른쪽 <span class="k">⋮</span> 누르기<small>아이폰 크롬은 주소창 옆 공유 모양</small></div></li>
+        <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small>「앱 설치」로 보이면 그것 누르기</small></div></li>
+        <li><i>3</i><div><q>「설치」</q> 또는 <q>「추가」</q> 누르기</div></li>
+        <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
+      </ol>
+    </div>
+
+    <div class="ent-pn" data-e="sf">
+      <div class="t">사파리로 연 경우 (아이폰)</div>
+      <div class="pl"><span class="y">설치 가능</span><span class="m">알림은 아이콘으로 연 뒤</span></div>
+      <p class="ds">아이폰은 사파리 창 그대로는 알림 불가<br>꼭 바탕화면에 추가한 아이콘으로 열기</p>
+      <ol class="st">
+        <li><i>1</i><div>화면 아래 <b>공유 버튼</b> 누르기<small>네모에 위 화살표 모양, 안 보이면 ⋯ → 「공유」</small></div></li>
+        <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기</div></li>
+        <li><i>3</i><div>오른쪽 위 <q>「추가」</q> 누르기</div></li>
+        <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
+      </ol>
+    </div>
+
+    <div class="ent-pn" data-e="sb">
+      <div class="t">삼성 인터넷으로 연 경우</div>
+      <div class="pl"><span class="y">설치 가능</span><span class="y">알림 가능</span></div>
+      <ol class="st">
+        <li><i>1</i><div>화면 아래 오른쪽 <span class="k">≡</span> 누르기</div></li>
+        <li><i>2</i><div><q>「+ 현재 페이지 추가」</q> 누르기</div></li>
+        <li><i>3</i><div><q>「홈 화면」</q> → <q>「추가」</q> 누르기</div></li>
+        <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
+      </ol>
+    </div>
+    <a class="go3" href="guide.html#st1" style="padding:0 0 14px">그림으로 자세히 보기 ›</a>
+  </div>
 
   <div class="pick">내 폰 고르기</div>
   <div class="tabs" role="tablist">
@@ -425,6 +513,14 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var keep = ''; try { keep = localStorage.getItem('osf_os') || ''; } catch (e) {}
   show(keep === 'and' || keep === 'ios' ? keep : (ios ? 'ios' : 'and'));
+  // 들어온 곳 5가지 : 지금 화면을 보고 자동 선택 (2026-12-09)
+  var ech = document.querySelectorAll('.ent-ch button'), epn = document.querySelectorAll('.ent-pn');
+  function ent(k){ [].forEach.call(ech, function(b){ var on = b.getAttribute('data-e') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    [].forEach.call(epn, function(p){ p.classList.toggle('on', p.getAttribute('data-e') === k); }); }
+  [].forEach.call(ech, function(b){ b.addEventListener('click', function(){ ent(b.getAttribute('data-e')); }); });
+  var now = /KAKAOTALK/i.test(ua) ? 'kk' : /GSA\//.test(ua) ? 'gg' : /SamsungBrowser/i.test(ua) ? 'sb' : /CriOS|Chrome\//.test(ua) && !/; wv\)/.test(ua) ? 'cr' : ios && /Safari/.test(ua) ? 'sf' : '';
+  if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>지금</u>'); }
+  ent(now || (ios ? 'sf' : 'sb'));
 })();
 </script>
 </body>
