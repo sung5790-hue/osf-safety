@@ -763,7 +763,7 @@
           return x;
         }).then(function(x){ return x || r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key(k)}); });
       }).then(function(x){ return {perm: 'granted', sub: JSON.parse(JSON.stringify(x))}; });
-    }).catch(function(e){ return {perm: (window.Notification && Notification.permission) || 'none', why: String(e && e.message || e).slice(0, 80)}; });
+    }).catch(function(e){ return {perm: (window.Notification && Notification.permission) || 'none', why: String(e && e.message || e).replace(/ for scope \([^)]*\)( with script \([^)]*\))?/, '').slice(0, 150)}; });
   }
   var pk = document.getElementById('pk'), src = null, org = '', K = '';
   function reply(o){ try { src && src.postMessage(o, org); } catch (e) {} }
