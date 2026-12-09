@@ -309,7 +309,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v50</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v51</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -464,7 +464,7 @@
       if (innerWidth > innerHeight) return;
       var H = Math.max(screen.width, screen.height), gap = H - document.documentElement.clientHeight;
       if (gap < 30 || gap > 140) return;
-      var top = f.getBoundingClientRect().top, h = Math.round(H - top - pb.offsetHeight);
+      var top = f.getBoundingClientRect().top, h = Math.round(document.documentElement.clientHeight - top);   // 아이폰이 알려 준 높이(예 813)까지만 : 그 아래로 늘리면 아이폰이 안 그려서 맨 아래 줄이 잘림 (2026-12-10)
       if (h > f.offsetHeight) f.style.height = h + 'px';
     }
     fit(); addEventListener('resize', function () { setTimeout(fit, 150); });
