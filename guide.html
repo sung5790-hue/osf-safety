@@ -139,17 +139,25 @@
   /* 가장 많이 막히는 곳 : 관리자 출문 알림 현황 기준 (2026-12-09) */
   .stk{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:0 0 14px}
   .stk .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px;font-weight:900;color:var(--navy);margin:0 0 10px}
-  .stk .h span{font-size:12.5px;font-weight:700;color:var(--sub)}
+  .stk .h{flex-wrap:wrap}.stk .h span{font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap}
   .stk a.sr{display:grid;grid-template-columns:26px minmax(0,1fr) 14px;gap:10px;align-items:center;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;background:#fafbfd}
   .stk a.sr+a.sr{margin-top:8px}
   .stk a.sr>em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13.5px;font-weight:900;display:grid;place-items:center}
   .stk a.sr>i{font-style:normal;color:#9aa4b5;font-size:20px;font-weight:700}
   .stk a.sr b{display:block;font-size:15.5px;font-weight:900;color:#111}
   .stk a.sr small{display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--sub)}
-  .stk a.sr small u{text-decoration:none;display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:900;line-height:19px}
+  .stk a.sr small u{text-decoration:none;display:inline;padding:0 7px;border-radius:999px;font-size:12px;font-weight:900;line-height:19px}
   .stk u.y{background:#fef3c7;color:#92400e}.stk u.r{background:#fee2e2;color:#991b1b}.stk u.g{background:#dcfce7;color:#166534}
+  .stk a.sr small.tg{display:flex;align-items:center;gap:6px}.stk a.sr small.tg u{flex:none;display:inline-block}
   .stk a.sr p{margin:5px 0 0;font-size:14px;font-weight:700;color:#1f2937;line-height:1.5}
   .stk .ft{margin-top:10px;font-size:13.5px;font-weight:800;color:var(--sub);text-align:center}
+  /* 줄 끝에 단어 하나만 남지 않게 (2026-12-09) */
+  .ent .h{display:block}.ent .h span{display:block;margin:3px 0 0;white-space:nowrap}
+  .stk .h{display:block}.stk .h span{display:block;margin-top:3px}
+  body{text-wrap:pretty}
+  h1,h2,h3,summary,.t,.ck b,.stk a.sr b{text-wrap:balance}
+  .nw,.nw *,q{white-space:nowrap!important;text-wrap:nowrap!important}
+  q[style*="normal"]{white-space:normal!important;text-wrap:wrap!important}
 </style>
 </head>
 <body>
@@ -175,9 +183,9 @@
   <!-- 가장 많이 막히는 곳 : 관리자 출문 알림 현황 기준 (2026-12-09) -->
   <div class="stk" id="todo">
     <div class="h">가장 많이 막히는 곳<span>로그인 첫 화면 3칸으로 확인</span></div>
-    <a class="sr" href="alarm.html#s1"><em>1</em><div><b>「허용」을 안 누른 경우</b><small>「출문 알림 설정」 칸 <u class="y">미설정</u></small><p>앱에서 「알림 켜기」 → 폰 창에서 「허용」<br>허용 창을 그냥 닫으면 미설정 그대로</p></div><i>›</i></a>
-    <a class="sr" href="alarm.html#s2"><em>2</em><div><b>「차단」을 누른 경우</b><small>「출문 알림 설정」 칸 <u class="r">차단</u></small><p>앱 안에서는 못 푸는 상태<br>폰 설정에서 「허용」으로 바꾸기</p></div><i>›</i></a>
-    <a class="sr" href="alarm.html#s3"><em>3</em><div><b>근무 7칸을 저장 안 한 경우</b><small>알림은 켰는데 근무가 비어 있는 상태</small><p>「이번 주 근무 확인」 7칸 채우고 저장<br>「확인 완료」 화면 「이번 주 근무 고치기」로도 가능</p></div><i>›</i></a>
+    <a class="sr" href="alarm.html#s1"><em>1</em><div><b><span class="nw">「허용」을</span> 안 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="y">미설정</u></small><p>앱에서 「알림 켜기」 → 폰 창에서 「허용」<br>허용 창을 그냥 닫으면 미설정 그대로</p></div><i>›</i></a>
+    <a class="sr" href="alarm.html#s2"><em>2</em><div><b><span class="nw">「차단」을</span> 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="r">차단</u></small><p>앱 안에서는 못 푸는 상태<br>폰 설정에서 <span class="nw">「허용」으로</span> 바꾸기</p></div><i>›</i></a>
+    <a class="sr" href="alarm.html#s3"><em>3</em><div><b>근무 7칸을 저장 안 한 경우</b><small>알림은 켰는데 근무가 비어 있는 상태</small><p>「이번 주 근무 확인」 7칸 채우고 저장</p></div><i>›</i></a>
     <div class="ft">3칸 모두 <u class="g" style="text-decoration:none;padding:0 7px;border-radius:999px">완료</u> + 근무 7칸 저장이면 끝</div>
   </div>
 
@@ -214,9 +222,9 @@
     </div>
 
     <div class="ent-pn" data-e="gg">
-      <div class="t">구글 검색으로 들어간 경우</div>
-      <div class="pl"><span class="n">알림을 켤 수 없는 화면</span></div>
-      <p class="ds">화면 맨 위에 <b>「이 애플리케이션은 Google Apps Script 사용자가 <span class="nw">만들었습니다」 글자</span></b>가 보이면 이 경우<br>여기서 만든 바탕화면 아이콘도 <span class="nw">알림을 켤 수 없는 아이콘</span></p>
+      <div class="t">구글에서 들어간 경우</div>
+      <div class="ck ok" style="margin:0 0 8px"><i>✓</i><div><b>맨 위에 「Google Apps Script」 글자가 없으면 정상</b><br><span class="mut">크롬으로 연 화면과 같은 방법, 「크롬 앱」 칸대로 아이콘 만들기</span></div></div>
+      <div class="ck ng" style="margin:0 0 10px"><i>!</i><div><b>이 글자가 있으면 <span class="nw">구글 스크립트 화면</span></b><br><span class="mut">「이 애플리케이션은 Google Apps Script 사용자가 <span class="nw">만들었습니다」 글자</span><br>이 화면, 여기서 만든 아이콘은 알림을 켤 수 없는 상태 → 아래 순서대로</span></div></div>
       <ol class="st">
         <li><i>1</i><div>이 화면에서 만든 아이콘이 있으면 길게 꾹 눌러 「삭제」</div></li>
         <li><i>2</i><div>카톡 공지의 <q>「안전확인 설치 링크」</q> 누르기<small>또는 이 페이지 맨 아래 「안전확인 열기」</small></div></li>
@@ -230,7 +238,7 @@
       <div class="pl"><span class="y">아이콘 만들기 가능</span></div>
       <ol class="st">
         <li><i>1</i><div>화면 위 오른쪽 <span class="k">⋮</span> 누르기<small>아이폰 크롬은 주소창 옆 공유 모양</small></div></li>
-        <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small>「앱 설치」로 보이면 그것 누르기</small></div></li>
+        <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small><span class="nw">「앱 설치」로</span> 보이면 그것 누르기</small></div></li>
         <li><i>3</i><div><q>「설치」</q> 또는 <q>「추가」</q> 누르기</div></li>
         <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
       </ol>
@@ -241,7 +249,7 @@
       <div class="pl"><span class="y">아이콘 만들기 가능</span></div>
       <p class="ds">사파리 창에서는 알림을 켤 수 없는 상태<br>꼭 만든 아이콘으로 들어가서 알림 켜기</p>
       <ol class="st">
-        <li><i>1</i><div>화면 아래 <b>공유 버튼</b> 누르기<small>네모에 위 화살표 모양, 안 보이면 ⋯ → 「공유」</small></div></li>
+        <li><i>1</i><div>화면 아래 <b>공유 버튼</b> 누르기<small>네모에 위 화살표 모양, 안 보이면 ⋯ → 「공유」</small></div></li>
         <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기</div></li>
         <li><i>3</i><div>오른쪽 위 <q>「추가」</q> 누르기</div></li>
         <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
@@ -276,7 +284,7 @@
       <div class="only-and">
         <ol class="st">
           <li><i>1</i><div>카톡 공지의 <q>「안전확인 설치 링크」</q> 누르기<small>카톡 안에서 화면이 열린 상태</small></div></li>
-          <li><i>2</i><div>화면 <b>오른쪽 맨 아래</b> <span class="k">⋮</span> (점 3개) 누르기</div></li>
+          <li><i>2</i><div>화면 <b>오른쪽 맨 아래</b> <span class="nw"><span class="k">⋮</span> (점 3개)</span> 누르기</div></li>
           <li><i>3</i><div><q>「다른 브라우저로 열기」</q> 누르기</div></li>
           <li><i>4</i><div><q>「삼성 인터넷」</q> 누르기<small>「한 번만」, 「항상」 물으면 <span class="nw">아무거나 선택</span></small></div></li>
         </ol>
@@ -306,12 +314,12 @@
           <div class="ph"><div class="top"><span class="ad">안전확인 주소</span><span class="hl">⋮</span></div><div class="scr"><div>안전확인</div></div></div>
           <div class="tx">위 오른쪽 ⋮</div></div>
       </div>
-      <div class="ck ng"><i>!</i><div><span class="only-and">「다른 브라우저로 열기」가 없으면</span><span class="only-ios">「Safari로 열기」가 없으면</span><br><span class="mut">카톡 공지의 링크를 <b>길게 꾹</b> 눌러 「복사」 → <span class="only-and">삼성 인터넷</span><span class="only-ios">사파리</span> 앱을 열고 주소창에 <b>길게 꾹</b> 눌러 「붙여넣기」 → 이동</span></div></div>
+      <div class="ck ng"><i>!</i><div><span class="only-and">「다른 브라우저로 열기」 메뉴가 없으면</span><span class="only-ios">「Safari로 열기」 메뉴가 없으면</span><br><span class="mut">카톡 공지의 링크를 <b>길게 꾹</b> 눌러 「복사」 → <span class="only-and">삼성 인터넷</span><span class="only-ios">사파리</span> 앱을 열고 주소창에 <b>길게 꾹</b> 눌러 「붙여넣기」 → 이동</span></div></div>
     </div>
   </div>
 
-  <!-- 구글 검색 화면 (2026-12-09) -->
-  <div class="ck ng" style="margin:-4px 0 14px"><i>!</i><div><b>구글 검색으로 들어간 화면은 알림을 켤 수 없는 상태</b><br><span class="mut">화면 맨 위에 <b>「Google Apps Script」</b> 글자가 보이면 이 경우<br>꼭 카톡 공지의 <b>「안전확인 설치 링크」</b> 또는 아래 <b>「안전확인 열기」</b> 버튼으로 열기</span></div></div>
+  <!-- 구글 스크립트 화면 (2026-12-09) -->
+  <div class="ck ng" style="margin:-4px 0 14px"><i>!</i><div><b>구글 스크립트 화면은 알림을 켤 수 없는 상태</b><br><span class="mut">화면 맨 위에 <b>「Google Apps Script」</b> 글자가 보이면 이 화면<br>구글에서 들어가도 이 글자가 없으면 정상<br>꼭 카톡 공지의 <b>「안전확인 설치 링크」</b> 또는 아래 <b>「안전확인 열기」</b> 버튼으로 열기</span></div></div>
 
   <!-- ───────── 순서 2 ───────── -->
   <div class="stp" id="st2">
@@ -335,7 +343,7 @@
         <div class="way">크롬이면<span>화면 위 오른쪽 ⋮</span></div>
         <ol class="st">
           <li><i>1</i><div>화면 <b>위 오른쪽</b> <span class="k">⋮</span> 누르기</div></li>
-          <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small>「앱 설치」로 보이면 그것 누르기</small></div></li>
+          <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small><span class="nw">「앱 설치」로</span> 보이면 그것 누르기</small></div></li>
           <li><i>3</i><div><q>「설치」</q> 누르기<small>한 번 더 물으면 또 「설치」 또는 「추가」</small></div></li>
         </ol>
         <div class="ph">
@@ -346,7 +354,7 @@
 
       <div class="only-ios">
         <ol class="st">
-          <li><i>1</i><div>사파리 화면 아래 <b>공유 버튼</b> 누르기<small>네모에 위 화살표 모양, 안 보이면 오른쪽 아래 ⋯ 누른 뒤 「공유」</small></div></li>
+          <li><i>1</i><div>사파리 화면 아래 <b>공유 버튼</b> 누르기<small>네모에 위 화살표 모양, 안 보이면 오른쪽 아래 ⋯ 누른 뒤 「공유」</small></div></li>
           <li><i>2</i><div>메뉴를 아래로 내려 <q>「홈 화면에 추가」</q> 누르기</div></li>
           <li><i>3</i><div>오른쪽 위 <q>「추가」</q> 누르기<small>이름은 그대로 두기</small></div></li>
         </ol>
@@ -370,11 +378,11 @@
         <li><i>2</i><div>바탕화면 <q>「안전확인」</q> 아이콘 누르기</div></li>
         <li><i>3</i><div>로그인</div></li>
         <li><i>4</i><div><q>「알림 켜기」</q> 누르기</div></li>
-        <li><i>5</i><div>폰이 띄운 창에서 꼭 <q>「허용」</q> 누르기<small><span class="only-and">「차단」 누르지 않기</span><span class="only-ios">「허용 안 함」 누르지 않기</span></small></div></li>
+        <li><i>5</i><div>폰이 띄운 창에서 꼭 <q>「허용」</q> 누르기<small><span class="only-and"><span class="nw">「차단」은</span> 누르지 않기</span><span class="only-ios"><span class="nw">「허용 안 함」은</span> 누르지 않기</span></small></div></li>
         <li><i>6</i><div>「이번 주 근무 확인」 7칸 채우고 저장</div></li>
       </ol>
-      <div class="ck ok"><i>✓</i><div>로그인 첫 화면 3칸 <b><span class="nw">「본인 인증」</span>, <span class="nw">「바탕화면 앱」</span>, <span class="nw">「출문 알림 설정」</span></b>이 모두 초록 <b>「완료」</b>면 끝<br><span class="mut">삼성폰은 아이콘을 눌렀을 때 위에 주소창이 보여도 3칸이 「완료」면 정상</span></div></div>
-      <div class="ck ng"><i>!</i><div>실수로 <span class="only-and">「차단」을 눌렀으면</span><span class="only-ios">「허용 안 함」을 눌렀으면</span><br><a class="in" href="alarm.html#s2">출문 알림 사용 방법</a>에서 다시 켜는 순서 보기</div></div>
+      <div class="ck ok"><i>✓</i><div>로그인 첫 화면 3칸 <b><span class="nw">「본인 인증」</span>, <span class="nw">「바탕화면 앱」</span>, <span class="nw">「출문 알림 설정」</span></b>이 모두 초록 <span class="nw"><b>「완료」</b>면</span> 끝<br><span class="mut">삼성폰은 아이콘을 눌렀을 때 위에 주소창이 보여도 3칸이 <span class="nw">「완료」면 정상</span></span></div></div>
+      <div class="ck ng"><i>!</i><div>실수로 <span class="only-and"><span class="nw">「차단」을</span></span><span class="only-ios nw"><span class="nw">「허용 안 함」을</span></span> 눌렀으면<br><a class="in" href="alarm.html#s2">출문 알림 사용 방법</a>에서 다시 켜는 순서 보기</div></div>
     </div>
   </div>
 
@@ -393,17 +401,17 @@
   <details><summary>카톡 안에서 그냥 하면 안 되는지</summary>
     <div>오늘 안전확인은 되지만 <b>설치, 출문 알림이 안 되는 상태</b><br>매번 로그인도 다시 해야 하는 화면<br>한 번만 순서대로 설치하면 다음부터 아이콘 한 번으로 끝</div></details>
   <details><summary>바탕화면 아이콘이 2개 있는 경우</summary>
-    <div>두 아이콘을 하나씩 열어 로그인 첫 화면 3칸 보기<br><b>3칸이 모두 초록 「완료」로 나오는 아이콘</b>만 남기기<br>다른 아이콘은 길게 꾹 눌러 「삭제」<br><span class="mut">「Google Apps Script」 글자가 보이는 아이콘은 꼭 삭제</span></div></details>
-  <details><summary>구글 검색 화면에서 만든 아이콘인 경우</summary>
-    <div><b>알림을 켤 수 없는 아이콘</b><br>열었을 때 화면 맨 위에 「Google Apps Script」 글자가 보이면 이 아이콘<br>로그인 첫 화면 「바탕화면 앱」 칸이 빨간 <b>「다시 설치」</b>여도 이 아이콘<br>그 아이콘을 길게 꾹 눌러 「삭제」<br>아래 「안전확인 열기」 버튼 → 순서 2부터 다시 추가</div></details>
+    <div>두 아이콘을 하나씩 열어 로그인 첫 화면 3칸 보기<br><b>3칸이 모두 초록 <span class="nw">「완료」로</span> 나오는 아이콘</b>만 남기기<br>다른 아이콘은 길게 꾹 눌러 「삭제」<br><span class="mut">「Google Apps Script」 글자가 보이는 아이콘은 꼭 삭제</span></div></details>
+  <details><summary>「Google Apps Script」 글자가 뜨는 아이콘인 경우</summary>
+    <div><b>알림을 켤 수 없는 아이콘</b><br>열었을 때 화면 맨 위에 「Google Apps Script」 글자가 보이면 이 아이콘<br>로그인 첫 화면 「바탕화면 앱」 칸이 빨간 <span class="nw"><b>「다시 설치」</b>여도</span> 이 아이콘<br>그 아이콘을 길게 꾹 눌러 「삭제」<br>아래 「안전확인 열기」 버튼 → 순서 2부터 다시 추가</div></details>
   <details><summary>예전에 만든 아이콘이 있는 경우</summary>
-    <div>그 아이콘으로 열어 로그인 첫 화면 3칸 보기<br>3칸 모두 초록 「완료」면 그대로 쓰기<br>「바탕화면 앱」 칸이 빨간 「다시 설치」면 길게 꾹 눌러 「삭제」 → 이 페이지 순서 1부터 다시 설치</div></details>
-  <details class="only-and"><summary>메뉴에 <span class="nw">「현재 페이지 추가」</span>가 안 보이는 경우</summary>
-    <div>삼성 인터넷 버전마다 메뉴 이름이 조금 다른 상태<br>「추가」, 「홈 화면」, 「설치」 글자가 있는 메뉴 누르기<br>그래도 없으면 위 크롬 앱 순서대로 하기</div></details>
+    <div>그 아이콘으로 열어 로그인 첫 화면 3칸 보기<br>3칸 모두 초록 <span class="nw">「완료」면</span> 그대로 쓰기<br>「바탕화면 앱」 칸이 빨간 <span class="nw">「다시 설치」면</span> 길게 꾹 눌러 「삭제」 → 이 페이지 순서 1부터 다시 설치</div></details>
+  <details class="only-and"><summary>「현재 페이지 추가」 메뉴가 안 보이는 경우</summary>
+    <div>삼성 인터넷 버전마다 메뉴 이름이 조금 다른 상태<br>「추가」, 「홈 화면」, 「설치」 글자가 있는 메뉴 누르기<br>그래도 없으면 위 크롬 앱 순서대로 하기</div></details>
   <details><summary>폰을 바꾼 경우</summary>
     <div>새 폰에서 순서 1부터 다시 설치<br>로그인할 때 새 폰 등록이 막히면 관리자에게 연락</div></details>
   <details><summary>그래도 안 되는 경우</summary>
-    <div>지금 보이는 화면을 캡처해서 <b>각 PJT 리더</b> 또는 관리자에게 보내기<br>설치를 못 했어도 아래 빨간 버튼으로 오늘 안전확인은 바로 가능</div></details>
+    <div>지금 보이는 화면을 캡처해서 <b>각 PJT 리더</b> 또는 관리자에게 보내기<br>설치를 못 했어도 아래 빨간 버튼으로 오늘 안전확인은 바로 가능</div></details>
 
   <a class="go" href="./">안전확인 열기<small>설치할 화면, 오늘 안전확인도 여기서</small></a>
   <a class="go2" href="alarm.html">출문 알림 사용 방법 보기</a>
