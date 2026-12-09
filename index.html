@@ -300,12 +300,12 @@
   <div class="bar" id="bar"><i></i></div>
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v42</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v44</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
   @font-face{font-family:'OSF SI';src:url(splash-cgi.woff2) format('woff2');font-weight:500;font-style:italic;font-display:block}
-  @font-face{font-family:'OSF SN';src:url(splash-cgn.woff2) format('woff2');font-weight:300;font-display:block}
+  @font-face{font-family:'OSF SY';src:url(splash-pfi.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}   /* 새해 연도 : 기울인 고급 세리프 (Playfair Display Italic, 숫자만) (2026-12-09) */
   @font-face{font-family:'OSF SC';src:url(splash-s500.woff2) format('woff2');font-weight:500;font-display:block}
   /* 인사 문구 : 세리프 이탤릭 금박 + 가는 대문자. 흐림에서 또렷하게, 자간이 모이며 드러난 뒤 금빛이 한 번 지나감 */
   #splash .ssc{position:absolute;left:0;right:0;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
@@ -318,7 +318,7 @@
   #splash .ssc .u{color:rgba(222,230,246,.62);--t:2.35s}
   #splash .ssc .h,#splash .ssc .y{display:block;line-height:1.08;white-space:nowrap;opacity:0;transform:translateY(10px);filter:drop-shadow(0 0 14px rgba(242,201,122,.3));animation:hrv 1.6s cubic-bezier(.22,.8,.26,1) var(--t) forwards}
   #splash .ssc .h{font-family:'OSF SI',serif;font-style:italic;font-weight:500;font-size:37px;letter-spacing:5px;--t:1.45s;--ls:.2px}
-  #splash .ssc .y{font-family:'OSF SN',serif;font-weight:300;font-size:58px;letter-spacing:22px;padding-left:10px;--t:1.3s;--ls:10px;font-variant-numeric:lining-nums;margin-bottom:2px}
+  #splash .ssc .y{font-family:'OSF SY',serif;font-style:italic;font-weight:400;font-size:54px;letter-spacing:14px;padding-left:6px;--t:1.3s;--ls:6px;font-variant-numeric:lining-nums;margin-bottom:2px}
   #splash[data-ssn=ny] .ssc .h{font-size:27px;--t:1.6s}
   @keyframes hrv{to{opacity:1;transform:none;letter-spacing:var(--ls)}}   /* 흐림 없이 : 살짝 올라오며 옅게 → 또렷, 자간 모임 (아이폰에서 흐림이 한 번에 바뀌던 것 고침) */
   #splash .ssc .g{background:linear-gradient(100deg,#c79a4e 0%,#f1d9a4 18%,#fffaf0 27%,#ecca86 38%,#b98a3f 55%,#f4dca6 74%,#d9ad62 100%);background-size:260% 100%;background-position:100% 0;
@@ -350,7 +350,7 @@
   @keyframes snf{0%{transform:translate3d(0,-6vh,0)}100%{transform:translate3d(var(--x),106vh,0)}}
   @keyframes sws{0%{transform:translate3d(calc(var(--a) * -1),0,0)}100%{transform:translate3d(var(--a),0,0)}}
   /* 새해 : 아래에서 떠오르는 새벽빛 + 위로 오르는 금빛 + 오로라를 새벽 금빛으로 */
-  #splash[data-ssf][data-ssn=ny] .aur,#splash[data-ssf][data-ssn=ny] .aurgl{filter:hue-rotate(150deg) saturate(.8) brightness(1.04)}
+  #splash[data-ssf][data-ssn=ny] .aur,#splash[data-ssf][data-ssn=ny] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}   /* 새해도 오로라는 청록 그대로 : 새해 느낌은 금빛과 새벽빛으로 (2026-12-09) */
   #splash[data-ssn=ny] .ssn::before{content:'';position:absolute;left:-20%;right:-20%;bottom:-38%;height:70%;border-radius:50%;
     background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,196,120,.42) 0%,rgba(244,140,110,.2) 38%,rgba(150,90,140,.06) 62%,transparent 75%);
     transform:translateY(22%);animation:dawn 3.2s cubic-bezier(.2,.7,.2,1) .3s forwards}
@@ -359,6 +359,7 @@
   @keyframes mte{0%{opacity:0;transform:translate3d(0,0,0)}15%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--x),-62vh,0)}}
   #splash[data-ssf][data-ssn=ny] .t .a{background-image:linear-gradient(90deg,#ffd9a0,#f4a6b8 45%,#ffd9a0 90%)}
   #splash[data-ssn=ny] .b .pg i{background:linear-gradient(90deg,#e9a55a,#ffe2a8);box-shadow:0 0 8px rgba(255,196,120,.9)}
+  #splash[data-ssf][data-ssn=ny] .b .pg i::after{background:#fff3dc;box-shadow:0 0 10px 2px rgba(255,200,130,.9)}   /* 로딩 줄 끝 점도 금빛 (2026-12-09) */
   @media(prefers-reduced-motion:reduce){ #splash .ssn i{display:none} #splash .ssn,#splash .ssc *,#splash .ssc .r::after,#splash .ssn::before,#splash .ssn::after{animation-duration:.01s!important;animation-delay:0s!important} #splash .ssc::before{animation:none!important;opacity:.9!important} }
 </style>
 <script>
