@@ -282,9 +282,9 @@
      글자 : 로고 위 빛 (1.9초) 이 지나간 직후 2.2초부터 같은 방향으로 빛줄기가 글자를 쓸고 지나가며, 흐린 글자가 빛을 받아 또렷해짐
      끝 장면 : 로고가 앞으로 다가오고, 로고 가운데에서 푸른 빛이 화면 가득 번진 뒤 걷히며 앱 화면 (1.6초) */
   #splash .t{opacity:1;animation:none}
-  #splash .t .tw{display:inline-block;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 44%,rgba(0,0,0,.35) 50%,transparent 56%);mask-image:linear-gradient(90deg,#000 0,#000 44%,rgba(0,0,0,.35) 50%,transparent 56%);
-    -webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;filter:blur(4px);
-    animation:trv .95s cubic-bezier(.45,0,.25,1) 2.2s forwards}
+  #splash .t .tw{display:inline-block;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 41.7%,rgba(0,0,0,.35) 46.7%,transparent 51.7%);mask-image:linear-gradient(90deg,#000 0,#000 41.7%,rgba(0,0,0,.35) 46.7%,transparent 51.7%);
+    -webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;filter:blur(4px);
+    animation:trv .95s cubic-bezier(.45,0,.25,1) 2.2s forwards}   /* 끝나면 마지막 글자까지 또렷 : 가림판 크기 240% (200% 일 때 끝 12% 가 흐리게 남던 것 고침, 2026-12-10) */
   @keyframes trv{60%{filter:blur(.6px)}to{-webkit-mask-position:0 0;mask-position:0 0;filter:none}}
   #splash .t::after{content:'';position:absolute;top:-4px;bottom:-4px;left:0;width:12px;margin-left:-6px;pointer-events:none;opacity:0;transform:skewX(-18deg);
     background:linear-gradient(90deg,rgba(150,200,255,0),rgba(255,255,255,.95) 50%,rgba(150,200,255,0));box-shadow:0 0 14px 4px rgba(125,190,255,.45);border-radius:6px;filter:blur(.6px);mix-blend-mode:screen;animation:tbar .95s cubic-bezier(.45,0,.25,1) 2.2s forwards}
@@ -309,7 +309,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v49</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v50</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -343,7 +343,7 @@
   #splash .ssn i{position:absolute;top:0;border-radius:50%;will-change:transform}
   /* 크리스마스 : 천천히 내리는 눈 + 아래쪽 옅은 눈 안개 + 오로라를 겨울 밤 청록으로 살짝 */
   #splash[data-ssn=xm] .sky,#splash[data-ssn=xm] .amb,#splash[data-ssn=xm] .ptc{display:none!important}   /* 크리스마스는 눈만 : 반짝이는 별, 작은 빛 점 빼기 (2026-12-09) */
-  #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}
+  #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(3.4) brightness(.82)}   /* 크리스마스 오로라 : 청록 빼고 파란 한 색 (2026-12-10) */
   /* 크리스마스 따뜻함 : 「Merry Christmas」 둘레 연한 붉은 금빛 빛무리 (숨 쉬듯) + 아래쪽 금빛 한 색. 오로라는 청록 그대로 (2026-12-09) */
   #splash[data-ssf][data-ssn=xm] .ssc>span{position:relative}
   #splash[data-ssf][data-ssn=xm] .ssc::before{content:'';position:absolute;left:50%;top:50%;width:min(118vw,470px);height:210px;margin:-105px 0 0 calc(min(118vw,470px) / -2);border-radius:50%;pointer-events:none;
@@ -351,7 +351,8 @@
   @keyframes xgl{to{opacity:1}}@keyframes xgb{from{opacity:1}to{opacity:.72}}
   #splash[data-ssf][data-ssn=xm] .b .pg i{background:linear-gradient(90deg,#c9954f,#ffe2a8);box-shadow:0 0 8px rgba(255,200,130,.8)}   /* 아래쪽 색 하나로 : 로딩 줄 금빛 (Merry Christmas 와 같은 색) */
   #splash[data-ssf][data-ssn=xm] .b .pg i::after{background:#fff3dc;box-shadow:0 0 10px 2px rgba(255,200,130,.9)}
-  #splash[data-ssf][data-ssn=xm] .t .a{background-image:linear-gradient(90deg,#7dd3fc,#bfe3ff 45%,#7dd3fc 90%)}   /* 「our future」 끝 보라 빼기 */
+  #splash[data-ssf][data-ssn=xm] .t .a{background:none;color:#8fd3ff;-webkit-text-fill-color:#8fd3ff;animation:none}   /* 「our future」 한 색 : 끝 글자 흐려 보이던 것 고침 (2026-12-10) */
+  #splash[data-ssn=xm] .ssc .u{color:rgba(232,238,250,.86)}   /* SAFE HOLIDAYS 더 또렷하게 (2026-12-10) */
   #splash[data-ssf][data-ssn=xm] .ssn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(205,225,255,.07),rgba(205,225,255,.02) 55%,transparent)}
   /* 눈 : 바깥 i = 떨어짐(살짝 바람 방향), 안쪽 b = 좌우로 살랑임. 먼 눈 작고 느리게, 가까운 눈 크고 흐리게. 오로라 아래를 지나며 빛을 받음 (2026-12-09) */
   #splash[data-ssn=xm] .ssn i{width:0;height:0;animation:snf var(--d) linear var(--dl) infinite}
