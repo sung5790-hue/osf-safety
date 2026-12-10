@@ -23,6 +23,19 @@
   header h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.5px}
   header p{margin:6px 0 0;font-size:15px;font-weight:600;opacity:.92}
 
+  /* 카톡 안에서 열린 경우 */
+  .kk{margin-top:16px;border:3px solid var(--red);border-radius:18px;background:#fff;overflow:hidden}
+  .kk .t{background:var(--red);color:#fff;padding:12px 14px;font-size:17px;font-weight:900;line-height:1.4}
+  .kk .b{padding:14px}
+  .kk p{margin:0 0 12px;font-size:15.5px;font-weight:700;line-height:1.6}
+  .kk a{display:block;margin-top:8px;padding:15px;border-radius:14px;text-align:center;text-decoration:none;font-size:17.5px;font-weight:900}
+  .kk a.s{background:#1428a0;color:#fff}
+  .kk a.c{background:#fff;color:var(--text);border:2px solid var(--line)}
+  .kk a.i{background:var(--blue);color:#fff}
+  .kk small{display:block;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--sub);line-height:1.55}
+
+  body:not(.inapp) .only-in{display:none!important}
+
   .pick{margin:16px 2px 6px;font-size:14px;font-weight:900;color:var(--sub)}
   .tabs{display:flex;margin:0 0 4px;background:#e3e8f0;border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5;box-shadow:0 4px 14px rgba(20,30,60,.12)}
   .tabs button{flex:1;border:0;background:none;padding:12px 6px;border-radius:11px;font:inherit;font-size:17px;font-weight:800;color:#4b5568;cursor:pointer}
@@ -196,6 +209,18 @@
   <p>퇴근 10분 전, 폰으로 MDM 확인 알림 도착</p>
 </header>
 <div class="wrap">
+  <!-- 카톡 (앱 안 인터넷) 에서 열린 경우만 보임 : 설치 방법 페이지와 같은 칸 (2026-12-10) -->
+  <div class="kk only-in" id="kk">
+    <div class="t">지금 카톡 안에서 열린 상태</div>
+    <div class="b">
+      <p>카톡 안에서는 <b>설치, 출문 알림이 <span class="nw">안 되는 상태</span></b><br>아래 버튼으로 인터넷 앱에서 안전확인 열기</p>
+      <a class="s only-and" id="kk-s" href="#">삼성 인터넷으로 열기</a>
+      <a class="c only-and" id="kk-c" href="#">크롬으로 열기</a>
+      <a class="i only-ios" id="kk-i" href="#">사파리로 열기</a>
+      <small>버튼이 안 되면 <a class="in" href="guide.html" style="display:inline;margin:0;padding:0;font-size:inherit;font-weight:900;color:var(--blue);text-decoration:underline">설치 방법</a> 순서 1대로 하기</small>
+    </div>
+  </div>
+
   <!-- 가장 많이 막히는 곳 : 관리자 출문 알림 현황 기준 (2026-12-09) -->
   <div class="stk" id="todo">
     <div class="h">가장 많이 막히는 곳<span>로그인 첫 화면 3칸으로 확인</span></div>
@@ -535,9 +560,10 @@
 <script>
 (function(){
   var tabs = document.querySelectorAll('.tabs button');
+  var inapp = /KAKAOTALK|NAVER|Line\/|BAND\/|Instagram|FBAN|FBAV|DaumApps/i.test(navigator.userAgent || '');
   function show(os){
     [].forEach.call(tabs, function(b){ var on = b.getAttribute('data-os') === os; b.className = on ? 'on' : ''; b.setAttribute('aria-selected', on); });
-    document.body.className = 'os-' + os;
+    document.body.className = 'os-' + os + (inapp ? ' inapp' : '');
     try { localStorage.setItem('osf_os', os); } catch (e) {}
   }
   [].forEach.call(tabs, function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-os')); }); });
@@ -554,6 +580,11 @@
   var now = /KAKAOTALK/i.test(ua) ? 'kk' : /GSA\//.test(ua) ? 'gg' : /SamsungBrowser/i.test(ua) ? 'sb' : /CriOS|Chrome\//.test(ua) && !/; wv\)/.test(ua) ? 'cr' : ios && /Safari/.test(ua) ? 'sf' : '';
   if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>현재</u>'); }
   ent(now || (ios ? 'sf' : 'sb'));
+  // 카톡 안 → 인터넷 앱으로 여는 버튼 (설치할 화면 = 안전확인 첫 화면)
+  var app = new URL('./', location.href).href, host = app.replace(/^https?:\/\//, '');
+  document.getElementById('kk-s').href = 'intent://' + host + '#Intent;scheme=https;package=com.sec.android.app.sbrowser;end';
+  document.getElementById('kk-c').href = 'intent://' + host + '#Intent;scheme=https;package=com.android.chrome;end';
+  document.getElementById('kk-i').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(app);
 })();
 </script>
 </body>
