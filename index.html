@@ -309,7 +309,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v51</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v52</small></div>
 </div>
 <style>
   /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
@@ -836,6 +836,9 @@
       document.getElementById('pk-how').innerHTML = HOW.map(function(x, i){ return '<div><em>' + (i + 1) + '</em><span>' + x[0] + ' ' + x[1] + '</span></div>'; }).join('');
       document.getElementById('pk-go').textContent = dn ? '확인' : '알림 켜기';
       pk.hidden = false; document.getElementById('pk-go').focus();
+    }
+    else if (d.op === 'ext') {   // 카톡 창 : 안쪽 앱의 「카톡 밖 인터넷 앱으로 열기」 버튼 → 폰 기본 인터넷 앱으로 이 주소 열기
+      if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname);
     }
     else if (d.op === 'id' && /^[a-f0-9]{32}$/.test(d.t || '')) {
       caches.open('osf-push').then(function(c){ return c.put('push-id', new Response(JSON.stringify({t: d.t, app: APPURL}), {headers: {'Content-Type': 'application/json'}})); })
