@@ -787,9 +787,11 @@
     navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ clearTimeout(t); ok(r); }, function(e){ clearTimeout(t); no(e); }); }); }
   function key(b){ var s = atob(b.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b.length + 3) % 4)), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
   function state(){
-    var st = {osf: 'push', op: 'state', os: os, standalone: standalone, can: can, perm: can ? Notification.permission : 'none', sub: false};
+    var st = {osf: 'push', op: 'state', v: 2, os: os, standalone: standalone, can: can, perm: can ? Notification.permission : 'none', sub: false};
     if (!can) return Promise.resolve(st);
-    return reg(2500).then(function(r){ return r.pushManager.getSubscription(); }).then(function(x){ st.sub = !!x; return st; }).catch(function(){ return st; });
+    // v 2 : 알림 주소 끝자리 (서버 것과 다르면 앱이 다시 저장), 폰이 받은 마지막 알림 시각 (자동 재등록 근거)
+    var lp = caches.open('osf-push').then(function(c){ return c.match('last-push'); }).then(function(r){ return r ? r.json() : null; }).then(function(o){ if (o && o.at) { var k = new Date(o.at + 324e5).toISOString(); st.lp = k.slice(5, 10) + ' ' + k.slice(11, 16); } }).catch(function(){});
+    return Promise.all([lp, reg(2500).then(function(r){ return r.pushManager.getSubscription(); }).then(function(x){ st.sub = !!x; st.ep = x ? String(x.endpoint).slice(-32) : ''; })]).then(function(){ return st; }).catch(function(){ return st; });
   }
   function subscribe(k){
     return Notification.requestPermission().then(function(p){
@@ -836,6 +838,15 @@
       document.getElementById('pk-how').innerHTML = HOW.map(function(x, i){ return '<div><em>' + (i + 1) + '</em><span>' + x[0] + ' ' + x[1] + '</span></div>'; }).join('');
       document.getElementById('pk-go').textContent = dn ? '확인' : '알림 켜기';
       pk.hidden = false; document.getElementById('pk-go').focus();
+    }
+    else if (d.op === 'renew') {   // 알림 주소 다시 받기 : 서버 발송은 접수되는데 폰 신호가 이어서 없을 때 앱이 부름 (이미 허용이라 창 없음)
+      if (!(typeof d.key === 'string' && can && Notification.permission === 'granted')) { reply({osf: 'push', op: 'renew', perm: can ? Notification.permission : 'none', os: os}); return; }
+      reg().then(function(r){
+        var sub = function(){ return r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key(d.key)}); };
+        return r.pushManager.getSubscription().then(function(x){ return x ? x.unsubscribe() : true; })
+          .then(sub).catch(function(){ return new Promise(function(ok){ setTimeout(ok, 1500); }).then(sub); });   // 다시 받기 실패 : 1.5초 뒤 한 번 더
+      }).then(function(x){ reply({osf: 'push', op: 'renew', perm: 'granted', os: os, sub: JSON.parse(JSON.stringify(x))}); })
+        .catch(function(e){ reply({osf: 'push', op: 'renew', perm: Notification.permission, os: os, why: String(e && e.message || e).slice(0, 150)}); });
     }
     else if (d.op === 'ext') {   // 카톡 창 : 안쪽 앱의 「카톡 밖 인터넷 앱으로 열기」 버튼 → 폰 기본 인터넷 앱으로 이 주소 열기
       if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname);
