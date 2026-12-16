@@ -551,7 +551,9 @@
       <tr><td><b>SW</b></td><td><b>21:50</b></td><td>21:55</td></tr>
       <tr><td><b>GY</b><small>다음 날 새벽</small></td><td><b>05:50</b></td><td>05:55</td></tr>
     </table>
-    <div class="box mut" style="margin-top:10px">HPA 평일 OFF 16:50, JDP 평일 SW 20:50<br>주말 특근은 모든 PJT 17:50</div>
+    <div class="box mut" style="margin-top:10px">JDP 평일 SW 20:50<span id="hpa16"><br>HPA 평일 OFF 16:50, 12/28부터 17:50</span><br>주말 특근은 모든 PJT 17:50</div>
+    <script>/* HPA 는 2026-12-28 부터 09:00 ~ 18:00 근무, 알림도 기본 17:50 (한국 날짜 기준으로 줄 숨김) */
+    (function(){ try{ var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); if(d>='2026-12-28'){ var e=document.getElementById('hpa16'); if(e) e.remove(); } }catch(x){} })();</script>
   </section>
 
   <a class="go" href="./">안전확인 열기</a>
