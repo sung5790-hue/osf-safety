@@ -793,6 +793,8 @@
     var lp = caches.open('osf-push').then(function(c){ return c.match('last-push'); }).then(function(r){ return r ? r.json() : null; }).then(function(o){ if (o && o.at) { var k = new Date(o.at + 324e5).toISOString(); st.lp = k.slice(5, 10) + ' ' + k.slice(11, 16); } }).catch(function(){});
     return Promise.all([lp, reg(2500).then(function(r){ return r.pushManager.getSubscription(); }).then(function(x){ st.sub = !!x; st.ep = x ? String(x.endpoint).slice(-32) : ''; })]).then(function(){ return st; }).catch(function(){ return st; });
   }
+  // 폰 알림 서버(구글) 연결이 막히면 등록이 끝나지 않아 「켜는 중」에 멈춤 → 시간 제한 뒤 창 닫고 이유 전달 (2026-12-17)
+  function lim(p, ms, why){ return new Promise(function(ok, no){ var t = setTimeout(function(){ no(new Error(why)); }, ms); p.then(function(v){ clearTimeout(t); ok(v); }, function(e){ clearTimeout(t); no(e); }); }); }
   function subscribe(k){
     return Notification.requestPermission().then(function(p){
       if (p !== 'granted') return {perm: p};
@@ -804,7 +806,7 @@
             return x.unsubscribe().then(function(){ return null; });
           }
           return x;
-        }).then(function(x){ return x || r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key(k)}); });
+        }).then(function(x){ return x || lim(r.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: key(k)}), 20000, '알림 등록 시간 초과'); });
       }).then(function(x){ return {perm: 'granted', sub: JSON.parse(JSON.stringify(x))}; });
     }).catch(function(e){ return {perm: (window.Notification && Notification.permission) || 'none', why: String(e && e.message || e).replace(/ for scope \([^)]*\)( with script \([^)]*\))?/, '').slice(0, 150)}; });
   }
