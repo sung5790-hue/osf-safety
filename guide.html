@@ -132,6 +132,7 @@
   .ent-pn .t{font-size:17px;font-weight:900;line-height:1.4}
   .ent-pn .pl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
   .ent-pn .pl span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:13.5px;font-weight:900}
+  .ent-pn .crgo{display:block;margin:0 0 10px;padding:13px;border-radius:12px;background:#1428a0;color:#fff;text-align:center;text-decoration:none;font-size:16.5px;font-weight:900}
   .ent-pn .pl .y{background:#dcfce7;color:#166534}.ent-pn .pl .n{background:#fee2e2;color:#991b1b}.ent-pn .pl .m{background:#fef9c3;color:#854d0e}
   .ent-pn .ds{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--sub);line-height:1.55}
   .ent-pn ol.st li{padding:10px 12px;font-size:15.5px}
@@ -173,8 +174,7 @@
     <div class="t">지금 카톡 안에서 열린 상태</div>
     <div class="b">
       <p>카톡 안에서는 <b>설치, 출문 알림이 <span class="nw">안 되는 상태</span></b><br>아래 버튼으로 인터넷 앱에서 열고 순서 2부터 하기</p>
-      <a class="s only-and" id="kk-s" href="#">삼성 인터넷으로 열기</a>
-      <a class="c only-and" id="kk-c" href="#">크롬으로 열기</a>
+      <a class="s only-and" id="kk-c" href="#">크롬으로 열기</a>
       <a class="i only-ios" id="kk-i" href="#">사파리로 열기</a>
       <small>버튼이 안 되면 순서 1 방법대로 하기</small>
     </div>
@@ -183,7 +183,7 @@
   <!-- 가장 많이 막히는 곳 : 관리자 출문 알림 현황 기준 (2026-12-09) -->
   <div class="stk" id="todo">
     <div class="h">가장 많이 막히는 곳<span>로그인 첫 화면 3칸으로 확인</span></div>
-    <a class="sr only-and" href="#st2cr"><em style="background:#dc2626">!</em><div><b>삼성 인터넷으로 설치했는데 <span class="nw">「미설치」인 경우</span></b><small class="tg"><span>「바탕화면 앱」</span><u class="r">미설치</u></small><p>알림 허용 뒤에도 「미설치」면 <b style="display:inline;font-size:inherit;color:#b91c1c">크롬으로 다시 설치</b><br>아이콘 「삭제」 → 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」</p></div><i>›</i></a>
+    <a class="sr only-and" href="#sbcr"><em style="background:#dc2626">!</em><div><b>삼성폰은 <span class="nw">크롬으로 설치</span></b><small class="tg"><span>「출문 알림 설정」</span><u class="r">켜는 중</u></small><p>삼성 인터넷으로 만든 아이콘은 알림이 <span class="nw">안 오거나 「켜는 중」에서</span> 멈추는 경우 다수<br><b style="display:inline;font-size:inherit;color:#b91c1c">크롬으로 다시 설치</b><br>아이콘 「삭제」 → 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」</p></div><i>›</i></a>
     <a class="sr" href="alarm.html#s1"><em>1</em><div><b><span class="nw">「허용」을</span> 안 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="y">미설정</u></small><p>앱에서 「알림 켜기」 → 폰 창에서 「허용」<br>허용 창을 그냥 닫으면 미설정 그대로</p></div><i>›</i></a>
     <a class="sr" href="alarm.html#s2"><em>2</em><div><b><span class="nw">「차단」을</span> 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="r">차단</u></small><p>앱 안에서는 못 푸는 상태<br>폰 설정에서 <span class="nw">「허용」으로</span> 바꾸기</p></div><i>›</i></a>
     <a class="sr" href="alarm.html#s3"><em>3</em><div><b>근무 7칸을 저장 안 한 경우</b><small>알림은 켰는데 근무가 비어 있는 상태</small><p>「이번 주 근무 확인」 7칸 채우고 저장</p></div><i>›</i></a>
@@ -213,11 +213,11 @@
     <div class="ent-pn" data-e="kk">
       <div class="t">카톡에서 링크를 누른 경우</div>
       <div class="pl"><span class="n">카톡 안에서는 아이콘을 만들 수 없는 상태</span></div>
-      <p class="ds">인터넷 앱으로 옮긴 뒤 아이콘 만들기<br><span class="nw">삼성폰은 삼성 인터넷,</span> <span class="nw">아이폰은 사파리</span></p>
+      <p class="ds">인터넷 앱으로 옮긴 뒤 아이콘 만들기<br><span class="nw">삼성폰은 크롬 앱,</span> <span class="nw">아이폰은 사파리</span></p>
       <ol class="st">
         <li><i>1</i><div>화면 오른쪽 아래 <span class="k">⋮</span> 누르기<small>아이폰은 오른쪽 아래 공유 모양</small></div></li>
         <li><i>2</i><div><q>「다른 브라우저로 열기」</q> 누르기<small>아이폰은 「Safari로 열기」</small></div></li>
-        <li><i>3</i><div>삼성폰 <q>「삼성 인터넷」</q>, 아이폰 <q>「사파리」</q> 고르기</div></li>
+        <li><i>3</i><div>삼성폰 <q>「Chrome」</q>, 아이폰 <q>「사파리」</q> 고르기<small>삼성 인터넷은 고르지 않기</small></div></li>
         <li><i>4</i><div>열린 화면에서 아래 순서 2대로 아이콘 만들기</div></li>
       </ol>
     </div>
@@ -259,14 +259,15 @@
 
     <div class="ent-pn" data-e="sb">
       <div class="t">삼성 인터넷으로 들어간 경우</div>
-      <div class="pl"><span class="y">아이콘 만들기 가능</span></div>
+      <div class="pl"><span class="n">알림이 안 되는 경우 다수</span></div>
+      <p class="ds">여기서 아이콘 만들지 않기<br>크롬으로 옮긴 뒤 아이콘 만들기</p>
+      <a class="crgo" id="sb-c" href="#">크롬으로 열기</a>
       <ol class="st">
-        <li><i>1</i><div>화면 아래 오른쪽 <span class="k">≡</span> 누르기</div></li>
-        <li><i>2</i><div><q>「+ 현재 페이지 추가」</q> 누르기</div></li>
-        <li><i>3</i><div><q>「홈 화면」</q> → <q>「추가」</q> 누르기</div></li>
-        <li><i>4</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
+        <li><i>1</i><div>위 <q>「크롬으로 열기」</q> 누르기<small>안 되면 카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」</small></div></li>
+        <li><i>2</i><div>화면 위 오른쪽 <span class="k">⋮</span> → <q>「홈 화면에 추가」</q> → <q>「설치」</q></div></li>
+        <li><i>3</i><div>바탕화면 아이콘으로 열고 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
       </ol>
-      <div class="ck ng"><i>!</i><div><b>이 아이콘으로 열었는데 <span class="nw">「미설치」로</span> 나오는 경우</b><br>알림 허용 뒤에도 「바탕화면 앱」 칸이 「미설치」면 크롬으로 다시 설치<br><span class="mut">아이콘 길게 꾹 → 「삭제」 → 카톡 공지 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」</span></div></div>
+      <div class="ck ng"><i>!</i><div><b>삼성 인터넷으로 이미 만든 아이콘이 있으면</b><br>길게 꾹 → 「삭제」 뒤 위 순서대로 크롬으로 다시 설치</div></div>
     </div>
     <a class="go3" href="#st1" style="padding:0 0 14px">그림으로 자세히 보기 ›</a>
   </div>
@@ -281,14 +282,14 @@
   <div class="stp" id="st1">
     <div class="h"><em>순서 1</em><b>카톡 밖, 인터넷 앱으로 열기</b></div>
     <div class="b">
-      <div class="why">카톡 안에서 열린 화면은 <b>설치도, 알림도 안 되는 상태</b><br><span class="only-and">꼭 삼성 인터넷이나 크롬으로 열기</span><span class="only-ios">꼭 사파리로 열기</span></div>
+      <div class="why">카톡 안에서 열린 화면은 <b>설치도, 알림도 안 되는 상태</b><br><span class="only-and">삼성폰도 꼭 <b>크롬으로</b> 열기</span><span class="only-ios">꼭 사파리로 열기</span></div>
 
       <div class="only-and">
         <ol class="st">
           <li><i>1</i><div>카톡 공지의 <q>「안전확인 설치 링크」</q> 누르기<small>카톡 안에서 화면이 열린 상태</small></div></li>
           <li><i>2</i><div>화면 <b>오른쪽 맨 아래</b> <span class="nw"><span class="k">⋮</span> (점 3개)</span> 누르기</div></li>
           <li><i>3</i><div><q>「다른 브라우저로 열기」</q> 누르기</div></li>
-          <li><i>4</i><div><q>「삼성 인터넷」</q> 누르기<small>「한 번만」, 「항상」 물으면 <span class="nw">아무거나 선택</span></small></div></li>
+          <li><i>4</i><div><q>「Chrome」</q> 누르기<small>「삼성 인터넷」은 누르지 않기<br>「한 번만」, 「항상」 물으면 <span class="nw">아무거나 선택</span></small></div></li>
         </ol>
         <div class="ph">
           <div class="cap">카톡 안에서 열린 화면</div>
@@ -306,17 +307,17 @@
       </div>
 
       <div class="ck ok"><i>✓</i><div><b>인터넷 앱으로 열렸는지 보는 법</b>
-        <span class="only-and"><br>화면 <b>아래</b>에 메뉴 줄, 오른쪽 끝 <span class="k">≡</span> 이면 삼성 인터넷<br>화면 <b>위</b>에 주소창, 오른쪽 끝 <span class="k">⋮</span> 이면 크롬 앱</span>
+        <span class="only-and"><br>화면 <b>위</b>에 주소창, 오른쪽 끝 <span class="k">⋮</span> 이면 <span class="nw">크롬 앱, 정상</span><br>화면 <b>아래</b>에 메뉴 줄, 오른쪽 끝 <span class="k">≡</span> 이면 삼성 인터넷, <b>크롬으로 다시 열기</b></span>
         <span class="only-ios"><br>화면 아래에 주소창이 있으면 사파리</span></div></div>
       <div class="two only-and">
-        <div><div class="lb">삼성 인터넷</div>
-          <div class="ph"><div class="scr"><div>안전확인</div></div><div class="bot"><span>‹</span><span>›</span><span>⌂</span><span class="hl">≡</span></div></div>
-          <div class="tx">아래 오른쪽 ≡</div></div>
         <div><div class="lb">크롬 (Chrome)</div>
           <div class="ph"><div class="top"><span class="ad">안전확인 주소</span><span class="hl">⋮</span></div><div class="scr"><div>안전확인</div></div></div>
-          <div class="tx">위 오른쪽 ⋮</div></div>
+          <div class="tx">위 오른쪽 ⋮, 정상</div></div>
+        <div><div class="lb">삼성 인터넷</div>
+          <div class="ph"><div class="scr"><div>안전확인</div></div><div class="bot"><span>‹</span><span>›</span><span>⌂</span><span class="hl">≡</span></div></div>
+          <div class="tx">아래 오른쪽 ≡, 크롬으로</div></div>
       </div>
-      <div class="ck ng"><i>!</i><div><span class="only-and">「다른 브라우저로 열기」 메뉴가 없으면</span><span class="only-ios">「Safari로 열기」 메뉴가 없으면</span><br><span class="mut">카톡 공지의 링크를 <b>길게 꾹</b> 눌러 「복사」 → <span class="only-and">삼성 인터넷</span><span class="only-ios">사파리</span> 앱을 열고 주소창에 <b>길게 꾹</b> 눌러 「붙여넣기」 → 이동</span></div></div>
+      <div class="ck ng"><i>!</i><div><span class="only-and">「다른 브라우저로 열기」 메뉴가 없으면</span><span class="only-ios">「Safari로 열기」 메뉴가 없으면</span><br><span class="mut">카톡 공지의 링크를 <b>길게 꾹</b> 눌러 「복사」 → <span class="only-and">크롬 앱을</span><span class="only-ios">사파리 앱을</span> 열고 주소창에 <b>길게 꾹</b> 눌러 「붙여넣기」 → 이동</span></div></div>
     </div>
   </div>
 
@@ -328,22 +329,7 @@
     <div class="h"><em>순서 2</em><b>바탕화면에 추가</b></div>
     <div class="b">
       <div class="only-and">
-        <div class="way">삼성 인터넷이면<span>화면 아래 오른쪽 ≡</span></div>
-        <ol class="st">
-          <li><i>1</i><div>화면 <b>아래 오른쪽</b> <span class="k">≡</span> 누르기<small>메뉴 줄이 안 보이면 화면을 살짝 위로 올리기</small></div></li>
-          <li><i>2</i><div><q>「+ 현재 페이지 추가」</q> 누르기</div></li>
-          <li><i>3</i><div><q>「홈 화면」</q> 누르기</div></li>
-          <li><i>4</i><div><q>「추가」</q> 누르기<small>이름은 그대로 두기</small></div></li>
-        </ol>
-        <div class="ph">
-          <div class="cap">삼성 인터넷 ≡ 메뉴</div>
-          <div class="menu"><div>북마크</div><div class="on">+ 현재 페이지 추가</div><div>다운로드</div><div>설정</div></div>
-          <div class="bot"><span>‹</span><span>›</span><span>⌂</span><span class="hl">≡</span></div>
-        </div>
-        <div class="ck inf"><i>i</i><div>주소창 옆에 <b>설치 아이콘</b>(아래 화살표)이 보이면 그것을 눌러 「설치」 해도 같은 결과</div></div>
-        <div class="ck ng"><i>!</i><div><b>삼성 인터넷으로 만든 아이콘인데 <span class="nw">「미설치」로</span> 나오는 경우</b><br>로그인 첫 화면 「바탕화면 앱」 칸이 알림 허용 뒤에도 「미설치」면 크롬으로 다시 설치<br><span class="mut">아이콘 길게 꾹 → 「삭제」 → 카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」 → 아래 「크롬이면」 순서</span></div></div>
-
-        <div class="way" id="st2cr">크롬이면<span>화면 위 오른쪽 ⋮</span></div>
+        <div class="way" id="st2cr">크롬 화면에서<span>화면 위 오른쪽 ⋮</span></div>
         <ol class="st">
           <li><i>1</i><div>화면 <b>위 오른쪽</b> <span class="k">⋮</span> 누르기</div></li>
           <li><i>2</i><div><q>「홈 화면에 추가」</q> 누르기<small><span class="nw">「앱 설치」로</span> 보이면 그것 누르기</small></div></li>
@@ -353,6 +339,7 @@
           <div class="top"><span class="ad">안전확인 주소</span><span class="hl">⋮</span></div>
           <div class="menu"><div>새 탭</div><div>북마크</div><div class="on">홈 화면에 추가</div><div>설정</div></div>
         </div>
+        <div class="ck ng" id="sbcr"><i>!</i><div><b>화면 아래 오른쪽에 <span class="nw">≡ 가 보이면</span> 삼성 인터넷</b><br>여기서 만든 아이콘은 알림이 안 되는 경우 다수<br><span class="mut">이미 만들었으면 길게 꾹 → 「삭제」<br>카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」 → 위 순서대로 설치</span></div></div>
       </div>
 
       <div class="only-ios">
@@ -409,10 +396,10 @@
     <div><b>알림을 켤 수 없는 아이콘</b><br>열었을 때 화면 맨 위에 「Google Apps Script」 글자가 보이면 이 아이콘<br>로그인 첫 화면 「바탕화면 앱」 칸이 빨간 <span class="nw"><b>「다시 설치」</b>여도</span> 이 아이콘<br>그 아이콘을 길게 꾹 눌러 「삭제」<br>아래 「안전확인 열기」 버튼 → 순서 2부터 다시 추가</div></details>
   <details><summary>예전에 만든 아이콘이 있는 경우</summary>
     <div>그 아이콘으로 열어 로그인 첫 화면 3칸 보기<br>3칸 모두 초록 <span class="nw">「완료」면</span> 그대로 쓰기<br>「바탕화면 앱」 칸이 빨간 <span class="nw">「다시 설치」면</span> 길게 꾹 눌러 「삭제」 → 이 페이지 순서 1부터 다시 설치</div></details>
-  <details class="only-and"><summary>「현재 페이지 추가」 메뉴가 안 보이는 경우</summary>
-    <div>삼성 인터넷 버전마다 메뉴 이름이 조금 다른 상태<br>「추가」, 「홈 화면」, 「설치」 글자가 있는 메뉴 누르기<br>그래도 없으면 위 크롬 앱 순서대로 하기</div></details>
-  <details class="only-and"><summary>삼성 인터넷으로 만든 아이콘이 <span class="nw">「미설치」로</span> 나오는 경우</summary>
-    <div>폰에 따라 삼성 인터넷 아이콘이 앱이 아닌 바로가기로 만들어지는 상태<br><b>알림 허용 뒤에도 「바탕화면 앱」 칸이 「미설치」면 크롬으로 다시 설치</b><br>아이콘 길게 꾹 → 「삭제」<br>카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」<br>위 순서 2 「크롬이면」 순서대로 「설치」 → 새 아이콘으로 로그인</div></details>
+  <details class="only-and"><summary>삼성 인터넷으로 이미 <span class="nw">설치한 경우</span></summary>
+    <div>로그인 첫 화면 3칸이 모두 초록 <span class="nw">「완료」면</span> 그대로 쓰기<br><b>알림이 <span class="nw">안 오거나 「켜는 중」에서</span> 멈추면 크롬으로 다시 설치</b><br>아이콘 길게 꾹 → 「삭제」<br>카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」<br>위 순서 2대로 「설치」 → 크롬으로 만든 아이콘으로 로그인 → <span class="nw">「알림 켜기」 →</span> 「허용」</div></details>
+  <details class="only-and"><summary>「다른 브라우저로 열기」에 <span class="nw">크롬이 없는 경우</span></summary>
+    <div>폰에 크롬 앱이 없는 상태<br>「Play 스토어」에서 「Chrome」 검색 → 설치<br>설치 뒤 카톡 공지 링크부터 다시 하기</div></details>
   <details><summary>폰을 바꾼 경우</summary>
     <div>새 폰에서 순서 1부터 다시 설치<br>로그인할 때 새 폰 등록이 막히면 관리자에게 연락</div></details>
   <details><summary>그래도 안 되는 경우</summary>
@@ -447,11 +434,11 @@
   [].forEach.call(ech, function(b){ b.addEventListener('click', function(){ ent(b.getAttribute('data-e')); }); });
   var now = /KAKAOTALK/i.test(ua) ? 'kk' : /GSA\//.test(ua) ? 'gg' : /SamsungBrowser/i.test(ua) ? 'sb' : /CriOS|Chrome\//.test(ua) && !/; wv\)/.test(ua) ? 'cr' : ios && /Safari/.test(ua) ? 'sf' : '';
   if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>현재</u>'); }
-  ent(now || (ios ? 'sf' : 'sb'));
+  ent(now || (ios ? 'sf' : 'cr'));
   // 카톡 안 → 인터넷 앱으로 여는 버튼 (설치할 화면 = 안전확인 첫 화면)
   var app = new URL('./', location.href).href, host = app.replace(/^https?:\/\//, '');
-  document.getElementById('kk-s').href = 'intent://' + host + '#Intent;scheme=https;package=com.sec.android.app.sbrowser;end';
-  document.getElementById('kk-c').href = 'intent://' + host + '#Intent;scheme=https;package=com.android.chrome;end';
+  var crI = 'intent://' + host + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
+  document.getElementById('kk-c').href = crI; document.getElementById('sb-c').href = crI;
   document.getElementById('kk-i').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(app);
 })();
 </script>

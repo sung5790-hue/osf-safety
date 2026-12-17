@@ -73,6 +73,7 @@
   .stp>.h em{flex:none;font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:900}
   .stp>.h b{font-size:17px;font-weight:900;line-height:1.35}
   .stp>.b{padding:14px}
+  .crgo{display:block;margin:10px 0;padding:14px;border-radius:14px;background:#1428a0;color:#fff;text-align:center;text-decoration:none;font-size:17px;font-weight:900}
   .stp>.b>p{margin:0 0 10px;font-size:15.5px;font-weight:700;line-height:1.6}
   .way{margin:12px 0 8px;padding:8px 12px;border-radius:10px;background:#eef2f8;font-size:15px;font-weight:900;color:var(--navy)}
   .way span{font-weight:700;color:var(--sub);font-size:13px;margin-left:4px}
@@ -214,8 +215,7 @@
     <div class="t">지금 카톡 안에서 열린 상태</div>
     <div class="b">
       <p>카톡 안에서는 <b>설치, 출문 알림이 <span class="nw">안 되는 상태</span></b><br>아래 버튼으로 인터넷 앱에서 안전확인 열기</p>
-      <a class="s only-and" id="kk-s" href="#">삼성 인터넷으로 열기</a>
-      <a class="c only-and" id="kk-c" href="#">크롬으로 열기</a>
+      <a class="s only-and" id="kk-c" href="#">크롬으로 열기</a>
       <a class="i only-ios" id="kk-i" href="#">사파리로 열기</a>
       <small>버튼이 안 되면 <a class="in" href="guide.html" style="display:inline;margin:0;padding:0;font-size:inherit;font-weight:900;color:var(--blue);text-decoration:underline">설치 방법</a> 순서 1대로 하기</small>
     </div>
@@ -224,11 +224,29 @@
   <!-- 가장 많이 막히는 곳 : 관리자 출문 알림 현황 기준 (2026-12-09) -->
   <div class="stk" id="todo">
     <div class="h">가장 많이 막히는 곳<span>로그인 첫 화면 3칸으로 확인</span></div>
+    <a class="sr only-and" href="#cr"><em style="background:#dc2626">!</em><div><b>삼성 인터넷으로 <span class="nw">설치한 경우</span></b><small class="tg"><span>「출문 알림 설정」</span><u class="r">켜는 중</u></small><p>알림이 <span class="nw">안 오거나 「켜는 중」에서</span> 멈추는 경우 다수<br><b style="display:inline;font-size:inherit;color:#b91c1c">크롬으로 다시 설치</b><br>아이콘 「삭제」 → 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」</p></div><i>›</i></a>
     <a class="sr" href="#s1"><em>1</em><div><b><span class="nw">「허용」을</span> 안 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="y">미설정</u></small><p>앱에서 「알림 켜기」 → 폰 창에서 「허용」<br>허용 창을 그냥 닫으면 미설정 그대로</p></div><i>›</i></a>
     <a class="sr" href="#s2"><em>2</em><div><b><span class="nw">「차단」을</span> 누른 경우</b><small class="tg"><span>「출문 알림 설정」</span><u class="r">차단</u></small><p>앱 안에서는 못 푸는 상태<br>폰 설정에서 <span class="nw">「허용」으로</span> 바꾸기</p></div><i>›</i></a>
     <a class="sr" href="#s3"><em>3</em><div><b>근무 7칸을 저장 안 한 경우</b><small>알림은 켰는데 근무가 비어 있는 상태</small><p>「이번 주 근무 확인」 7칸 채우고 저장</p></div><i>›</i></a>
-    <a class="sr only-and" href="#s4"><em>4</em><div><b>「완료」인데 퇴근 알림이 안 오는 경우</b><small>배터리 절전이 알림을 막는 상태</small><p>설정 → 애플리케이션 → <span class="nw">「삼성 인터넷」</span> → 「배터리」 → <span class="nw">「제한 없음」 선택</span><br><span style="color:var(--sub);font-size:13px">크롬으로 설치했으면 「삼성 인터넷」 대신 「Chrome」</span></p></div><i>›</i></a>
+    <a class="sr only-and" href="#s4"><em>4</em><div><b>「완료」인데 퇴근 알림이 안 오는 경우</b><small>배터리 절전이 알림을 막는 상태</small><p>설정 → 애플리케이션 → <span class="nw">「Chrome」</span> → 「배터리」 → <span class="nw">「제한 없음」 선택</span><br><span style="color:var(--sub);font-size:13px">삼성 인터넷 아이콘이면 먼저 크롬으로 다시 설치</span></p></div><i>›</i></a>
     <div class="ft">3칸 모두 <u class="g" style="text-decoration:none;padding:0 7px;border-radius:999px">완료</u> + 근무 7칸 저장이면 끝</div>
+  </div>
+
+  <!-- 삼성 인터넷으로 설치 → 알림 안 되는 경우 다수 : 크롬으로 다시 설치 (2026-12-17) -->
+  <div class="stp only-and" id="cr">
+    <div class="h"><em>!</em><b>삼성폰은 크롬으로 설치</b></div>
+    <div class="b">
+      <p>삼성 인터넷으로 만든 아이콘은 알림이 <span class="nw">안 오거나 「켜는 중」에서</span> 멈추는 경우 다수<br>그러면 아래 순서대로 크롬으로 다시 설치, 알림이 잘 오면 그대로 쓰기</p>
+      <ol class="st">
+        <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘 길게 꾹 → <q>「삭제」</q></div></li>
+        <li><i>2</i><div>아래 <q>「크롬으로 열기」</q> 누르기<small>안 되면 카톡 공지 링크 → 오른쪽 아래 「⋮」 → 「다른 브라우저로 열기」 → 「Chrome」</small></div></li>
+        <li><i>3</i><div>크롬 화면 위 오른쪽 <span class="k">⋮</span> → <q>「홈 화면에 추가」</q> → <q>「설치」</q></div></li>
+        <li><i>4</i><div>크롬으로 만든 아이콘으로 열고 로그인</div></li>
+        <li><i>5</i><div><q>「알림 켜기」</q> → <q>「허용」</q></div></li>
+      </ol>
+      <a class="crgo" id="cr-go" href="#">크롬으로 열기</a>
+      <div class="ck ok"><i>✓</i><div>로그인 첫 화면 <span class="nw">「출문 알림 설정」</span> 칸이 초록 <span class="nw"><b>「완료」</b>면</span> 끝</div></div>
+    </div>
   </div>
 
   <!-- 들어온 곳 5가지 : 알림 켜는 법 기준 (설치는 설치 방법 페이지) (2026-12-09) -->
@@ -291,14 +309,15 @@
 
     <div class="ent-pn" data-e="sb">
       <div class="t">삼성 인터넷으로 아이콘을 만든 경우</div>
-      <div class="pl"><span class="y">알림 켜기 가능</span></div>
+      <div class="pl"><span class="n">알림이 안 되는 경우 다수</span></div>
+      <p class="ds">알림이 <span class="nw">안 오거나 「켜는 중」에서</span> 멈추면<br>크롬으로 다시 설치</p>
       <ol class="st">
-        <li><i>1</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로 열고 로그인</div></li>
-        <li><i>2</i><div><q>「알림 켜기」</q> → <q>「허용」</q></div></li>
-        <li><i>3</i><div>「이번 주 근무 확인」 7칸 채우고 저장</div></li>
+        <li><i>1</i><div>아이콘 길게 꾹 → <q>「삭제」</q></div></li>
+        <li><i>2</i><div>카톡 공지 링크 → 오른쪽 아래 <span class="k">⋮</span> → <q>「다른 브라우저로 열기」</q> → <q>「Chrome」</q></div></li>
+        <li><i>3</i><div>크롬 <span class="k">⋮</span> → <q>「홈 화면에 추가」</q> → <q>「설치」</q></div></li>
+        <li><i>4</i><div>크롬으로 만든 아이콘으로 로그인 → <q>「알림 켜기」</q> → <q>「허용」</q></div></li>
       </ol>
-      <div class="ck ng"><i>!</i><div><b><span class="nw">「차단」을</span> 눌렀으면</b><br>아이콘 길게 꾹 → 「앱 정보」 → 「알림」 → 「알림 허용」 켜기<br><span class="mut">안 되면 삼성 인터넷 ≡ → 「설정」 → 「사이트 및 다운로드」 → 「사이트 알림」 → 주소 「허용」</span></div></div>
-      <div class="ck ng"><i>!</i><div><b>허용 뒤에도 <span class="nw">「미설치」로</span> 나오는 경우</b><br>로그인 첫 화면 「바탕화면 앱」 칸이 「미설치」면 크롬으로 다시 설치<br><span class="mut">아이콘 길게 꾹 → 「삭제」 → 카톡 공지 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」</span></div></div>
+      <a class="go3" href="#cr" style="padding:0 0 10px">크롬으로 다시 설치 자세히 보기 ›</a>
     </div>
 
     <a class="go3" href="#s2" style="padding:0 0 14px">실수로 「차단」 눌렀을 때 그림으로 보기 ›</a>
@@ -400,7 +419,7 @@
           <span class="mut">「앱 정보」 메뉴가 없는 경우<br>맨 위 이름이 「삼성 인터넷」 또는 <span class="nw">「Chrome」인</span> 경우<br><span class="nw">「앱 정보」에서</span> 켰는데 순서 3에서 아직 꺼진 상태로 나오는 경우</span></div></div>
 
         <div class="way">「삼성 인터넷 설정」, <span class="nw">「크롬 설정」으로</span> 풀기<span><span class="nw">「앱 정보」로</span> 안 될 때</span></div>
-        <div class="box mut">안전확인을 설치한 인터넷 앱에서 풀기<br>어느 쪽으로 설치했는지 모르면 두 개 모두 하기<br>앱 「출문 알림 켜는 법」 창에서도 같은 이름으로 안내</div>
+        <div class="box mut">안전확인을 설치한 인터넷 앱에서 풀기<br>어느 쪽으로 설치했는지 모르면 두 개 모두 하기<br>삼성 인터넷으로 설치했고 이것도 안 되면 <a href="#cr">크롬으로 다시 설치</a></div>
         <div class="br">삼성 인터넷</div>
         <ol class="st">
           <li><i>1</i><div><q>「삼성 인터넷」</q> 앱 열기<small>파란 행성 모양 아이콘</small></div></li>
@@ -515,7 +534,7 @@
       <li><i>1</i><div>「확인 완료」 화면에 빨간 줄이 있는지 보기<small>있으면 <a href="#s2">실수로 눌렀을 때</a> 순서대로 하기</small></div></li>
       <li><i>2</i><div>바탕화면 <q>「안전확인」</q> 아이콘으로만 열기<small><span class="only-and">카톡 창, 구글 스크립트 화면에서 만든 아이콘은 <span class="nw">알림을 켤 수 없는 상태</span></span><span class="only-ios">카톡, 사파리 창, 구글 스크립트 화면에서 만든 아이콘은 <span class="nw">알림을 켤 수 없는 상태</span></span></small></div></li>
       <li class="only-and"><i>3</i><div>방해 금지 끄기<small>화면 위에서 아래로 내려서 「방해 금지」 꺼진 것 확인</small></div></li>
-      <li class="only-and"><i>4</i><div>배터리 절전 풀기 <span class="nw">(가장 많은 원인)</span><small>설정 → 애플리케이션 → <span class="nw">「삼성 인터넷」</span> → 「배터리」 → <span class="nw">「제한 없음」 선택</span><br>크롬으로 설치했으면 <span class="nw">「Chrome」,</span> 목록에 <span class="nw">「안전확인」</span> 있으면 그것도 같이<br>배터리 메뉴에 「제한 없음」이 없는 폰 : 설정 → 배터리 → 백그라운드 사용 제한 → <span class="nw">「절전 예외 앱」</span> → 「+」 → 같은 앱 추가</small></div></li>
+      <li class="only-and"><i>4</i><div>배터리 절전 풀기 <span class="nw">(가장 많은 원인)</span><small>설정 → 애플리케이션 → <span class="nw">「Chrome」</span> → 「배터리」 → <span class="nw">「제한 없음」 선택</span><br>목록에 <span class="nw">「안전확인」</span> 있으면 그것도 같이<br>삼성 인터넷 아이콘이면 먼저 <a href="#cr">크롬으로 다시 설치</a><br>배터리 메뉴에 「제한 없음」이 없는 폰 : 설정 → 배터리 → 백그라운드 사용 제한 → <span class="nw">「절전 예외 앱」</span> → 「+」 → 같은 앱 추가</small></div></li>
       <li class="only-ios"><i>3</i><div>집중 모드 끄기<small>화면 오른쪽 위에서 아래로 내려서 「집중 모드」 꺼진 것 확인</small></div></li>
       <li class="only-ios"><i>4</i><div>설정 → 알림 → <span class="nw">「안전확인」에서</span> 「잠금 화면」, 「배너」 켜기</div></li>
       <li><i>5</i><div>이번 주 근무가 맞는지 보기<small>휴무로 된 날은 알림 없는 날</small></div></li>
@@ -537,7 +556,7 @@
     <details id="gg"><summary>구글 스크립트 화면 (맨 위 「Google Apps Script」 글자)</summary>
       <div><b>알림을 켤 수 없는 화면</b><br>화면 맨 위에 「Google Apps Script」 글자가 보이면 이 화면<br>구글에서 들어가도 이 글자가 없으면 정상<br>여기서 만든 바탕화면 아이콘도 알림을 켤 수 없는 아이콘<br>로그인 뒤 「출문 알림 켜는 법」 창의 노란 <b>「안전확인 앱 주소 열기」</b> 누르기<br>열린 화면에서 아이콘 다시 만들기 → <a href="guide.html#st2">설치 방법 순서 2</a><br>구글 스크립트 화면에서 만든 아이콘은 길게 꾹 눌러 「삭제」</div></details>
     <details><summary>첫 화면 「바탕화면 앱」 칸이 <span class="nw">「미설치」로</span> 나오는 경우</summary>
-      <div><span class="only-and"><b>삼성폰은 알림을 켜기 전에는 아이콘으로 열어도 <span class="nw">「미설치」로</span> 보일 수 있는 칸</b><br>「알림 켜기」 → 「허용」 누르면 초록 <span class="nw">「완료」로</span> 바뀌는 방식<br>허용 뒤에도 <span class="nw">「미설치」면</span> 삼성 인터넷 아이콘이 바로가기로 만들어진 상태<br>아이콘 길게 꾹 → 「삭제」 → 카톡 공지 링크를 크롬으로 열기 → <span class="nw">「⋮」 →</span> <span class="nw">「홈 화면에 추가」 →</span> 「설치」<br>자세한 순서는 <a href="guide.html">설치 방법</a>의 「크롬이면」</span><span class="only-ios"><b>아이폰은 사파리 창으로 연 상태</b><br>바탕화면에 추가한 「안전확인」 아이콘으로 열기<br>아이콘이 없으면 <a href="guide.html">설치 방법</a>대로 추가</span></div></details>
+      <div><span class="only-and"><b>삼성폰은 알림을 켜기 전에는 아이콘으로 열어도 <span class="nw">「미설치」로</span> 보일 수 있는 칸</b><br>「알림 켜기」 → 「허용」 누르면 초록 <span class="nw">「완료」로</span> 바뀌는 방식<br>허용 뒤에도 <span class="nw">「미설치」면</span> 삼성 인터넷 아이콘이 바로가기로 만들어진 상태<br><a href="#cr">크롬으로 다시 설치</a> 순서대로 하기</span><span class="only-ios"><b>아이폰은 사파리 창으로 연 상태</b><br>바탕화면에 추가한 「안전확인」 아이콘으로 열기<br>아이콘이 없으면 <a href="guide.html">설치 방법</a>대로 추가</span></div></details>
     <details><summary>알림이 꺼져 있으면 오늘 안전확인을 못 하는지</summary>
       <div><b>알림을 켜야 안전확인 진행</b><br>알림 미설정 시 매번 필수 창 표시<br>켜기가 안 되면 <span class="nw">「설정 지원 요청」</span><br>사유 선택 후 그날 안전확인 진행<br>지원 요청은 2일까지 가능<br>3일째는 관리자 잠금 해제 후 진행<br>요청하면 관리자가 연락해서 설정 지원</div></details>
   </section>
@@ -581,11 +600,11 @@
   [].forEach.call(ech, function(b){ b.addEventListener('click', function(){ ent(b.getAttribute('data-e')); }); });
   var now = /KAKAOTALK/i.test(ua) ? 'kk' : /GSA\//.test(ua) ? 'gg' : /SamsungBrowser/i.test(ua) ? 'sb' : /CriOS|Chrome\//.test(ua) && !/; wv\)/.test(ua) ? 'cr' : ios && /Safari/.test(ua) ? 'sf' : '';
   if (now) { var nb = document.querySelector('.ent-ch button[data-e="' + now + '"]'); if (nb) nb.insertAdjacentHTML('beforeend', '<u>현재</u>'); }
-  ent(now || (ios ? 'sf' : 'sb'));
+  ent(now || (ios ? 'sf' : 'cr'));
   // 카톡 안 → 인터넷 앱으로 여는 버튼 (설치할 화면 = 안전확인 첫 화면)
   var app = new URL('./', location.href).href, host = app.replace(/^https?:\/\//, '');
-  document.getElementById('kk-s').href = 'intent://' + host + '#Intent;scheme=https;package=com.sec.android.app.sbrowser;end';
-  document.getElementById('kk-c').href = 'intent://' + host + '#Intent;scheme=https;package=com.android.chrome;end';
+  var crI = 'intent://' + host + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
+  document.getElementById('kk-c').href = crI; document.getElementById('cr-go').href = crI;
   document.getElementById('kk-i').href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(app);
 })();
 </script>

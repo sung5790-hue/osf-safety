@@ -850,8 +850,10 @@
       }).then(function(x){ reply({osf: 'push', op: 'renew', perm: 'granted', os: os, sub: JSON.parse(JSON.stringify(x))}); })
         .catch(function(e){ reply({osf: 'push', op: 'renew', perm: Notification.permission, os: os, why: String(e && e.message || e).slice(0, 150)}); });
     }
-    else if (d.op === 'ext') {   // 카톡 창 : 안쪽 앱의 「카톡 밖 인터넷 앱으로 열기」 버튼 → 폰 기본 인터넷 앱으로 이 주소 열기
-      if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.origin + location.pathname);
+    else if (d.op === 'ext' || d.op === 'cr') {   // 카톡 창, 삼성 인터넷 : 안드로이드는 크롬으로 열기 (삼성 인터넷으로 설치하면 알림 안 되는 경우 다수, 2026-12-17), 아이폰 카톡은 기본 인터넷 앱
+      var here = location.origin + location.pathname;
+      if (/Android/i.test(navigator.userAgent)) location.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
+      else if (d.op === 'ext' && /KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
     }
     else if (d.op === 'id' && /^[a-f0-9]{32}$/.test(d.t || '')) {
       caches.open('osf-push').then(function(c){ return c.put('push-id', new Response(JSON.stringify({t: d.t, app: APPURL}), {headers: {'Content-Type': 'application/json'}})); })
