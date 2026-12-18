@@ -49,9 +49,20 @@ self.addEventListener('push', e => {
   if (!ios) opt.actions = [{action: 'ok', title: '확인'}, {action: 'close', title: '닫기'}];
   // 도착 기록은 0~12초 사이 아무 때나 : 수십 대가 같은 초에 서버를 부르면 구글이 일부를 거절해 「미도착」 으로 잘못 남음 (아이폰은 바로)
   const ack = new Promise(r => setTimeout(r, ios ? 0 : Math.floor(Math.random() * 12000))).then(() => pushHit('ack'));
-  // 받은 시각 남김 : 앱이 다시 등록할 때 근거로 서버에 보냄 (폰에 닿았는데 도착 신호만 빠졌는지 구분)
-  const seen = caches.open(PUSH_C).then(c => c.put('last-push', new Response(JSON.stringify({at: Date.now()}), {headers: {'Content-Type': 'application/json'}}))).catch(() => {});
-  e.waitUntil(Promise.all([self.registration.showNotification(EXIT_TITLE, opt), ack, seen]));
+  // 다시 보낸 알림 (2026-12-18 sd) : 3시간 안에 받은 알림이 있으면 소리, 진동 없이 화면만 바꿔 끼움 (도착 신호만 다시 보냄)
+  //   앞 알림이 아직 떠 있으면 (11시간 안) 도 소리 없이. 도착 신호가 안 올라가는 폰이 밤새 울리지 않게
+  const prev = caches.open(PUSH_C).then(c => c.match('last-push')).then(r => r ? r.json() : null).catch(() => null);
+  const show = prev.then(p => {
+    if (p && p.at && Date.now() - p.at < 3 * 3600000) { opt.renotify = false; opt.silent = true; }
+    return self.registration.getNotifications({tag: 'osf-exit'}).then(L => { if (L.some(n => n.data && Date.now() - n.data.at < 11 * 3600000)) opt.renotify = false; }).catch(() => {});
+  }).then(() => self.registration.showNotification(EXIT_TITLE, opt));
+  // 받은 시각 남김 : 앱이 다시 등록할 때 근거로 서버에 보냄 (폰에 닿았는데 도착 신호만 빠졌는지 구분). 앞 시각을 읽은 뒤에 씀
+  const seen = prev.then(() => caches.open(PUSH_C)).then(c => c.put('last-push', new Response(JSON.stringify({at: Date.now()}), {headers: {'Content-Type': 'application/json'}}))).catch(() => {});
+  e.waitUntil(Promise.all([show, ack, seen]));
+});
+// 알림을 밀어서 지움 : 「닫기」 와 같이 기록 (본 알림이라 다시 보내기 멈춤, 2026-12-18 sd)
+self.addEventListener('notificationclose', e => {
+  if (e.notification && e.notification.tag === 'osf-exit') e.waitUntil(pushHit('close'));
 });
 // 폰(브라우저)이 알림 주소를 스스로 바꾼 경우 : 새 주소를 받아 서버에 바로 알림 (예전 주소로 계속 보내 「미도착」 되는 것 막음)
 self.addEventListener('pushsubscriptionchange', e => {
