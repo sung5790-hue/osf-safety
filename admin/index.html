@@ -240,7 +240,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v39</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v40</small></div>
 </div>
 <style>
   /* ── 인사 연출 (한국 시간 달별) : 윗줄 금빛 12월 SAFE HOLIDAYS, 1월 A SAFE YEAR AHEAD, 2~11월 ZERO INCIDENTS + 아랫줄 흰 글씨 IT STARTS WITH ME (1년 내내). 작은 대문자 + 양옆 가는 금빛 줄, 반짝이는 별과 빛 점 없이 (2026-12-22) ── */
@@ -425,7 +425,7 @@
         'vec4 a=cv(uv,y,fi*3.1+1.,1.-fi*.32,.12-fi*.02,.2-fi*.05)*sd2(x,-.1+fi*.08,1.1-fi*.05);a.rgb=mix(a.rgb,a.rgb*k2/max(k1,vec3(.1)),fi*.25);o+=a;}' +
         'o.rgb+=stars(gl_FragCoord.xy,c,uv);' +
         'gl_FragColor=vec4(o.rgb*.95,clamp(max(o.r,max(o.g,o.b)),0.,1.)*.92);}';
-      if (SSN && innerWidth > innerHeight && innerWidth >= 1000) FS = FS.replace('exp(-dot(q,q)*30.)', 'exp(-dot(q,q)*70.)').replace('*.8*smoothstep(c+.05', '*.5*smoothstep(c+.05');   // PC 가로 큰 화면 : 오로라 그림을 크게 늘려 보여 별이 굵어 보임 (눈처럼) → 별만 작고 옅게 (2026-12-22)
+      if (SSN && innerWidth > innerHeight && innerWidth >= 1000) FS = FS.replace('exp(-dot(q,q)*30.)', 'exp(-dot(q,q)*45.)').replace('*.8*smoothstep(c+.05', '*.65*smoothstep(c+.05');   // PC 가로 큰 화면 : 오로라 그림을 크게 늘려 보여 별이 굵어 보임 (눈처럼) → 별만 작고 옅게 (2026-12-22)
       var sh = function(k, src){ var o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
       var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
       if (v && f) { gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); }
