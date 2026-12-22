@@ -240,18 +240,20 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v37</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v38</small></div>
 </div>
 <style>
-  /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 한국 시간 날짜로 자동. 작은 대문자 인사 한 줄 + 양옆 가는 금빛 줄, 반짝이는 별과 빛 점 없이 (2026-12-22) ── */
+  /* ── 인사 연출 (한국 시간 달별) : 윗줄 금빛 12월 SAFE HOLIDAYS, 1월 A SAFE YEAR AHEAD, 2~11월 ZERO INCIDENTS + 아랫줄 흰 글씨 IT STARTS WITH ME (1년 내내). 작은 대문자 + 양옆 가는 금빛 줄, 반짝이는 별과 빛 점 없이 (2026-12-22) ── */
   @font-face{font-family:'OSF SC';src:url(../splash-s500.woff2) format('woff2');font-weight:500;font-display:block}
   #splash .ssc{position:absolute;left:0;right:0;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none;transform-origin:50% 0;transition:opacity .35s ease}
   #splash .ssc.cp2 .r{display:none}
-  #splash .ssc .u{font-family:'OSF SC',sans-serif;font-weight:500;font-size:10.5px;line-height:1;letter-spacing:6px;word-spacing:-3px;padding-left:6px;white-space:nowrap;color:#e8d3a6;opacity:0;animation:tx .9s ease-out 1.5s forwards}
+  #splash .ssc .u{font-family:'OSF SC',sans-serif;font-weight:500;font-size:13px;line-height:1;letter-spacing:6px;word-spacing:-3px;padding-left:6px;white-space:nowrap;color:#f4e1b6;opacity:0;animation:tx .9s ease-out 1.5s forwards}
   #splash .ssc .r{display:block;width:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,206,150,.8));transform:scaleX(0);transform-origin:100% 50%;animation:rln 1.1s cubic-bezier(.2,.8,.2,1) 1.3s forwards}
   #splash .ssc .r.z{background:linear-gradient(270deg,transparent,rgba(232,206,150,.8));transform-origin:0 50%}
   @keyframes rln{to{transform:none}}
   #splash.out .ssc{opacity:0!important}   /* 로고 화면이 걷힐 때 같이 사라짐 */
+  #splash .ssc{flex-wrap:wrap;row-gap:11px}   /* 두 줄 : 윗줄 크게 금빛 달별 인사 + 양옆 줄, 아랫줄 작게 흰 글씨 IT STARTS WITH ME (나부터 다짐, 1년 내내). 크기로 위아래 순서, 색으로 또렷하게 */
+  #splash .ssc .u2{flex:0 0 100%;text-align:center;font-family:'OSF SC',sans-serif;font-weight:500;font-size:9px;line-height:1;letter-spacing:4.5px;word-spacing:-2px;padding-left:4.5px;white-space:nowrap;color:rgba(240,245,252,.92);opacity:0;animation:tx .9s ease-out 1.9s forwards}
   #splash #fail[style*="block"]~.ssc{opacity:0!important}   /* 연결 지연 안내가 뜨면 인사는 숨김 (겹침 방지) */
   #splash[data-ssn] .sky,#splash[data-ssn] .amb,#splash[data-ssn] .ptc,#splash[data-ssn] .grid{display:none!important}   /* 바둑판 격자도 빼기 : 오로라 뒤로 가로세로 줄이 비쳐 화면이 갈라져 보이던 것 */
   @media(prefers-reduced-motion:reduce){ #splash .ssc *{animation-duration:.01s!important;animation-delay:0s!important} }
@@ -259,20 +261,19 @@
 <script>
 (function(){ try {
   var s = document.getElementById('splash'); if (!s) return;
-  var q = (location.search.match(/[?&]ssn=(xm|ny|0)/) || [])[1];
+  var q = (location.search.match(/[?&]ssn=(xm|ny|ev|0)/) || [])[1];
   var k = new Date(Date.now() + 9 * 3600000), m = k.getUTCMonth() + 1;
-  var ss = q ? (q === '0' ? '' : q) : (m === 12 ? 'xm' : m === 1 ? 'ny' : '');
+  var ss = q ? (q === '0' ? '' : q) : (m === 12 ? 'xm' : m === 1 ? 'ny' : 'ev');
   if (!ss) return;
   s.setAttribute('data-ssn', ss);
   if (!s.querySelector('.lw')) s.setAttribute('data-ssf', '1');   // 파란 오로라(직원)만 색 보정, 관리자는 원래 금빛 그대로
   var c = document.createElement('div'); c.className = 'ssc'; c.setAttribute('aria-hidden', 'true');
-  c.innerHTML = ss === 'xm'
-    ? '<span class="r"></span><span class="u">SAFE HOLIDAYS</span><span class="r z"></span>'
-    : '<span class="r"></span><span class="u">A SAFE YEAR AHEAD</span><span class="r z"></span>';   // 시즌 인사 : 작은 대문자 한 줄 + 양옆 가는 줄 (2026-12-22)
+  c.innerHTML = '<span class="r"></span><span class="u">' + (ss === 'xm' ? 'SAFE HOLIDAYS' : ss === 'ny' ? 'A SAFE YEAR AHEAD' : 'ZERO INCIDENTS') + '</span><span class="r z"></span><span class="u2">IT STARTS WITH ME</span>';   // 윗줄 달별 인사 (12월, 1월, 2월~11월 무사고), 아랫줄 1년 내내 나부터 다짐 (2026-12-22)
   s.appendChild(c);
   // 자리 : SAFETY FIRST 아래와 OSF SOLUTION 위 사이 한가운데. 좁으면 줄이고, 더 좁으면 양옆 줄 빼고, 그래도 안 되면 숨김
   var fit = function(){ try {
     c.classList.remove('cp', 'cp2'); c.style.display = ''; c.style.transform = ''; c.style.top = ''; c.style.bottom = '';
+    var r0 = c.querySelector('.r'), rz = c.querySelector('.r.z'); if (r0 && rz && rz.offsetTop !== r0.offsetTop) c.classList.add('cp2');   // 폭이 좁아 윗줄 오른쪽 가는 줄이 아래로 떨어지면 양옆 줄 숨김 (폴드 바깥 화면 등)
     var a = s.querySelector('.s'), b = s.querySelector('.b'); if (!a || !b) return;   // 보이는 SAFETY FIRST 아래와 로딩 줄 위 사이 한가운데 (2026-12-22)
     var sr = s.getBoundingClientRect(), top = sr.top + a.offsetTop + a.offsetHeight, bot = sr.top + b.offsetTop, av = bot - top, H = c.offsetHeight;   // 위아래 기준은 움직이는 중인 위치(transform)가 아닌 제자리
     if (H > av) { c.classList.add('cp'); H = c.offsetHeight; }
@@ -402,7 +403,7 @@
         'float a1=rb(uv,c+.07,.05,1.),a2=rb(uv,c-.05,-.04,7.)*.75;' +
         'vec3 c1=mix(vec3(1.,.76,.32),vec3(1.,.62,.3),uv.x);vec3 c2=mix(vec3(1.,.9,.6),vec3(.95,.72,.34),uv.x);' +
         'vec3 col=c1*a1+c2*a2;float a=clamp(a1+a2,0.,1.)*.5;gl_FragColor=vec4(col*.5,a);}';
-      // 시즌 (12월, 1월) : 하늘 가득 세 겹 오로라 장막. 부드럽게 흔들리는 빛줄기, 들쭉날쭉한 높이, 옅은 별 (2026-12-22)
+      // 인사 화면 (모든 달, ?ssn=0 미리보기 제외) : 하늘 가득 세 겹 오로라 장막. 부드럽게 흔들리는 빛줄기, 들쭉날쭉한 높이, 옅은 별 (2026-12-22)
       var SSN = s.hasAttribute('data-ssn'), PAL = [[1,.9,.62],[1,.68,.32],[.92,.46,.38]];
       if (SSN) FS = 'precision mediump float;uniform vec2 r;uniform float t;uniform float cy;uniform vec3 k0;uniform vec3 k1;uniform vec3 k2;' +
         'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
@@ -444,7 +445,7 @@
       var step = Math.max(2, Math.round(Math.sqrt(W * H / (LITE ? 1300 : 2600))));
       for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) if (D[(y * W + x) * 4 + 3] > 140) pts.push([r.left + x + (Math.random() - .5) * step, r.top + y + (Math.random() - .5) * step]);
       if (pts.length < 50) return;
-      var pc = document.createElement('canvas'); pc.className = 'ptc'; s.insertBefore(pc, ref); pc.width = innerWidth * DPR; pc.height = innerHeight * DPR;
+      var pc = document.createElement('canvas'); pc.className = 'ptc'; s.insertBefore(pc, ref); var PH = s.hasAttribute('data-ssn'); pc.width = PH ? 1 : innerWidth * DPR; pc.height = PH ? 1 : innerHeight * DPR;   // 인사 화면에서는 로고 입자를 숨기므로 그리지 않음 (빠르기 감시는 그대로)
       var c = pc.getContext('2d'); c.scale(DPR, DPR); c.globalCompositeOperation = 'lighter';
       var cx = r.left + r.width / 2, cyy = r.top + r.height / 2, R = Math.hypot(innerWidth, innerHeight) * .62, A = QK ? .1 : .25, AR = QK ? .7 : 1.05, OUT = QK ? .55 : 1.25;
       var P = pts.map(function(t){ var a = Math.random() * Math.PI * 2, d = R * (.55 + Math.random() * .6);
@@ -459,7 +460,7 @@
             FM.s = 0; } }
         if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); s.classList.remove('gl'); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
         FM.l = nw; if (FM.lv >= 2) { pc.remove(); return; }
-        var t = sec(); c.clearRect(0, 0, innerWidth, innerHeight);
+        var t = sec(); if (PH) { if (t > OUT + .75) { pc.remove(); return; } requestAnimationFrame(fr); return; } c.clearRect(0, 0, innerWidth, innerHeight);
         // 다 모이는 순간 짧은 빛 터짐 (로고 가운데에서 퍼졌다가 0.45초 안에 사라짐)
         var fl = t - AR; if (fl > -.06 && fl < .45) { var fk = Math.max(0, fl) / .45, fa = Math.pow(1 - fk, 2) * (fl < 0 ? (fl + .06) / .06 : 1) * .6, fr2 = r.width * (.35 + fk * .95);
           var gg = c.createRadialGradient(cx, cyy, 0, cx, cyy, fr2); gg.addColorStop(0, 'rgba(255,248,228,' + fa.toFixed(3) + ')'); gg.addColorStop(.35, 'rgba(255,212,130,' + (fa * .45).toFixed(3) + ')'); gg.addColorStop(1, 'rgba(240,165,50,0)');
