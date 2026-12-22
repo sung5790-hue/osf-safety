@@ -154,9 +154,6 @@
   #splash.out .sfoot{opacity:0}
   /* SAFETY FIRST 아래 두 번째 로딩 줄 숨김 : 아래 OSF SOLUTION 줄 하나만 (자리는 그대로 두어 아래 인사말 위치 유지) (2026-12-09) */
   #splash .bar{visibility:hidden}
-  /* 크리스마스 인사 줄이기 : 「Merry Christmas」 조금 작게, 위 「SEASON'S GREETINGS」 빼기 (2026-12-09) */
-  #splash[data-ssn=xm] .ssc .h{font-size:31px}
-  #splash[data-ssn=xm] .ssc .e{display:none}
   #splash .scan{width:100vw;transform:translateX(-50%) scaleX(0)}
   @keyframes scan{0%{transform:translateX(-50%) scaleX(0);opacity:1}70%{transform:translateX(-50%) scaleX(.92);opacity:1}100%{transform:translateX(-50%) scaleX(1);opacity:0}}
   #splash .line{width:170px;transform:scaleX(0)}
@@ -243,98 +240,41 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v35</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v36</small></div>
 </div>
 <style>
-  /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 기존 장면 위에 얇게 한 겹만. 한국 시간 날짜로 자동 ── */
-  @font-face{font-family:'OSF SI';src:url(../splash-cgi.woff2) format('woff2');font-weight:500;font-style:italic;font-display:block}
-  @font-face{font-family:'OSF SY';src:url(../splash-pfi.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}   /* 새해 연도 : 기울인 고급 세리프 (Playfair Display Italic, 숫자만) (2026-12-09) */
+  /* ── 시즌 연출 (12월 크리스마스, 1월 새해) : 한국 시간 날짜로 자동. 작은 대문자 인사 한 줄 + 양옆 가는 금빛 줄, 반짝이는 별과 빛 점 없이 (2026-12-22) ── */
   @font-face{font-family:'OSF SC';src:url(../splash-s500.woff2) format('woff2');font-weight:500;font-display:block}
-  /* 인사 문구 : 세리프 이탤릭 금박 + 가는 대문자. 흐림에서 또렷하게, 자간이 모이며 드러난 뒤 금빛이 한 번 지나감 */
-  #splash .ssc{position:absolute;left:0;right:0;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
-  #splash .ssc{transform-origin:50% 0;transition:opacity .35s ease}
-  #splash .ssc.cp .e,#splash .ssc.cp .u{display:none}
-  #splash .ssc.cp .r{margin-bottom:0}
-  #splash .ssc.cp2 .r,#splash[data-ssn=ny] .ssc.cp2 .h{display:none}
-  #splash .ssc .e,#splash .ssc .u{font-family:'OSF SC',sans-serif;font-weight:500;font-size:8.5px;line-height:1;letter-spacing:5.5px;padding-left:5.5px;white-space:nowrap;opacity:0;animation:tx .9s ease-out var(--t) forwards}
-  #splash .ssc .e{color:rgba(236,218,176,.78);margin-bottom:12px;--t:1.25s}
-  #splash .ssc .u{color:rgba(222,230,246,.62);--t:2.35s}
-  #splash .ssc .h,#splash .ssc .y{display:block;line-height:1.08;white-space:nowrap;opacity:0;transform:translateY(10px);filter:drop-shadow(0 0 14px rgba(242,201,122,.3));animation:hrv 1.6s cubic-bezier(.22,.8,.26,1) var(--t) forwards}
-  #splash .ssc .h{font-family:'OSF SI',serif;font-style:italic;font-weight:500;font-size:37px;letter-spacing:5px;--t:1.45s;--ls:.2px}
-  #splash .ssc .y{font-family:'OSF SY',serif;font-style:italic;font-weight:400;font-size:54px;letter-spacing:14px;padding-left:6px;--t:1.3s;--ls:6px;font-variant-numeric:lining-nums;margin-bottom:2px}
-  #splash[data-ssn=ny] .ssc .h{font-size:27px;--t:1.6s}
-  @keyframes hrv{to{opacity:1;transform:none;letter-spacing:var(--ls)}}   /* 흐림 없이 : 살짝 올라오며 옅게 → 또렷, 자간 모임 (아이폰에서 흐림이 한 번에 바뀌던 것 고침) */
-  #splash .ssc .g{background:linear-gradient(100deg,#c79a4e 0%,#f1d9a4 18%,#fffaf0 27%,#ecca86 38%,#b98a3f 55%,#f4dca6 74%,#d9ad62 100%);background-size:260% 100%;background-position:100% 0;
-    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .08em;animation:gsh 1.7s ease-in-out 2.2s forwards}
-  @keyframes gsh{to{background-position:0 0}}
-  #splash .ssc .r{position:relative;display:block;width:132px;height:1px;margin:13px 0 11px;background:linear-gradient(90deg,transparent,rgba(236,206,140,.8) 50%,transparent);transform:scaleX(0);animation:rln 1.1s cubic-bezier(.2,.8,.2,1) 2.05s forwards}
-  #splash .ssc .r::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#f6dfa8;transform:rotate(45deg) scale(0);box-shadow:0 0 8px 1px rgba(246,214,150,.8);animation:rdm .6s cubic-bezier(.2,1.4,.4,1) 2.5s forwards}
+  #splash .ssc{position:absolute;left:0;right:0;bottom:calc(122px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none;transform-origin:50% 0;transition:opacity .35s ease}
+  #splash .ssc.cp2 .r{display:none}
+  #splash .ssc .u{font-family:'OSF SC',sans-serif;font-weight:500;font-size:10.5px;line-height:1;letter-spacing:6px;word-spacing:-3px;padding-left:6px;white-space:nowrap;color:#e8d3a6;opacity:0;animation:tx .9s ease-out 1.5s forwards}
+  #splash .ssc .r{display:block;width:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,206,150,.8));transform:scaleX(0);transform-origin:100% 50%;animation:rln 1.1s cubic-bezier(.2,.8,.2,1) 1.3s forwards}
+  #splash .ssc .r.z{background:linear-gradient(270deg,transparent,rgba(232,206,150,.8));transform-origin:0 50%}
   @keyframes rln{to{transform:none}}
-  @keyframes rdm{to{transform:rotate(45deg) scale(1)}}
-  #splash .ssn{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;animation:ssnf 1.4s ease-out .4s forwards;transition:opacity .7s ease}
-  #splash.out .ssn,#splash.out .ssc{opacity:0!important}   /* 로고 화면이 걷힐 때 같이 사라짐 */
-  @keyframes ssnf{to{opacity:1}}
-  #splash .ssn i{position:absolute;top:0;border-radius:50%;will-change:transform}
-  /* 크리스마스 : 천천히 내리는 눈 + 아래쪽 옅은 눈 안개 + 오로라를 겨울 밤 청록으로 살짝 */
-  #splash[data-ssn=xm] .sky,#splash[data-ssn=xm] .amb,#splash[data-ssn=xm] .ptc{display:none!important}   /* 크리스마스는 눈만 : 반짝이는 별, 작은 빛 점 빼기 (2026-12-09) */
-  #splash[data-ssf][data-ssn=xm] .aur,#splash[data-ssf][data-ssn=xm] .aurgl{filter:hue-rotate(-28deg) saturate(.9)}
-  #splash[data-ssn=xm] .ssc .u{color:rgba(232,238,250,.86)}   /* SAFE HOLIDAYS 더 또렷하게 (2026-12-10) */
-  #splash[data-ssf][data-ssn=xm] .ssn::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(0deg,rgba(205,225,255,.07),rgba(205,225,255,.02) 55%,transparent)}
-  /* 눈 : 바깥 i = 떨어짐(살짝 바람 방향), 안쪽 b = 좌우로 살랑임. 먼 눈 작고 느리게, 가까운 눈 크고 흐리게. 오로라 아래를 지나며 빛을 받음 (2026-12-09) */
-  #splash[data-ssn=xm] .ssn i{width:0;height:0;animation:snf var(--d) linear var(--dl) infinite}
-  #splash[data-ssn=xm] .ssn i b{position:absolute;left:0;top:0;width:var(--z);height:var(--z);margin:calc(var(--z) / -2) 0 0 calc(var(--z) / -2);border-radius:50%;background:#fff;opacity:var(--o);
-    filter:blur(var(--bl));box-shadow:0 0 calc(var(--z) * 1.3) rgba(255,255,255,.5);animation:sws var(--sp) ease-in-out var(--sd) infinite alternate}
-  @keyframes snf{0%{transform:translate3d(0,-6vh,0)}100%{transform:translate3d(var(--x),106vh,0)}}
-  @keyframes sws{0%{transform:translate3d(calc(var(--a) * -1),0,0)}100%{transform:translate3d(var(--a),0,0)}}
-  /* 새해 : 아래에서 떠오르는 새벽빛 + 위로 오르는 금빛 + 오로라를 새벽 금빛으로 */
-  #splash[data-ssf][data-ssn=ny] .aur,#splash[data-ssf][data-ssn=ny] .aurgl{filter:hue-rotate(150deg) saturate(.8) brightness(1.04)}
-  #splash[data-ssn=ny] .ssn::before{content:'';position:absolute;left:-20%;right:-20%;bottom:-38%;height:70%;border-radius:50%;
-    background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,196,120,.42) 0%,rgba(244,140,110,.2) 38%,rgba(150,90,140,.06) 62%,transparent 75%);
-    transform:translateY(22%);animation:dawn 3.2s cubic-bezier(.2,.7,.2,1) .3s forwards}
-  @keyframes dawn{to{transform:none}}
-  #splash[data-ssn=ny] .ssn i{bottom:0;top:auto;background:#ffd99a;box-shadow:0 0 6px 1px rgba(255,190,110,.75);opacity:0;animation:mte var(--d) ease-out var(--dl) infinite}
-  @keyframes mte{0%{opacity:0;transform:translate3d(0,0,0)}15%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--x),-62vh,0)}}
-  #splash[data-ssf][data-ssn=ny] .t .a{background-image:linear-gradient(90deg,#ffd9a0,#f4a6b8 45%,#ffd9a0 90%)}
-  #splash[data-ssn=ny] .b .pg i{background:linear-gradient(90deg,#e9a55a,#ffe2a8);box-shadow:0 0 8px rgba(255,196,120,.9)}
-  @media(prefers-reduced-motion:reduce){ #splash .ssn i{display:none} #splash .ssn,#splash .ssc *,#splash .ssc .r::after,#splash .ssn::before,#splash .ssn::after{animation-duration:.01s!important;animation-delay:0s!important} }
+  #splash.out .ssc{opacity:0!important}   /* 로고 화면이 걷힐 때 같이 사라짐 */
+  #splash #fail[style*="block"]~.ssc{opacity:0!important}   /* 연결 지연 안내가 뜨면 인사는 숨김 (겹침 방지) */
+  #splash[data-ssn] .sky,#splash[data-ssn] .amb,#splash[data-ssn] .ptc{display:none!important}
+  @media(prefers-reduced-motion:reduce){ #splash .ssc *{animation-duration:.01s!important;animation-delay:0s!important} }
 </style>
 <script>
 (function(){ try {
   var s = document.getElementById('splash'); if (!s) return;
   var q = (location.search.match(/[?&]ssn=(xm|ny|0)/) || [])[1];
-  var k = new Date(Date.now() + 9 * 3600000), m = k.getUTCMonth() + 1, Y = k.getUTCFullYear();
+  var k = new Date(Date.now() + 9 * 3600000), m = k.getUTCMonth() + 1;
   var ss = q ? (q === '0' ? '' : q) : (m === 12 ? 'xm' : m === 1 ? 'ny' : '');
   if (!ss) return;
-  if (ss === 'ny' && m === 12) Y++;
   s.setAttribute('data-ssn', ss);
   if (!s.querySelector('.lw')) s.setAttribute('data-ssf', '1');   // 파란 오로라(직원)만 색 보정, 관리자는 원래 금빛 그대로
-  var d = document.createElement('div'); d.className = 'ssn'; d.setAttribute('aria-hidden', 'true');
-  var W = innerWidth, h = '', n, i, r = Math.random;
-  if (ss === 'xm') {
-    n = W < 600 ? 80 : 120;   // 폰 80개 (2026-12-09)
-    for (i = 0; i < n; i++) { var ly = i % 8 === 0 ? 2 : r() < .5 ? 0 : 1;   // 0 먼 눈, 1 가운데, 2 가까운 큰 눈 (8개 중 1개)
-      var Q = [[1.1, .9, .3, .2, 20, 6, 5, 5, 3, 2, 0], [2, 1.6, .6, .3, 12, 4, 10, 10, 2.4, 1.8, 0], [6, 4, .16, .12, 7.5, 2, 18, 16, 2, 1.5, 2.4]][ly];
-      var sz = Q[0] + r() * Q[1], op = Q[2] + r() * Q[3], du = Q[4] + r() * Q[5], am = Q[6] + r() * Q[7], sp = Q[8] + r() * Q[9];
-      h += '<i style="left:' + (r() * 106).toFixed(1) + '%;--d:' + du.toFixed(1) + 's;--dl:' + (-r() * du).toFixed(1) + 's;--x:' + (-(12 + ly * 22 + r() * 10)).toFixed(0) + 'px">' +
-        '<b style="--z:' + sz.toFixed(1) + 'px;--o:' + op.toFixed(2) + ';--bl:' + Q[10] + 'px;--a:' + am.toFixed(0) + 'px;--sp:' + sp.toFixed(1) + 's;--sd:' + (-r() * sp).toFixed(1) + 's"></b></i>'; }
-  } else {
-    n = W < 600 ? 18 : 28;
-    for (i = 0; i < n; i++) { var zz = r(), s2 = 1.4 + zz * 1.8, d2 = 5 + r() * 5;
-      h += '<i style="left:' + (8 + r() * 84).toFixed(1) + '%;width:' + s2.toFixed(1) + 'px;height:' + s2.toFixed(1) + 'px;--o:' + (.35 + zz * .5).toFixed(2) +
-        ';--d:' + d2.toFixed(1) + 's;--dl:' + (r() * 3).toFixed(1) + 's;--x:' + ((r() - .5) * 50).toFixed(0) + 'px"></i>'; }
-  }
-  d.innerHTML = h;
   var c = document.createElement('div'); c.className = 'ssc'; c.setAttribute('aria-hidden', 'true');
   c.innerHTML = ss === 'xm'
-    ? '<span class="e">SEASON’S GREETINGS</span><span class="h"><span class="g">Merry Christmas</span></span><span class="r"></span><span class="u">SAFE HOLIDAYS</span>'
-    : '<span class="y"><span class="g">' + Y + '</span></span><span class="h"><span class="g">Happy New Year</span></span><span class="r"></span><span class="u">A SAFE NEW START</span>';
-  var au = s.querySelector('.aur'); s.insertBefore(d, au && ss === 'xm' ? au : au ? au.nextSibling : s.firstChild);   // 눈은 오로라 아래 (빛을 받게), 새해 금빛은 오로라 위. 모두 로고 뒤
+    ? '<span class="r"></span><span class="u">SAFE HOLIDAYS</span><span class="r z"></span>'
+    : '<span class="r"></span><span class="u">A SAFE YEAR AHEAD</span><span class="r z"></span>';   // 시즌 인사 : 작은 대문자 한 줄 + 양옆 가는 줄 (2026-12-22)
   s.appendChild(c);
-  // 자리 : SAFETY FIRST(로딩 줄) 아래와 OSF SOLUTION 위 사이 빈 곳 한가운데. 좁으면 작게, 더 좁으면 위아래 작은 글 빼기
+  // 자리 : SAFETY FIRST 아래와 OSF SOLUTION 위 사이 한가운데. 좁으면 줄이고, 더 좁으면 양옆 줄 빼고, 그래도 안 되면 숨김
   var fit = function(){ try {
     c.classList.remove('cp', 'cp2'); c.style.display = ''; c.style.transform = ''; c.style.top = ''; c.style.bottom = '';
-    var a = s.querySelector('#bar'), b = s.querySelector('.b'); if (!a || !b) return;
-    var top = a.getBoundingClientRect().bottom + 14, bot = b.getBoundingClientRect().top - 16, av = bot - top, H = c.offsetHeight;
+    var a = s.querySelector('.s'), b = s.querySelector('.b'); if (!a || !b) return;   // 보이는 SAFETY FIRST 아래와 로딩 줄 위 사이 한가운데 (2026-12-22)
+    var sr = s.getBoundingClientRect(), top = sr.top + a.offsetTop + a.offsetHeight, bot = sr.top + b.offsetTop, av = bot - top, H = c.offsetHeight;   // 위아래 기준은 움직이는 중인 위치(transform)가 아닌 제자리
     if (H > av) { c.classList.add('cp'); H = c.offsetHeight; }
     if (H * .8 > av) { c.classList.add('cp2'); H = c.offsetHeight; }
     var k = Math.min(1, av / H); if (k < .55) { c.style.display = 'none'; return; }
@@ -462,6 +402,33 @@
         'float a1=rb(uv,c+.07,.05,1.),a2=rb(uv,c-.05,-.04,7.)*.75;' +
         'vec3 c1=mix(vec3(1.,.76,.32),vec3(1.,.62,.3),uv.x);vec3 c2=mix(vec3(1.,.9,.6),vec3(.95,.72,.34),uv.x);' +
         'vec3 col=c1*a1+c2*a2;float a=clamp(a1+a2,0.,1.)*.5;gl_FragColor=vec4(col*.5,a);}';
+      // 시즌 (12월, 1월) : 안개 같은 띠 대신 세로 빛줄기가 내려오는 커튼 오로라 두 겹 (2026-12-22)
+      var SSN = s.hasAttribute('data-ssn'), PAL = [[1,.93,.75],[1,.72,.3],[.8,.42,.2]];
+      if (SSN) FS = 'precision mediump float;uniform vec2 r;uniform float t;uniform float cy;uniform vec3 k0;uniform vec3 k1;uniform vec3 k2;' +
+        'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+        'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}' +
+        'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p*=2.07;a*=.5;}return v;}' +
+        'vec4 cur(vec2 uv,float base,float tilt,float amp,float sp,float sd,float rays,float up,float w){' +
+        '  float x=uv.x;' +
+        '  float fold=(fb(vec2(x*1.2+sd,t*sp))-.5)*amp+sin(x*2.4+t*sp*1.7+sd)*amp*.45+(x-.5)*tilt;' +
+        '  float d=uv.y-(base+fold);' +
+        '  float rx=(x+fold*1.4)*rays;' +
+        '  float ray=fb(vec2(rx+sd*5.,t*.18+sd))*.7+n(vec2(rx*2.3,t*.3+sd))*.3;' +
+        '  ray=smoothstep(.3,.9,ray);' +
+        '  float pd=max(d,0.);' +
+        '  float body=exp(-pd*up)*smoothstep(-.012,.004,d);' +
+        '  float glow=exp(-pd*18.)*smoothstep(-.02,.0,d);' +
+        '  float under=exp(-d*d*900.)*.07;' +
+        '  float side=smoothstep(.0,.42,x+.08*sin(t*.2+sd))*smoothstep(1.,.58,x-.08*sin(t*.17+sd));' +
+        '  float I=(body*(.12+.88*ray)*(.55+.45*glow)+glow*.22+under)*side*w;' +
+        '  vec3 c=mix(k0,k1,smoothstep(.0,.07,d));c=mix(c,k2,smoothstep(.1,.42,d));' +
+        '  return vec4(c*I,I);' +
+        '}' +
+        'void main(){vec2 uv=gl_FragCoord.xy/r;float c=1.-cy;' +
+        '  vec4 a=cur(uv,c+.05,.10,.22,.04,1.3,48.,3.2,1.);' +
+        '  vec4 b=cur(uv,c+.15,-.14,.18,-.03,6.1,62.,4.2,.62);' +
+        '  vec3 col=a.rgb+b.rgb;float al=clamp(a.a+b.a,0.,1.)*.9;' +
+        '  gl_FragColor=vec4(col*.9,al);}';
       var sh = function(k, src){ var o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
       var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
       if (v && f) { gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); }
@@ -469,6 +436,7 @@
         gl.useProgram(pr); var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
         var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
         var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), uc = gl.getUniformLocation(pr, 'cy');
+        if (SSN) ['k0', 'k1', 'k2'].forEach(function(n, i){ gl.uniform3fv(gl.getUniformLocation(pr, n), PAL[i]); });
         var cyv = (function(){ var q = ref.getBoundingClientRect(); return q.height ? (q.top + q.height / 2) / innerHeight : .44; })();
         var size = function(){ var k = Math.min(.5, 520 / Math.max(innerWidth, innerHeight, 1)); cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
         s.classList.add('gl');
