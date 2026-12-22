@@ -306,7 +306,7 @@
   <div id="fail">연결 지연 중<br>
     <button type="button" id="retry">다시 시도</button><a id="direct" target="_top" rel="noopener">브라우저로 열기</a></div>
   <i class="sfoot" aria-hidden="true"></i>
-  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v57</small></div>
+  <div class="b"><span class="pg"><i></i></span>OSF SOLUTION<small style="display:block;margin-top:-4px;font-size:9px;letter-spacing:2px;opacity:.55">v58</small></div>
 </div>
 <style>
   /* ── 인사 연출 (한국 시간 달별) : 윗줄 금빛 12월 SAFE HOLIDAYS, 1월 A SAFE YEAR AHEAD, 2~11월 ZERO INCIDENTS + 아랫줄 흰 글씨 IT STARTS WITH ME (1년 내내). 작은 대문자 + 양옆 가는 금빛 줄, 반짝이는 별과 빛 점 없이 (2026-12-22) ── */
@@ -327,6 +327,9 @@
   #splash[data-ssf] .b .pg i{background:linear-gradient(90deg,#c9954f,#ffe2a8);box-shadow:0 0 8px rgba(255,200,130,.8)}   /* 아래 로딩 줄 금빛 (인사 줄과 같은 색) */
   #splash[data-ssf] .b .pg i::after{background:#fff3dc;box-shadow:0 0 10px 2px rgba(255,200,130,.9)}
   @media(prefers-reduced-motion:reduce){ #splash .ssc *{animation-duration:.01s!important;animation-delay:0s!important} }
+  #splash .lst{display:none;position:absolute;left:0;right:0;top:0;height:55%;pointer-events:none;opacity:0;animation:skyf 1.6s ease-out 1.1s forwards;background:radial-gradient(circle at 89.9% 20.2%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 20.4% 21.9%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 11.8% 14.2%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 72.5% 27.1%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 81.2% 5.3%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 20.9% 12.0%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 76.1% 15.1%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 96.8% 39.8%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 9.6% 31.4%,rgba(225,232,255,0.70) 0 1.4px,transparent 2.1px),radial-gradient(circle at 9.3% 3.6%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 23.1% 37.3%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 40.4% 5.7%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 93.6% 31.0%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 4.0% 20.2%,rgba(225,232,255,0.70) 0 1.4px,transparent 2.1px),radial-gradient(circle at 71.8% 7.8%,rgba(225,232,255,0.70) 0 1.4px,transparent 2.1px),radial-gradient(circle at 31.6% 35.7%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px),radial-gradient(circle at 7.0% 8.4%,rgba(225,232,255,0.70) 0 1.4px,transparent 2.1px),radial-gradient(circle at 27.3% 31.6%,rgba(225,232,255,0.70) 0 1.2px,transparent 1.9px),radial-gradient(circle at 62.8% 3.6%,rgba(225,232,255,0.70) 0 1.2px,transparent 1.9px),radial-gradient(circle at 72.5% 37.8%,rgba(225,232,255,0.45) 0 1px,transparent 1.7px)}   /* 가벼운 화면 별 : 오로라 그림을 못 그리는 PC, 폰에서도 밤하늘 별 (움직임 없이, 로고 자리 비움) */
+  #splash[data-ssn]:not([data-gl]) .lst{display:block}   /* 오로라 그림(.aur)이 보이는 모든 경우 : 가벼운 화면, 움직임 줄이기, 그래픽(WebGL) 꺼짐 */
+  @media(prefers-reduced-motion:reduce){ #splash .lst{animation:none;opacity:1} }
   /* PC 큰 화면 : 로고, 글자 모두 같은 비율로 크게 (폰, 태블릿 세로는 그대로) (2026-12-22) */
   @media(orientation:landscape) and (min-width:1100px) and (min-height:760px){ #splash{zoom:1.25} }
   @media(orientation:landscape) and (min-width:1500px) and (min-height:950px){ #splash{zoom:1.5} }
@@ -344,6 +347,7 @@
   var c = document.createElement('div'); c.className = 'ssc'; c.setAttribute('aria-hidden', 'true');
   c.innerHTML = '<span class="r"></span><span class="u">' + (ss === 'xm' ? 'SAFE HOLIDAYS' : ss === 'ny' ? 'A SAFE YEAR AHEAD' : 'ZERO INCIDENTS') + '</span><span class="r z"></span><span class="u2">IT STARTS WITH ME</span>';   // 윗줄 달별 인사 (12월, 1월, 2월~11월 무사고), 아랫줄 1년 내내 나부터 다짐 (2026-12-22)
   s.appendChild(c);
+  var st = document.createElement('div'); st.className = 'lst'; st.setAttribute('aria-hidden', 'true'); var au = s.querySelector('.aur'); s.insertBefore(st, au ? au.nextSibling : s.firstChild);   // 가벼운 화면(오로라 그림 대신)일 때 보이는 고정 별 (2026-12-22)
   // 자리 : SAFETY FIRST 아래와 OSF SOLUTION 위 사이 한가운데. 좁으면 줄이고, 더 좁으면 양옆 줄 빼고, 그래도 안 되면 숨김
   var fit = function(){ try {
     c.classList.remove('cp', 'cp2'); c.style.display = ''; c.style.transform = ''; c.style.top = ''; c.style.bottom = '';
@@ -494,7 +498,7 @@
   (function(){ try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var QK = typeof QUICK !== 'undefined' && QUICK, T0 = performance.now(), sec = function(){ return (performance.now() - T0) / 1000; };
-    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || localStorage.getItem('splLite2') === '1'; } catch (e) {}
+    var LITE = false; try { LITE = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (function(){ var v = +localStorage.getItem('splLite2'); return v > 1 && Math.abs(Date.now() - v) < 3 * 86400000; })(); } catch (e) {}
     var ref = s.querySelector('.logo'), DPR = LITE ? 1 : Math.min(2, window.devicePixelRatio || 1);
     var FM = {l: 0, n: 0, s: 0, h: 0, lv: LITE ? 1 : 0}; window.__spl = FM; if (LITE) s.setAttribute('data-lite', '1');
     // ① 셰이더 오로라
@@ -541,7 +545,7 @@
         if (SSN) ['k0', 'k1', 'k2'].forEach(function(n, i){ gl.uniform3fv(gl.getUniformLocation(pr, n), PAL[i]); });
         var cyv = parseFloat(getComputedStyle(s).getPropertyValue('--cy')) / 100 || .44;
         var size = function(){ var k = Math.min(.5, 520 / Math.max(innerWidth, innerHeight, 1)); cv.width = Math.max(2, innerWidth * k | 0); cv.height = Math.max(2, innerHeight * k | 0); gl.viewport(0, 0, cv.width, cv.height); }; size();
-        s.classList.add('gl');
+        s.classList.add('gl'); s.setAttribute('data-gl', '1');   // 셰이더 오로라 켜짐 표시 (class 는 go() 에서 지워지므로 속성으로 따로)
         var gt = function(){ if (!document.body.contains(cv)) return; gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, sec() + 4.0); gl.uniform1f(uc, cyv); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(gt); };
         requestAnimationFrame(gt);
       } else cv.remove();
@@ -565,10 +569,10 @@
       var fr = function(){
         var nw = performance.now(); if (FM.l) { FM.n++; if (FM.n > 2 && nw - FM.l > 34) FM.s++; if (FM.n === 3) FM.w = nw;
           if (FM.n % 10 === 0 && FM.n > 3) { var av = (nw - FM.w) / (FM.n === 10 ? 7 : 10); FM.w = nw;
-            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {}
-              cv.remove(); s.classList.remove('gl'); if (FM.lv === 1) P = P.filter(function(p, i){ return i % 2 === 0; }); }
+            if (FM.s >= 4) { FM.lv = av > 70 ? 2 : FM.lv + 1; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', String(Date.now())); } catch (e) {}
+              cv.remove(); s.classList.remove('gl'); s.removeAttribute('data-gl'); if (FM.lv === 1) P = P.filter(function(p, i){ return i % 2 === 0; }); }
             FM.s = 0; } }
-        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', '1'); } catch (e) {} cv.remove(); s.classList.remove('gl'); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
+        if (FM.l && FM.n > 2 && nw - FM.l > 120 && ++FM.h >= 2 && FM.lv < 2) { FM.lv = 2; s.setAttribute('data-lite', '1'); try { localStorage.setItem('splLite2', String(Date.now())); } catch (e) {} cv.remove(); s.classList.remove('gl'); s.removeAttribute('data-gl'); }   // 한 장에 0.12초 넘게 두 번 걸리면 바로 2단계
         FM.l = nw; if (FM.lv >= 2) { pc.remove(); return; }
         var t = sec(); if (PH) { if (t > OUT + .75) { pc.remove(); return; } requestAnimationFrame(fr); return; } c.clearRect(0, 0, innerWidth, innerHeight);
         // 다 모이는 순간 짧은 빛 터짐 (로고 가운데에서 퍼졌다가 0.45초 안에 사라짐)
@@ -617,11 +621,11 @@
   // 끝 : 로고는 제자리에서 아주 천천히 옅어지고, 그 뒤를 따라 바탕이 걷히며 안전확인 화면이 나옵니다
   function land(){
     var L = s.querySelector('.logo'), T = QUICK ? 1000 : 1600;
-    [].forEach.call(s.querySelectorAll('.glow,.grid,.ost,.line,.t,.s,.b,.bar,.logo,.logo img,.amb,.bkl,.aur,.sky,.halo,.spk,.aurgl'), function(e){
+    [].forEach.call(s.querySelectorAll('.glow,.grid,.ost,.line,.t,.s,.b,.bar,.logo,.logo img,.amb,.bkl,.aur,.sky,.lst,.halo,.spk,.aurgl'), function(e){
       var c = getComputedStyle(e), o = c.opacity, tf = c.transform; e.style.animation = 'none'; e.style.opacity = o; if (tf && tf !== 'none') e.style.transform = tf; });
     void s.offsetWidth;                      // 지금 모습에서 이어서 움직이도록
     // 글자와 줄은 먼저 조용히 빠지고, 뒤의 푸른 빛은 로고와 함께 천천히 꺼집니다
-    [].forEach.call(s.querySelectorAll('.grid,.ost,.line,.t,.s,.b,.bar,.amb,.bkl,.aur,.sky,.halo,.spk,.aurgl'), function(e){
+    [].forEach.call(s.querySelectorAll('.grid,.ost,.line,.t,.s,.b,.bar,.amb,.bkl,.aur,.sky,.lst,.halo,.spk,.aurgl'), function(e){
       e.style.transition = 'opacity .55s ease'; e.style.opacity = 0; });
     var G = s.querySelector('.glow'); G.style.transition = 'opacity ' + Math.round(T * .35) + 'ms ease-out'; G.style.opacity = 0;   // 로고 모양 뒤 빛도 로고와 함께 빠르게 (잔상 없음)
     L.style.transform = 'scale(1.18)'; L.style.opacity = 0;
