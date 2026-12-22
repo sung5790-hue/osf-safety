@@ -778,7 +778,9 @@
   if (/(?:^|[?&])admin=1(?:&|$)/.test(location.search)) return;
   var APPURL = 'https://script.google.com/macros/s/AKfycbxgioTbd5RmjUKZzXljEFD5HaTg-gu353soMZmAjMdoZnApTHG8jl5XtZ_gG5W5tJ4/exec';
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var os = ios ? '아이폰' : (/Android/i.test(navigator.userAgent) ? '갤럭시' : '기타');
+  // 폰 「데스크톱 사이트」 를 켜면 글자에서 Android 가 빠짐 → 터치 화면 + 리눅스 표기도 삼성폰으로 (PC 로 알림 설정 피하기 막음, 2026-12-22)
+  var ua = navigator.userAgent, adr = /Android/i.test(ua) || !!(navigator.userAgentData && navigator.userAgentData.platform === 'Android') || (navigator.maxTouchPoints > 1 && /Linux|X11/.test(ua) && !/CrOS|Windows/.test(ua));
+  var os = ios ? '아이폰' : (adr ? '갤럭시' : '기타');
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   function okFrom(o){ return /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.googleusercontent\.com$/.test(o); }
@@ -852,7 +854,7 @@
     }
     else if (d.op === 'ext' || d.op === 'cr') {   // 카톡 창, 삼성 인터넷 : 안드로이드는 크롬으로 열기 (삼성 인터넷으로 설치하면 알림 안 되는 경우 다수, 2026-12-17), 아이폰 카톡은 기본 인터넷 앱
       var here = location.origin + location.pathname;
-      if (/Android/i.test(navigator.userAgent)) location.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
+      if (os === '갤럭시') location.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';
       else if (d.op === 'ext' && /KAKAOTALK/i.test(navigator.userAgent)) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
     }
     else if (d.op === 'id' && /^[a-f0-9]{32}$/.test(d.t || '')) {
