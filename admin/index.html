@@ -253,7 +253,7 @@
   @keyframes rln{to{transform:none}}
   #splash.out .ssc{opacity:0!important}   /* 로고 화면이 걷힐 때 같이 사라짐 */
   #splash #fail[style*="block"]~.ssc{opacity:0!important}   /* 연결 지연 안내가 뜨면 인사는 숨김 (겹침 방지) */
-  #splash[data-ssn] .sky,#splash[data-ssn] .amb,#splash[data-ssn] .ptc{display:none!important}
+  #splash[data-ssn] .sky,#splash[data-ssn] .amb,#splash[data-ssn] .ptc,#splash[data-ssn] .grid{display:none!important}   /* 바둑판 격자도 빼기 : 오로라 뒤로 가로세로 줄이 비쳐 화면이 갈라져 보이던 것 */
   @media(prefers-reduced-motion:reduce){ #splash .ssc *{animation-duration:.01s!important;animation-delay:0s!important} }
 </style>
 <script>
@@ -402,33 +402,24 @@
         'float a1=rb(uv,c+.07,.05,1.),a2=rb(uv,c-.05,-.04,7.)*.75;' +
         'vec3 c1=mix(vec3(1.,.76,.32),vec3(1.,.62,.3),uv.x);vec3 c2=mix(vec3(1.,.9,.6),vec3(.95,.72,.34),uv.x);' +
         'vec3 col=c1*a1+c2*a2;float a=clamp(a1+a2,0.,1.)*.5;gl_FragColor=vec4(col*.5,a);}';
-      // 시즌 (12월, 1월) : 안개 같은 띠 대신 세로 빛줄기가 내려오는 커튼 오로라 두 겹 (2026-12-22)
-      var SSN = s.hasAttribute('data-ssn'), PAL = [[1,.93,.75],[1,.72,.3],[.8,.42,.2]];
+      // 시즌 (12월, 1월) : 하늘 가득 세 겹 오로라 장막. 부드럽게 흔들리는 빛줄기, 들쭉날쭉한 높이, 옅은 별 (2026-12-22)
+      var SSN = s.hasAttribute('data-ssn'), PAL = [[1,.9,.62],[1,.68,.32],[.92,.46,.38]];
       if (SSN) FS = 'precision mediump float;uniform vec2 r;uniform float t;uniform float cy;uniform vec3 k0;uniform vec3 k1;uniform vec3 k2;' +
         'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
         'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}' +
-        'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p*=2.07;a*=.5;}return v;}' +
-        'vec4 cur(vec2 uv,float base,float tilt,float amp,float sp,float sd,float rays,float up,float w){' +
-        '  float x=uv.x;' +
-        '  float fold=(fb(vec2(x*1.2+sd,t*sp))-.5)*amp+sin(x*2.4+t*sp*1.7+sd)*amp*.45+(x-.5)*tilt;' +
-        '  float d=uv.y-(base+fold);' +
-        '  float rx=(x+fold*1.4)*rays;' +
-        '  float ray=fb(vec2(rx+sd*5.,t*.18+sd))*.7+n(vec2(rx*2.3,t*.3+sd))*.3;' +
-        '  ray=smoothstep(.3,.9,ray);' +
-        '  float pd=max(d,0.);' +
-        '  float body=exp(-pd*up)*smoothstep(-.012,.004,d);' +
-        '  float glow=exp(-pd*18.)*smoothstep(-.02,.0,d);' +
-        '  float under=exp(-d*d*900.)*.07;' +
-        '  float side=smoothstep(.0,.42,x+.08*sin(t*.2+sd))*smoothstep(1.,.58,x-.08*sin(t*.17+sd));' +
-        '  float I=(body*(.12+.88*ray)*(.55+.45*glow)+glow*.22+under)*side*w;' +
-        '  vec3 c=mix(k0,k1,smoothstep(.0,.07,d));c=mix(c,k2,smoothstep(.1,.42,d));' +
-        '  return vec4(c*I,I);' +
-        '}' +
-        'void main(){vec2 uv=gl_FragCoord.xy/r;float c=1.-cy;' +
-        '  vec4 a=cur(uv,c+.05,.10,.22,.04,1.3,48.,3.2,1.);' +
-        '  vec4 b=cur(uv,c+.15,-.14,.18,-.03,6.1,62.,4.2,.62);' +
-        '  vec3 col=a.rgb+b.rgb;float al=clamp(a.a+b.a,0.,1.)*.9;' +
-        '  gl_FragColor=vec4(col*.9,al);}';
+        'float f2(vec2 p){return .6*n(p)+.4*n(p*2.13);}' +
+        'vec3 pc(float d,float Hh){vec3 c=mix(k0,k1,smoothstep(.0,.05,d));return mix(c,k2,smoothstep(.05,Hh*1.1,d));}' +
+        'vec4 cv(vec2 uv,float y0,float sd,float w,float hb,float hv){float x=uv.x;float d=uv.y-y0;' +
+        'float Hh=hb+hv*n(vec2(x*1.5+sd,t*.05));' +
+        'float rx=x*20.+.4*sin(uv.y*6.+t*.45+sd)+t*.1;float ry=.5+.5*smoothstep(.2,.8,f2(vec2(rx,t*.14+sd)));' +
+        'float lower=smoothstep(-.03,.006,d);float body=exp(-max(d,0.)/Hh*2.);' +
+        'float rim=exp(-d*d*800.);float pulse=.68+.32*sin(x*3.-t*.35+sd);' +
+        'float I=(body*lower*ry*pulse+rim*pulse*.5)*w;return vec4(pc(d,Hh)*I,I);}' +
+        'float sd2(float x,float a,float b){return smoothstep(a,a+.25,x)*smoothstep(b,b-.25,x);}' +
+        'vec3 stars(vec2 fc,float c,vec2 uv){vec2 sg=mod(floor(fc/5.),89.);float sh=h(sg);vec2 q=fract(fc/5.)-.5-(vec2(h(sg+7.),h(sg+13.))-.5)*.6;return vec3(.8,.86,1.)*step(.985,sh)*exp(-dot(q,q)*30.)*(.55+.45*sin(t*1.1+sh*50.))*.8*smoothstep(c+.05,c+.25,uv.y);}void main(){vec2 uv=gl_FragCoord.xy/r;float c=1.-cy;float x=uv.x;vec4 o=vec4(0.);for(int i=0;i<3;i++){float fi=float(i);float y=c+.08+fi*.11+(x-.5)*(.2-fi*.18)+.045*sin(x*(2.3+fi*.5)+t*(.12+.03*fi)+fi*2.)+(f2(vec2(x*1.3+fi*3.,t*.035))-.5)*.07;' +
+        'vec4 a=cv(uv,y,fi*3.1+1.,1.-fi*.32,.12-fi*.02,.2-fi*.05)*sd2(x,-.1+fi*.08,1.1-fi*.05);a.rgb=mix(a.rgb,a.rgb*k2/max(k1,vec3(.1)),fi*.25);o+=a;}' +
+        'o.rgb+=stars(gl_FragCoord.xy,c,uv);' +
+        'gl_FragColor=vec4(o.rgb*.95,clamp(max(o.r,max(o.g,o.b)),0.,1.)*.92);}';
       var sh = function(k, src){ var o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
       var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
       if (v && f) { gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); }
