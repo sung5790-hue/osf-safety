@@ -1,6 +1,6 @@
 // 입구 페이지만 저장해 두는 작은 서비스 워커입니다.
 // 안전확인 화면(구글)은 저장하지 않고 늘 새로 받습니다.
-const CACHE = 'osf-safety-v61';
+const CACHE = 'osf-safety-v62';
 const PUSH_C = 'osf-push';   // 출문 알림 토큰 (지우지 않음)
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'admin/', 'admin/admin.webmanifest', 'logo-white.png', 'splash-ko.woff2', 'splash-en.woff2', 'splash-ost.woff2', 'splash-tl.woff2', 'splash-s500.woff2', 'icon-192.png', 'icon-512.png', 'icon-admin-192.png', 'icon-admin-512.png'];
 self.addEventListener('install', e => {
@@ -42,7 +42,20 @@ function pushHit(kind) {
     return go().catch(() => new Promise(r => setTimeout(r, 4000)).then(go)).catch(() => {});   // 한 번 실패하면 4초 뒤 한 번 더
   });
 }
+// ⚠ 매달 사고 주의 (관리자, PJT 리더) : 7:30 ~ 10:00 에 온 신호만 서버에 글을 물어봄. 글이 없으면 출문 알림 그대로 (2026-12-24 mc)
+function mcaGet() {
+  const k = new Date(Date.now() + 9 * 3600000), m = k.getUTCHours() * 60 + k.getUTCMinutes();
+  if (m < 450 || m >= 600) return Promise.resolve(null);
+  return pushId().then(id => {
+    if (!id || !id.app || !id.t) return null;
+    const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 9000);
+    return fetch(id.app + '?pa=mca&t=' + id.t, {cache: 'no-store', signal: ac ? ac.signal : undefined}).then(r => r.json()).then(j => { clearTimeout(tm); return j && j.t ? j : null; });
+  }).catch(() => null);
+}
 self.addEventListener('push', e => {
+  e.waitUntil(mcaGet().then(j => j ? self.registration.showNotification(j.t, {body: j.b || '', tag: 'osf-mca', timestamp: Date.now()}) : exitPush()));
+});
+function exitPush() {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
   // 큰 그림(icon)은 넣지 않음 : 갤럭시에서 오른쪽에 그림이 붙어 제목이 잘림
   const opt = {body: exitBody(), tag: 'osf-exit', renotify: true, requireInteraction: true, timestamp: Date.now(), data: {at: Date.now()}};
@@ -58,8 +71,8 @@ self.addEventListener('push', e => {
   }).then(() => self.registration.showNotification(EXIT_TITLE, opt));
   // 받은 시각 남김 : 앱이 다시 등록할 때 근거로 서버에 보냄 (폰에 닿았는데 도착 신호만 빠졌는지 구분). 앞 시각을 읽은 뒤에 씀
   const seen = prev.then(() => caches.open(PUSH_C)).then(c => c.put('last-push', new Response(JSON.stringify({at: Date.now()}), {headers: {'Content-Type': 'application/json'}}))).catch(() => {});
-  e.waitUntil(Promise.all([show, ack, seen]));
-});
+  return Promise.all([show, ack, seen]);
+}
 // 알림을 밀어서 지움 : 「닫기」 와 같이 기록 (본 알림이라 다시 보내기 멈춤, 2026-12-18 sd)
 self.addEventListener('notificationclose', e => {
   if (e.notification && e.notification.tag === 'osf-exit') e.waitUntil(pushHit('close'));
@@ -75,6 +88,7 @@ self.addEventListener('pushsubscriptionchange', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  if (e.notification.tag === 'osf-mca') { e.waitUntil(self.clients.openWindow(new URL('./', self.registration.scope).href)); return; }   // 사고 주의 알림 : 앱 첫 화면
   if (e.action === 'ok' || e.action === 'close') { e.waitUntil(pushHit(e.action)); return; }
   // 알림 본문을 누름 (아이폰은 늘 이쪽) : 기록하고 앱을 「출문 확인 기록」 화면으로 엶
   const url = new URL('./?exit=1', self.registration.scope).href;
