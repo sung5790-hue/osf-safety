@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "mcp__Google_Sheets",
+      "mcp__Google_Drive",
+      "mcp__Google_Docs",
+      "mcp__claude-code-remote__send_later",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__update_trigger",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__read_documentation"
+    ]
+  }
+}
